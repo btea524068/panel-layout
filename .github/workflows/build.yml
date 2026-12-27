@@ -50,9 +50,9 @@ jobs:
           Copy-Item "dist\盤面配置軟體.exe" pkg\
           Copy-Item 使用說明.txt pkg\
           Copy-Item app\data\範例專案.panel.json pkg\
-          Compress-Archive -Path pkg\* -DestinationPath "盤面配置軟體_v$v.zip" -Force
+          Compress-Archive -Path pkg\* -DestinationPath "PanelLayout_v$v.zip" -Force
           gh release delete "v$v" -y --cleanup-tag 2>$null
-          gh release create "v$v" "盤面配置軟體_v$v.zip" --title "盤面配置軟體 v$v" --notes-file 版本紀錄.md
+          gh release create "v$v" "PanelLayout_v$v.zip" --title "盤面配置軟體 v$v" --notes-file 版本紀錄.md
       - name: 測試結果推到 test-results 分支
         if: always()
         run: |
