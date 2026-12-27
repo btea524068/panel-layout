@@ -500,7 +500,7 @@ def _():
     page.click("[data-lt=todo]"); page.wait_for_timeout(200)
     t = page.inner_text("#todoList")
     shot("待放零件")
-    li = page.locator("#todoList [data-pid]").first
+    li = page.locator("#todoList .li[data-model]", has_text="還剩").first
     fit(); b = li.bounding_box(); page.mouse.move(b["x"] + 20, b["y"] + 8); page.mouse.down(); page.mouse.move(*mm(500, 1180), steps=15); page.mouse.up(); page.wait_for_timeout(200)
     t2 = page.inner_text("#todoList")
     page.click("[data-lt=lib]")
