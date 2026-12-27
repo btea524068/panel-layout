@@ -2,6 +2,10 @@
 """把原始碼做成 EXE：python build.py（需要先 pip install -r requirements.txt pyinstaller）
 做好的程式在 dist\\盤面配置軟體.exe"""
 import os, subprocess, sys
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:  # noqa
+    pass
 H = os.path.dirname(os.path.abspath(__file__))
 A = os.path.join(H, "app")
 sep = ";" if os.name == "nt" else ":"
