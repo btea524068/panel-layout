@@ -1,0 +1,308 @@
+[
+ {
+  "device_zh": "無熔絲斷路器（塑殼斷路器 MCCB）",
+  "iec81346": "QA",
+  "iec61346": "Q",
+  "old_letter": "Q",
+  "tw_shop": "NFB / MCCB",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: QAB Circuit breaker. 2009: QA. Motor-protective CB (馬達保護斷路器) also QA in 2019 (QAB example 'motor starter'). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "小型斷路器（MCB）",
+  "iec81346": "FC",
+  "iec61346": "F",
+  "old_letter": "Q (F)",
+  "tw_shop": "NFB / MCB",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: FCB Miniature circuit-breaker. 2009: FC. Old IEC 750 lists circuit breakers under Q; DIN practice often F for MCB → old letter uncertain. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "保險絲／保險絲座",
+  "iec81346": "FC",
+  "iec61346": "F",
+  "old_letter": "F",
+  "tw_shop": "F / FU",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: FCA Fuse. A fused disconnector (保險絲開關) is QB (QBB) in 2019, QB in 2009. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "電磁接觸器",
+  "iec81346": "QA",
+  "iec61346": "Q",
+  "old_letter": "K",
+  "tw_shop": "MC",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: QAA Contactor. 2009: QA (IHK: 'Schütz, Leistungsschalter' = QA). Old DIN/IEC 750: K (relays, contactors). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "積熱電驛（熱過載繼電器）",
+  "iec81346": "FC",
+  "iec61346": "F",
+  "old_letter": "F",
+  "tw_shop": "TH-RY / OL / THR",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: FCC Bimetal (example: thermal overload relay). Electronic overload relay = BC (BCB Current relay). 2009: FC (thermal overload release) — 2009 Table 1 also lists 'overload relay' under B. Old: F (industrialmonitordirect: F or K). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "輔助繼電器（控制繼電器）",
+  "iec81346": "KF",
+  "iec61346": "K",
+  "old_letter": "K",
+  "tw_shop": "CR / RY",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: KFA Relay, KFB Time relay. 2009: KF. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "安全繼電器",
+  "iec81346": "KF",
+  "iec61346": "K",
+  "old_letter": "K",
+  "tw_shop": "SR（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "UNCERTAIN: no explicit 2019 example found. KF (relay) is the usual choice; a programmable safety controller would be KE (KEB control unit). Shop abbreviation not standardised. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "相序保護電驛（電壓監視電驛）",
+  "iec81346": "BA",
+  "iec61346": "B",
+  "old_letter": "K (F)",
+  "tw_shop": "PSR / 3E（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: BAB Voltage relay (monitoring relays detect a quantity → class B). 2009: BA ('voltage relays'). Old letter and shop abbreviation UNCERTAIN. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "PLC CPU",
+  "iec81346": "KE",
+  "iec61346": "K",
+  "old_letter": "K (A)",
+  "tw_shop": "PLC / CPU",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: KEB Control unit (examples: CPU, PLC). 2009: KF (Festo: KF includes CPUs). Old: A (assembly) or K used in practice — uncertain. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "PLC 輸入/輸出模組",
+  "iec81346": "KE",
+  "iec61346": "K",
+  "old_letter": "K (A)",
+  "tw_shop": "PLC / I/O",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: KEC Communication device (examples incl. I/O module, I/O device). 2009: KF. Some EPLAN users tag modules with the CPU's tag. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "人機介面（觸控面板）",
+  "iec81346": "PH",
+  "iec61346": "P",
+  "old_letter": "P (H)",
+  "tw_shop": "HMI / TP",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: PHA Display (screen). 2009: PH (screens). UNCERTAIN for a touch HMI: some use KEA (computer) or KE. Old: H or P. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "伺服驅動器（伺服放大器）",
+  "iec81346": "TA",
+  "iec61346": "T",
+  "old_letter": "U",
+  "tw_shop": "SV / SVD / AMP",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: TAC Frequency converter (example: power drive) – same code as VFD. 2009: TA (frequency converters). Old IEC 750: U (converters/changers). Shop abbreviation varies (Mitsubishi calls it 'servo amplifier'). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "變頻器（VFD）",
+  "iec81346": "TA",
+  "iec61346": "T",
+  "old_letter": "U",
+  "tw_shop": "INV / VFD",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: TAC Frequency converter. 2009: TA. Old: U (industrialmonitordirect: VFD = U). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "直流電源供應器（DC24V）",
+  "iec81346": "TB",
+  "iec61346": "T",
+  "old_letter": "G (U)",
+  "tw_shop": "PS / SPS",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: TBA Rectifier (example: power supply); TC (TCB Universal DC power supply) is also listed with example 'power supply' → TB or TC both defensible, UNCERTAIN which EPLAN default uses. 2009: TB (rectifiers). Old: G (generators and power supplies). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "變壓器（控制變壓器）",
+  "iec81346": "TA",
+  "iec61346": "T",
+  "old_letter": "T",
+  "tw_shop": "TR / T",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: TAA Transformer (example: isolating transformer). 2009: TA. Old: T. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "雜訊濾波器（EMC/EMI濾波器）",
+  "iec81346": "RB",
+  "iec61346": "R",
+  "old_letter": "Z",
+  "tw_shop": "NF（雜訊濾波器）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: RBB Power filter. 2009: RF ('filters', stabilising signals) or RB — UNCERTAIN for 2009. Old: Z (filters). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "煞車電阻（再生電阻）",
+  "iec81346": "RA",
+  "iec61346": "R",
+  "old_letter": "R",
+  "tw_shop": "BR / DBR / RB（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: RAC Resistor. 2009: RA (resistors). Shop abbreviation UNCERTAIN (Mitsubishi option names MR-RB / FR-ABR). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "按鈕開關",
+  "iec81346": "SJ",
+  "iec61346": "S",
+  "old_letter": "S",
+  "tw_shop": "PB",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: SJB Pushbutton. 2009: SF (IHK 2020 note: -SF1 became -SJ1). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "緊急停止開關",
+  "iec81346": "SG",
+  "iec61346": "S",
+  "old_letter": "S",
+  "tw_shop": "EMS / E-STOP / EMG",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: SGC Push handle (German example 'Notfallknopf'). UNCERTAIN: many users keep SJ for a mushroom-head E-stop. 2009: SF. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "切換開關（選擇開關、鑰匙開關）",
+  "iec81346": "SG",
+  "iec61346": "S",
+  "old_letter": "S",
+  "tw_shop": "SS / COS",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: SGA Turn handle (examples: potentiometer, rotary switch); key switch SGF Key. A toggle switch is SJA (SJ). 2009: SF. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "指示燈",
+  "iec81346": "PF",
+  "iec61346": "P",
+  "old_letter": "H",
+  "tw_shop": "PL",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: PFA Signal lamp. 2009: PF (indicator lamps). Old: H (signalling devices) — AS 3702 copy prints this class as 'J'. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "蜂鳴器／警報喇叭",
+  "iec81346": "PJ",
+  "iec61346": "P",
+  "old_letter": "H",
+  "tw_shop": "BZ / HORN",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: PJB Horn, PJC Bell, PJA Loudspeaker. 2009: PJ. Old: H. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "三色警示燈（塔燈）",
+  "iec81346": "PF",
+  "iec61346": "P",
+  "old_letter": "H",
+  "tw_shop": "警示燈 / TL（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: PFA Signal lamp (fisekon lists signal tower under PFA). 2009: PF. Shop abbreviation UNCERTAIN. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "可變電阻（電位器）",
+  "iec81346": "SG",
+  "iec61346": "S (R)",
+  "old_letter": "R",
+  "tw_shop": "VR",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: SGA Turn handle (example: potentiometer) when used as an operator setpoint knob; a trimming resistor on a board would be RA. Old IEC 750: R (potentiometers). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "端子台",
+  "iec81346": "XD",
+  "iec61346": "X",
+  "old_letter": "X",
+  "tw_shop": "TB",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: XDA Electric terminal (power); signal terminals XG (XGB Terminal); PE terminal XE (XEA). 2009: XD. Old: X. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "插座（盤內服務插座）",
+  "iec81346": "XD",
+  "iec61346": "X",
+  "old_letter": "X",
+  "tw_shop": "CON / OUTLET（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: XDB Low-voltage power socket / XDD Power outlet. Signal connectors XG (XGA Signal socket). Old: X. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "乙太網路交換器",
+  "iec81346": "KF",
+  "iec61346": "K",
+  "old_letter": "A (K)",
+  "tw_shop": "HUB / SW（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: KFE Electric network switch. 2009: KF. Old letter UNCERTAIN (no network devices in IEC 750). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "盤用風扇",
+  "iec81346": "GQ",
+  "iec61346": "G",
+  "old_letter": "E (M)",
+  "tw_shop": "FAN",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: GQB Mechanical fan. 2009: GQ (fans). Old: E (miscellaneous) or M — UNCERTAIN. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "熱交換器",
+  "iec81346": "EG",
+  "iec61346": "E",
+  "old_letter": "E",
+  "tw_shop": "HEX / 熱交（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: EGC Heat exchanger. 2009: E class (heat exchanger listed in Table 1); 2009 subclass UNCERTAIN. Old: E. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "盤用冷氣（機櫃空調）",
+  "iec81346": "EC",
+  "iec61346": "E",
+  "old_letter": "E",
+  "tw_shop": "A/C / 盤冷（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: ECC Compression chiller (EC Electric cooling object); ECB Electric cold air blower also possible. 2009: EC. Old: E. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "盤內照明燈",
+  "iec81346": "EA",
+  "iec61346": "E",
+  "old_letter": "E",
+  "tw_shop": "LAMP / LT（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: EAA Electric lamp (fisekon example: control cabinet light). 2009: EA. Old: E (lighting devices). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "馬達（電動機）",
+  "iec81346": "MA",
+  "iec61346": "M",
+  "old_letter": "M",
+  "tw_shop": "M / IM",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: MAA Electric motor (examples incl. servo motor), MAB Stepper motor. 2009: MA. Old: M. | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "編碼器",
+  "iec81346": "BG",
+  "iec61346": "B",
+  "old_letter": "B",
+  "tw_shop": "ENC / PG",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: BGE Angle transmitter (German: Drehgeber); speed sensing BSE Tachometer → BS if used for speed. 2009: BG. Old: B. 'PG' is the Japanese/Mitsubishi term (pulse generator). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ },
+ {
+  "device_zh": "近接開關／光電開關",
+  "iec81346": "BG",
+  "iec61346": "B",
+  "old_letter": "B",
+  "tw_shop": "PX / PRS / PHS（不確定）",
+  "source": "IEC 81346-2:2019 table as reproduced on en.wikipedia.org/wiki/IEC_81346 and de.wikipedia.org/wiki/EN_IEC_81346; 81346-2:2009 subclasses: Festo seminar 'IEC 81346 Kennzeichnung und Dokumentation'; IHK PAL Referenzkennzeichnungen 11/2015; old letters: AS 3702 table (Tweed Shire EL02, IEC 60750-equivalent); IEC 750 cross-ref industrialmonitordirect.com",
+  "note": "2019: BGB Position switch / BGD Distance switch; light detector BRB (German example: Lichtschranke) → BR also possible for photo-eyes. 2009: BG (IHK: Näherungsschalter = BG). Old: B. Shop abbreviations vary (JEM 1115 style, not verified). | IEC 61346-2:2000 column = main-class letter only (de.wikipedia: two-letter subclasses came into 81346-2:2009 from DIN 6779-2; not confirmed that 2000 had none); letter assigned from main-class definitions — the 2000 table itself was not read."
+ }
+]

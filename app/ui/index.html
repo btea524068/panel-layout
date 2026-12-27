@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>盤面配置軟體</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+  <div id="menubar">
+    <b class="brand">盤面配置</b><span id="projTitle" class="muted"></span>
+    <div class="menus">
+      <div class="menu" data-menu="file">檔案</div><div class="menu" data-menu="edit">編輯</div><div class="menu" data-menu="view">檢視</div>
+      <div class="menu" data-menu="insert">插入</div><div class="menu" data-menu="lib">零件庫</div><div class="menu" data-menu="check">檢查</div>
+      <div class="menu" data-menu="out">輸出</div><div class="menu" data-menu="help">說明</div>
+    </div>
+  </div>
+  <div id="toolbar">
+    <button data-act="new" title="新建專案">新建</button><button data-act="open">開啟</button><button data-act="save">儲存</button>
+    <span class="sep"></span>
+    <button data-act="undo" title="Ctrl+Z">復原</button><button data-act="redo" title="Ctrl+Y">重做</button>
+    <span class="sep"></span>
+    <button data-tool="select" class="tool on" title="選取 (V)">選取</button><button data-tool="pan" class="tool" title="平移 (H)">平移</button>
+    <button data-tool="measure" class="tool" title="量測 (M)">量測</button><button data-tool="dim" class="tool" title="標註尺寸 (D)">標註</button>
+    <button data-tool="duct-h" class="tool" title="拉一條橫線槽">橫線槽</button><button data-tool="duct-v" class="tool">直線槽</button>
+    <button data-tool="rail-h" class="tool">橫 DIN 軌</button><button data-tool="rail-v" class="tool">直 DIN 軌</button><button data-tool="note" class="tool">文字</button>
+    <span class="sep"></span>
+    <div class="dd"><button data-dd="align">對齊 ▾</button></div><div class="dd"><button data-dd="dist">均分 ▾</button></div>
+    <button data-act="array">陣列複製</button><button data-act="pack">排緊</button><button data-act="macroSave">存成組合</button>
+    <span class="sep"></span>
+    <span class="lbl">吸附</span>
+    <button class="chip" data-snap="rail">DIN 軌</button><button class="chip" data-snap="duct">線槽</button><button class="chip" data-snap="edge">零件邊緣</button>
+    <button class="chip" data-snap="clearEdge">間距框</button><button class="chip" data-snap="grid">格點</button>
+    <span class="lbl">顯示</span>
+    <button class="chip" data-show="clear">散熱/間距框</button><button class="chip" data-show="gaps">間距數字</button><button class="chip" data-show="issues">問題標記</button>
+    <button class="chip door-only" data-show="base">門後底座</button><button class="chip door-only" data-show="nameplate">銘牌</button><button class="chip door-only" data-show="cutout">開孔</button>
+    <button class="chip door-only" data-show="ghost">門後背板（淡）</button>
+    <span class="grow"></span>
+    <button data-act="view3d">3D 預覽</button><button data-act="check">檢查</button><button data-act="exportPdf">輸出 PDF</button><button data-act="exportDxf" class="primary">輸出 DXF</button>
+  </div>
+  <div id="main">
+    <div id="left">
+      <div class="tabs" id="leftTabs"><span data-lt="lib" class="on">零件庫</span><span data-lt="todo">待放零件</span><span data-lt="macro">組合</span></div>
+      <div id="lt-lib" class="lpane">
+        <div class="pad"><input id="libSearch" type="search" placeholder="搜尋型號、名稱、廠牌" aria-label="搜尋零件">
+          <label class="ck"><input type="checkbox" id="libFit" checked>只列這個面適合的料</label></div>
+        <div id="libTree" class="scroll"></div>
+        <div class="pad row"><button data-act="partNew">新建零件</button><button data-act="libManage">零件庫管理</button></div>
+        <div class="hint pad">把零件拖到圖上就會放上去</div>
+      </div>
+      <div id="lt-todo" class="lpane hidden">
+        <div class="pad row"><button data-act="bomImport">匯入料單 Excel</button><button data-act="bomClear">清除</button></div>
+        <div id="todoList" class="scroll"></div>
+        <div class="hint pad">拖一個少一個；全部放完會顯示 ✓</div>
+      </div>
+      <div id="lt-macro" class="lpane hidden">
+        <div class="pad hint">選好幾個零件按「存成組合」，之後拖一次放一整組</div>
+        <div id="macroList" class="scroll"></div>
+      </div>
+    </div>
+    <div id="center">
+      <div id="surfTabs"></div>
+      <div id="canvasWrap">
+        <svg id="svg" xmlns="http://www.w3.org/2000/svg"><g id="vp"></g><g id="overlay"></g></svg>
+        <div id="measureBox" class="hidden"></div>
+      </div>
+      <div id="bottom">
+        <div class="tabs" id="botTabs"><span data-bt="issues" class="on">檢查結果</span><span data-bt="parts">零件清單</span><span data-bt="cuts">線槽與 DIN 軌長度</span><span data-bt="space">空間與發熱</span></div>
+        <div id="bt-issues" class="bpane scroll"></div>
+        <div id="bt-parts" class="bpane scroll hidden"></div>
+        <div id="bt-cuts" class="bpane scroll hidden"></div>
+        <div id="bt-space" class="bpane scroll hidden"></div>
+      </div>
+    </div>
+    <div id="right"><b>屬性</b><div id="props"></div></div>
+  </div>
+  <div id="status"><span id="stCursor">游標 —</span><span id="stZoom"></span><span id="stSel"></span><span id="stSnap"></span><span id="stScheme"></span><span id="stUse"></span><span id="stSave"></span></div>
+</div>
+<div id="menuPop" class="pop hidden"></div>
+<div id="modalBack" class="hidden"><div id="modal"><div id="modalHead"><span id="modalTitle"></span><button id="modalX" aria-label="關閉">×</button></div><div id="modalBody"></div><div id="modalFoot"></div></div></div>
+<div id="toast" class="hidden"></div>
+<div id="dragGhost" class="hidden"></div>
+<script src="js/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/checks.js"></script>
+<script src="js/snap.js"></script>
+<script src="js/exporter.js"></script>
+<script src="js/bridge.js"></script>
+<script src="js/render.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/dialogs.js"></script>
+<script src="js/view3d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

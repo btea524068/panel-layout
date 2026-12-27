@@ -1,0 +1,335 @@
+{
+ "parts": [
+  {
+   "model": "FR-E840-0026",
+   "heat_w": 38,
+   "basis": "額定電流輸出、440V、載波1kHz時發熱量；取ND(重負載)值，因 Pr.570 初始值=2(ND)；散熱片裝在盤內",
+   "source": "Drive 手冊: FR-E800 使用手冊(連接篇)(簡中).pdf, 2.3.2 变频器的发热量 (控制柜内安装散热片)",
+   "page": "PDF p.42 (印刷頁 41)",
+   "note": "LD=55W / ND=38W（標準規格；Ethernet/安全通訊規格各+1W）。Pr.570初始值2=ND 見功能篇 8.9 多重額定選擇 PDF p.233(印刷頁232)"
+  },
+  {
+   "model": "FR-E840-0040",
+   "heat_w": 58,
+   "basis": "額定電流輸出、440V、載波1kHz時發熱量；取ND(重負載)值，因 Pr.570 初始值=2(ND)；散熱片裝在盤內",
+   "source": "Drive 手冊: FR-E800 使用手冊(連接篇)(簡中).pdf, 2.3.2 变频器的发热量 (控制柜内安装散热片)",
+   "page": "PDF p.42 (印刷頁 41)",
+   "note": "LD=84W / ND=58W（標準規格；Ethernet/安全通訊規格各+1W）。Pr.570初始值2=ND 見功能篇 8.9 多重額定選擇 PDF p.233(印刷頁232)"
+  },
+  {
+   "model": "FR-E840-0060",
+   "heat_w": 75,
+   "basis": "額定電流輸出、440V、載波1kHz時發熱量；取ND(重負載)值，因 Pr.570 初始值=2(ND)；散熱片裝在盤內",
+   "source": "Drive 手冊: FR-E800 使用手冊(連接篇)(簡中).pdf, 2.3.2 变频器的发热量 (控制柜内安装散热片)",
+   "page": "PDF p.42 (印刷頁 41)",
+   "note": "LD=88W / ND=75W（標準規格；Ethernet/安全通訊規格各+1W）。Pr.570初始值2=ND 見功能篇 8.9 多重額定選擇 PDF p.233(印刷頁232)"
+  },
+  {
+   "model": "FR-E840-0095",
+   "heat_w": 112,
+   "basis": "額定電流輸出、440V、載波1kHz時發熱量；取ND(重負載)值，因 Pr.570 初始值=2(ND)；散熱片裝在盤內",
+   "source": "Drive 手冊: FR-E800 使用手冊(連接篇)(簡中).pdf, 2.3.2 变频器的发热量 (控制柜内安装散热片)",
+   "page": "PDF p.42 (印刷頁 41)",
+   "note": "LD=136W / ND=112W（標準規格；Ethernet/安全通訊規格各+1W）。Pr.570初始值2=ND 見功能篇 8.9 多重額定選擇 PDF p.233(印刷頁232)"
+  },
+  {
+   "model": "FR-E840-0170",
+   "heat_w": 197,
+   "basis": "額定電流輸出、440V、載波1kHz時發熱量；取ND(重負載)值，因 Pr.570 初始值=2(ND)；散熱片裝在盤內",
+   "source": "Drive 手冊: FR-E800 使用手冊(連接篇)(簡中).pdf, 2.3.2 变频器的发热量 (控制柜内安装散热片)",
+   "page": "PDF p.42 (印刷頁 41)",
+   "note": "LD=299W / ND=197W（標準規格；Ethernet/安全通訊規格各+1W）。Pr.570初始值2=ND 見功能篇 8.9 多重額定選擇 PDF p.233(印刷頁232)；散熱片外置(FR-E8CN)時盤內只剩控制部 ND 99W/LD 143W(PDF p.43)"
+  },
+  {
+   "model": "MR-J4-200A",
+   "heat_w": 90,
+   "basis": "額定輸出時伺服驅動器發熱量(搭 HG-SR152/202/121/201)",
+   "source": "Drive 手冊: MR-J4-A 伺服驅動器技術資料集.pdf, 表10.1 10.2 電源設備容量和發生損失",
+   "page": "PDF p.246 (10-3)",
+   "note": "伺服OFF時20W；不含回生發熱(回生另計，11.2節)；散熱必要面積1.8m²"
+  },
+  {
+   "model": "FX5U-80MT/ES",
+   "heat_w": 45,
+   "basis": "消耗功率(AC電源，CPU最大可連接構成、DC24V供給電源最大消耗時)",
+   "source": "Drive 手冊: MELSEC iQ-F FX5S_FX5UJ_FX5U_FX5UC使用手冊(硬體).pdf, 5.2 電源規格",
+   "page": "PDF p.75 (印刷頁73)",
+   "note": "這是輸入功率上限不是純損耗，當保守值用；已含供給擴充模組(如FX5-16EX/ES)的5V/24V，用45W時擴充模組不要再加，否則重複計算。DC電源款同為45W(PDF p.76)"
+  },
+  {
+   "model": "FX5-16EX/ES",
+   "heat_w": 2.54,
+   "basis": "消耗電流 DC5V 100mA + DC24V 85mA 換算 (0.1×5 + 0.085×24)",
+   "source": "Drive 手冊: MELSEC iQ-F FX5S_FX5UJ_FX5U_FX5UC使用手冊(硬體).pdf, 6.1 輸入模塊",
+   "page": "PDF p.107 (印刷頁105)",
+   "note": "計算值；電流由CPU供給，若CPU已用45W則不再加。另輸入點本身 4.0mA/DC24V×16點全ON ≈1.54W(計算值)。輸入用外部電源時24V消耗=0mA"
+  },
+  {
+   "model": "R61P",
+   "heat_w": 13.93,
+   "basis": "電源模組損耗 W_PW = 3/7 × (5V總負載電流 × 5V)；以額定輸出6.5A滿載計 3/7×32.5W",
+   "source": "三菱 FAQ show/22529(Q61P：效率約70%，損耗=輸出3/7)；iQ-R Module Configuration Manual SH-081262ENG Appendix『Calculating Heating Value of Programmable Controller』(官網PDF只讀到目錄 p.279-281，公式內容取自 manualslib 轉載頁 page 197)；6.5A 取自三菱官網 R61P 產品頁",
+   "page": "SH-081262ENG p.279-281",
+   "note": "計算值、滿載上限；實際請用實際5V負載(例：只帶R04ENCPU 1.49A→3/7×7.45=3.19W)。R61P 自身效率官方頁未列，3/7係三菱手冊通則，建議阿量用手冊原文核對一次。最大輸入視在功率130VA"
+  },
+  {
+   "model": "R04ENCPU",
+   "heat_w": 7.45,
+   "basis": "內部消耗電流 DC5V 1.49A × 5V",
+   "source": "Drive 手冊: MELSEC iQ-R 可程式控制器CPU模組用戶手冊(英文)_J版2026.pdf, 5 PERFORMANCE SPECIFICATIONS / Hardware specifications",
+   "page": "PDF p.64-65 (索引)、印刷頁約62-63",
+   "note": "文字抽出時表格欄位被打平：『RnCPU: 0.67A, RnENCPU: 1.49A』，R04ENCPU 屬 RnENCPU→1.49A；插無電池選件卡再+0.15A。此電流由R61P供給，算熱時是 W_5V 那一項，不要和R61P滿載值重複"
+  },
+  {
+   "model": "GS2110-WTBD-N",
+   "heat_w": 7.6,
+   "basis": "消耗功率 DC24V 最大負載時 7.6W(317mA)以下",
+   "source": "三菱官網 GOT SIMPLE 規格頁 mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/spec.html",
+   "page": "網頁",
+   "note": "背光OFF時3.8W(158mA)；Drive 無 GS21 硬體手冊"
+  },
+  {
+   "model": "LC1D09M7",
+   "heat_w": 3.6,
+   "basis": "線圈發熱 2…3W(取3W) + 主極 0.2W/極(AC-3, Ie=9A)×3",
+   "source": "施耐德產品資料表 LC1D09M7(TeSys Deca, 2024-07-03 版；經銷商轉存 cdn.erply.com)",
+   "page": "資料表",
+   "note": "計算值；保持功率 7VA@50Hz / 7.5VA@60Hz，吸合70VA；AC-1 時 1.56W/極。Drive 無此型錄"
+  },
+  {
+   "model": "LC1D18M7",
+   "heat_w": 5.4,
+   "basis": "線圈 3W + 0.8W/極(AC-3, 18A)×3",
+   "source": "施耐德產品資料表 LC1D18M7(2023-10-05 版；經銷商轉存 cdn.shopify.com)",
+   "page": "資料表",
+   "note": "計算值；保持 7VA@50Hz；AC-1 2.5W/極"
+  },
+  {
+   "model": "LC1D32M7",
+   "heat_w": 9.0,
+   "basis": "線圈 3W + 2W/極(AC-3, 32A)×3",
+   "source": "施耐德產品資料表 TeSys LC1D32M7(2021-09-12 版，挪威文；efobasen.efo.no 轉存)",
+   "page": "資料表",
+   "note": "計算值；保持 7VA@50Hz；AC-1 5W/極。此為舊版 TeSys D 資料表，新 Deca 版未取得"
+  },
+  {
+   "model": "LR3D(系列)",
+   "heat_w": null,
+   "basis": "",
+   "source": "施耐德 LR3D10 產品頁、LRD10/LRD143 資料表均未列每極損耗",
+   "page": "",
+   "note": "未確認：官方資料表沒有此欄；施耐德 FAQ 只給 LRD3** Everlink(LRD313=3.37W/極…LRD365=4.02W/極)，不適用 LR3D 小型號。建議軟體先讓使用者自填"
+  },
+  {
+   "model": "iC60N C16",
+   "heat_w": 2.1,
+   "basis": "每極、在額定電流時的平均損耗(W/極)",
+   "source": "施耐德 Acti9 技術型錄『Dissipated power, impedance and voltage drop』表 (UK SE7856 2013-03 p.63 與 Acti9 RTI 型錄 p.316 兩份轉存一致)",
+   "page": "型錄 p.63 / p.316",
+   "note": "每極值，3P要×3=6.3W。數值與額定對應是依 iC60 的15個額定依序對位(兩份文字抽取順序相同，且施耐德美國FAQ『1A=2.3W/極』吻合)，表格欄位未目視確認。Drive 的 iC60N 型錄無損耗表"
+  },
+  {
+   "model": "iC60N C63",
+   "heat_w": 5.6,
+   "basis": "每極、額定電流時平均損耗",
+   "source": "同上",
+   "page": "同上",
+   "note": "3P×3=16.8W；同上對位說明"
+  },
+  {
+   "model": "FAZ-C16/3",
+   "heat_w": 6.4,
+   "basis": "整台(3極)電流相關發熱 Equipment heat dissipation, current-dependent",
+   "source": "Eaton 官網 FAZ-C16/3-RT 產品頁 (skuPage.102290)",
+   "page": "網頁",
+   "note": "取自 -RT(xEffect 端子版)；FAZ-C16/3N 頁面列 Power loss 7.5W。約 2.1W/極(計算)。Drive 的 Eaton xEffect 型錄 60MB 超過下載上限未能讀"
+  },
+  {
+   "model": "DILM9-10(230V50HZ,240V60HZ)",
+   "heat_w": 2.0,
+   "basis": "線圈靜態發熱 Pvs 1.4W + 0.2W/極 Pvid ×3",
+   "source": "Eaton 官網 skuPage.276690",
+   "page": "網頁",
+   "note": "計算值；保持 3.4VA/1.4W@50Hz、4.4VA@60Hz；吸合24VA@50Hz。Ie AC-3 9A"
+  },
+  {
+   "model": "DILM12-10(230V50HZ,240V60HZ)",
+   "heat_w": 2.3,
+   "basis": "Pvs 1.4W + 0.3W/極×3",
+   "source": "Eaton 官網 skuPage.276830",
+   "page": "網頁",
+   "note": "計算值；保持 3.4VA@50Hz；吸合24VA"
+  },
+  {
+   "model": "DILM32-10(230V50HZ,240V60HZ)",
+   "heat_w": 8.7,
+   "basis": "Pvs 2.1W + 2.2W/極×3",
+   "source": "Eaton 官網 skuPage.277260",
+   "page": "網頁",
+   "note": "計算值；保持 7.1VA/2.1W@50Hz；吸合52VA"
+  },
+  {
+   "model": "ZB12-12",
+   "heat_w": 6.9,
+   "basis": "整台電流相關發熱 Pvid(設定範圍 9-12A，2.3W/極×3)",
+   "source": "Eaton 官網 skuPage.278441",
+   "page": "網頁",
+   "note": "靜態 0W。其他 ZB12 電流檔位損耗不同，需逐一查"
+  },
+  {
+   "model": "NZMB1-A100",
+   "heat_w": 21.9,
+   "basis": "Equipment heat dissipation, current-dependent (In=100A)",
+   "source": "Eaton 官網 skuPage.259079",
+   "page": "網頁",
+   "note": "額定電流下全台值"
+  },
+  {
+   "model": "NZMB2-A250",
+   "heat_w": 58.13,
+   "basis": "同上 (In=250A)",
+   "source": "Eaton 官網 skuPage.259090",
+   "page": "網頁",
+   "note": ""
+  },
+  {
+   "model": "NZMN3-A400",
+   "heat_w": 72.48,
+   "basis": "同上 (In=400A)",
+   "source": "Eaton 官網 skuPage.109670",
+   "page": "網頁",
+   "note": "其他額定(AE/ME/低額定)不同，需逐一查"
+  },
+  {
+   "model": "G2R-2 DC24",
+   "heat_w": 0.53,
+   "basis": "線圈額定消耗功率 0.53W(21.6mA, 1113Ω)",
+   "source": "OMRON 官網 G2R-□-S 規格頁 ia.omron.com/products/family/1731",
+   "page": "網頁",
+   "note": "該頁線圈表未分極數；接點損耗未計"
+  },
+  {
+   "model": "K8AK-PH1",
+   "heat_w": 4.1,
+   "basis": "Input load 約 4.1VA (以VA當W上限)",
+   "source": "OMRON K8AK-PH 型錄 Cat. No. N183-E1-03",
+   "page": "Ratings 表",
+   "note": "官方只給VA，W未列，用4.1當保守上限"
+  },
+  {
+   "model": "PNOZ X2.8P 24VACDC",
+   "heat_w": 2.5,
+   "basis": "Power consumption DC 2.5W / AC 5.5VA",
+   "source": "Pilz 官網 eshop 787301 (PNOZ X2.8P C 彈簧端子版)",
+   "page": "網頁",
+   "note": "螺絲端子版 777301 頁面讀取失敗，電氣規格預期相同但未確認；Drive 只有 PNOZ s3/s7 手冊"
+  },
+  {
+   "model": "AD1048-24FS",
+   "heat_w": 9.83,
+   "basis": "48W×(1/0.83−1)，效率83%(額定負載、230VAC)",
+   "source": "Acro AD1048FS Series 資料表 REV. Oct.12 2009(Acro 官網檔案 s.web66.com.tw)",
+   "page": "資料表",
+   "note": "計算值；型號後綴請確認(FS系列)"
+  },
+  {
+   "model": "AD1150M-24F",
+   "heat_w": 37.5,
+   "basis": "150W×(1/0.80−1)，效率80%",
+   "source": "Acro AD1150MF Series 資料表 REV. Jan.15 2010",
+   "page": "資料表",
+   "note": "計算值；確認是否為 MF 系列"
+  },
+  {
+   "model": "AD1240-24C",
+   "heat_w": 56.3,
+   "basis": "240W×(1/0.81−1)，效率81%",
+   "source": "Acro AD1240C Series 資料表 REV. Oct.21 2009",
+   "page": "資料表",
+   "note": "計算值；另有 AD1240MS 系列未查"
+  },
+  {
+   "model": "AD1360-24C",
+   "heat_w": 84.4,
+   "basis": "360W×(1/0.81−1)，效率81%",
+   "source": "Acro AD1360C Series 資料表 REV. Oct.16 2009",
+   "page": "資料表",
+   "note": "計算值；滿載值，實際負載低時要用實際輸出功率算"
+  },
+  {
+   "model": "SC-E02~SC-E05 (AC線圈)",
+   "heat_w": 2.8,
+   "basis": "線圈保持時功率損失 2.7W@50Hz / 2.8W@60Hz",
+   "source": "AutomationDirect 富士 SC-E 型錄(fujimc9150.pdf) AC Coil Characteristics",
+   "page": "tMRC-50",
+   "note": "保持9VA、吸合90/95VA。主接點每極損耗未找到→未確認；DC線圈 E02G-E05G 為7W"
+  },
+  {
+   "model": "SC-E1~SC-E2S (AC線圈)",
+   "heat_w": 3.8,
+   "basis": "線圈保持 3.6W@50Hz / 3.8W@60Hz",
+   "source": "同上",
+   "page": "tMRC-50",
+   "note": "保持12.7/12.4VA；E3/E4 為4.5/5W；DC E1G-E2SG 9W"
+  },
+  {
+   "model": "富士 BW 系列 MCCB",
+   "heat_w": null,
+   "basis": "",
+   "source": "富士 G-TWIN 型錄 62D1-E-0112d 無損耗表",
+   "page": "",
+   "note": "未確認：型錄只有附件線圈功率，無每極損耗；建議向富士代理商索取或讓使用者自填"
+  }
+ ],
+ "formulas": {
+  "surface_dissipation": {
+   "formula": "Qs = k × A × ΔT  [W]",
+   "k_sheet_steel": 5.5,
+   "k_unit": "W/m²K（靜止空氣、鋼板）",
+   "source": "Rittal Technical System Catalogue Climate Control p.6；Rittal 技術手冊 5_1933(2023-09) p.59；Rittal 白皮書 4_7698",
+   "note": "三菱 MR-J4-A 技術資料集式(10.1) A=P/(K·ΔT)，K=5~6，建議盤內溫升≤10°C(PDF p.247)。塗裝鋼板/不鏽鋼/鋁/塑膠的k值本次未取得官方數字→未確認"
+  },
+  "effective_area_IEC_TR_60890": {
+   "unit": "m，A單位m²",
+   "source": "Rittal 技術手冊 5_1933 (2023-09) 引 IEC TR 60890 / VDE 0660-507",
+   "free_standing_single": "A = 1.8·H·(W+D) + 1.4·W·D",
+   "wall_mounted_single": "A = 1.4·W·(H+D) + 1.8·D·H",
+   "row_end_free_standing": "A = 1.4·D·(H+W) + 1.8·W·H",
+   "row_end_wall_mounted": "A = 1.4·H·(W+D) + 1.4·W·D",
+   "row_middle_free_standing": "A = 1.8·W·H + 1.4·W·D + D·H",
+   "row_middle_wall_mounted": "A = 1.4·W·(H+D) + D·H",
+   "row_middle_wall_mounted_roof_covered": "A = 1.4·W·H + 0.7·W·D + D·H"
+  },
+  "fan_airflow": {
+   "formula": "V = f × (Qv − Qs) / ΔT  [m³/h]（粗估 V = 3.1 × Qv / ΔT）",
+   "f_by_altitude_m3K_per_Wh": {
+    "0-100m": 3.1,
+    "100-250m": 3.2,
+    "250-500m": 3.3,
+    "500-750m": 3.4,
+    "750-1000m": 3.5
+   },
+   "source": "Rittal Climate Control 型錄 p.7；Rittal 技術手冊 5_1933 p.59",
+   "note": "p.7 文字抽取 250-500m 的 3.3 有缺字，由 5_1933 補齊。ΔT = 盤內允許溫度 Ti − 外氣 Tu"
+  },
+  "cooling_unit": {
+   "formula": "Qk = Qv − k × A × (Ti − Tu)  [W]",
+   "source": "Rittal 技術手冊 5_1933 p.59；Rittal 白皮書 4_7698 (QE = Qv − k·A·ΔT)",
+   "note": "Tu>Ti 時外部熱會流入，(Ti−Tu)為負，Qk 變大"
+  },
+  "heat_exchanger": {
+   "formula": "qw = (Qv − k × A × ΔT) / ΔT  [W/K]",
+   "source": "Rittal Climate Control 型錄 p.14、5_1933 p.59",
+   "note": "兩處文字抽取都有缺符號，除以ΔT 係依單位W/K推定→建議目視確認"
+  },
+  "plc_heat_mitsubishi": {
+   "formula": "W = W_PW + W_5V + W_24V + W_OUT + W_IN + W_S；W_PW = 3/7 × (ΣI_5V × 5)",
+   "source": "MELSEC iQ-R Module Configuration Manual SH-081262ENG Appendix 9/10(manualslib 轉載 p.197)；三菱 FAQ 22529",
+   "note": "3/7 = 電源效率約70%時損耗/輸出比"
+  },
+  "psu_loss": {
+   "formula": "Ploss = Pout × (1/η − 1)",
+   "note": "通用換算"
+  }
+ }
+}
