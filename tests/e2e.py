@@ -98,7 +98,12 @@ def close_modal():
         page.click("#modalX"); page.wait_for_timeout(100)
 
 
+def fit():
+    page.evaluate("()=>PL.action('fit')"); page.wait_for_timeout(150)
+
+
 def lib_drop(query, x, y, alt=False):
+    fit()
     page.fill("#libSearch", query); page.wait_for_timeout(200)
     li = page.locator(".li[data-pid]").first
     b = li.bounding_box()
@@ -274,7 +279,7 @@ def _():
     page.click("[data-lt=macro]"); page.wait_for_timeout(150)
     m = page.locator("#macroList .li[data-mi]").last
     n0 = len(items("part"))
-    b = m.bounding_box(); page.mouse.move(b["x"] + 20, b["y"] + 8); page.mouse.down(); page.mouse.move(*mm(300, 1100), steps=15); page.mouse.up(); page.wait_for_timeout(200)
+    fit(); b = m.bounding_box(); page.mouse.move(b["x"] + 20, b["y"] + 8); page.mouse.down(); page.mouse.move(*mm(300, 1100), steps=15); page.mouse.up(); page.wait_for_timeout(200)
     n1 = len(items("part"))
     page.click("[data-lt=lib]")
     assert n1 == n0 + 3, (n0, n1)
@@ -337,7 +342,7 @@ def _():
     ids = ev("()=>{const s=PL.curSurface(),P=s.items.filter(i=>i.kind==='part');const inR=(c,r)=>c[0]>=r.x&&c[0]<=r.x+r.w&&c[1]>=r.y&&c[1]<=r.y+r.h;return P.filter(i=>{const c=PL.center(i);return !P.some(o=>o!==i&&inR(c,PL.rect(o)))}).slice(0,2).map(i=>i.id)}")
     assert len(ids) == 2, ids
     a = ev("(id)=>PL.center(PL.byId(id))", ids[0]); b = ev("(id)=>PL.center(PL.byId(id))", ids[1])
-    page.click("[data-tool=measure]"); page.wait_for_timeout(100)
+    fit(); page.click("[data-tool=measure]"); page.wait_for_timeout(100)
     if page.locator("#mMode").count():
         page.select_option("#mMode", "edge")
     page.mouse.click(*mm(*a)); page.wait_for_timeout(100); page.mouse.click(*mm(*b)); page.wait_for_timeout(200)
@@ -490,12 +495,13 @@ def _():
     ws.append(["位號", "型號", "數量", "說明"]); ws.append(["", "LC1D09M7", 3, "接觸器"]); ws.append(["", "FR-E840-0170-5-60", 1, "變頻器"]); ws.append(["", "不存在的料XYZ", 1, "測試"])
     wb.save(p)
     api_path("import_bom_excel", p)
+    page.click("[data-lt=todo]"); page.wait_for_timeout(150)
     page.click("[data-act=bomImport]"); page.wait_for_timeout(800)
     page.click("[data-lt=todo]"); page.wait_for_timeout(200)
     t = page.inner_text("#todoList")
     shot("待放零件")
     li = page.locator("#todoList [data-pid]").first
-    b = li.bounding_box(); page.mouse.move(b["x"] + 20, b["y"] + 8); page.mouse.down(); page.mouse.move(*mm(500, 1180), steps=15); page.mouse.up(); page.wait_for_timeout(200)
+    fit(); b = li.bounding_box(); page.mouse.move(b["x"] + 20, b["y"] + 8); page.mouse.down(); page.mouse.move(*mm(500, 1180), steps=15); page.mouse.up(); page.wait_for_timeout(200)
     t2 = page.inner_text("#todoList")
     page.click("[data-lt=lib]")
     assert t != t2, "清單沒有變"
@@ -542,7 +548,7 @@ def _():
 def _():
     page.click("[data-act=view3d]"); page.wait_for_timeout(500); assert modal_open()
     c = page.locator("#v3c").bounding_box()
-    drag((c["x"] + c["width"] / 2, c["y"] + c["height"] / 2), (c["x"] + c["width"] / 2 + 150, c["y"] + c["height"] / 2 + 40))
+    drag((c["x"] + c["width"] / 2, c["y"] + c["height"] / 2), (c["x"] + c["width"] / 2 + 60, c["y"] + c["height"] / 2 + 20))
     page.mouse.wheel(0, -300); page.wait_for_timeout(200)
     nonblank = ev("()=>{const c=document.getElementById('v3c');const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<d.length;i+=400)if(d[i+3]>0&&(d[i]<240||d[i+1]<240))n++;return n}")
     assert nonblank > 50, nonblank

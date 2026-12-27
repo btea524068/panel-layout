@@ -67,8 +67,9 @@
         if (g[1] < 0 && rb.x >= ra.x + ra.w - 0.05 && g[0] >= 0 && (!right || g[0] < right.g)) right = { g: g[0], b: rb };
         if (g[0] < 0 && rb.y >= ra.y + ra.h - 0.05 && g[1] >= 0 && (!below || g[1] < below.g)) below = { g: g[1], b: rb };
       });
-      if (right && right.g < 400 && a.kind === 'part') { const y = (Math.max(ra.y, right.b.y) + Math.min(ra.y + ra.h, right.b.y + right.b.h)) / 2; out.push({ x1: ra.x + ra.w, x2: ra.x + ra.w + right.g, y1: y, y2: y, v: PL.r1(right.g), o: 'h' }); }
-      if (below && below.g < 400 && a.kind === 'part') { const x = (Math.max(ra.x, below.b.x) + Math.min(ra.x + ra.w, below.b.x + below.b.w)) / 2; out.push({ x1: x, x2: x, y1: ra.y + ra.h, y2: ra.y + ra.h + below.g, v: PL.r1(below.g), o: 'v' }); }
+      // 靠緊（0 mm）的不標，畫面才不會一堆 0
+      if (right && right.g >= 0.5 && right.g < 400 && a.kind === 'part') { const y = (Math.max(ra.y, right.b.y) + Math.min(ra.y + ra.h, right.b.y + right.b.h)) / 2; out.push({ x1: ra.x + ra.w, x2: ra.x + ra.w + right.g, y1: y, y2: y, v: PL.r1(right.g), o: 'h' }); }
+      if (below && below.g >= 0.5 && below.g < 400 && a.kind === 'part') { const x = (Math.max(ra.x, below.b.x) + Math.min(ra.x + ra.w, below.b.x + below.b.w)) / 2; out.push({ x1: x, x2: x, y1: ra.y + ra.h, y2: ra.y + ra.h + below.g, v: PL.r1(below.g), o: 'v' }); }
     });
     return out;
   };
