@@ -158,6 +158,8 @@ def draw_dim(pg, p, min_text=1.6):
 
 def paper_size(opt):
     w, h = opt.get("paperW", 420), opt.get("paperH", 297)
+    if opt.get("landscape") == "auto":
+        return max(w, h), min(w, h)
     if opt.get("landscape", True) and h > w:
         w, h = h, w
     if not opt.get("landscape", True) and w > h:
@@ -195,6 +197,8 @@ def export_pdf(path, drawing, opt):
     pages{layout, cutout, bom, cuts, title}, company"""
     register_font()
     pw, ph = paper_size(opt)
+    base = (pw, ph)
+    auto = opt.get("landscape") == "auto"
     m = dict(t=5, b=5, l=5, r=5)
     if opt.get("scaleMode") == "margin":
         m.update(opt.get("margins") or {})
@@ -230,14 +234,18 @@ def export_pdf(path, drawing, opt):
             pg = Page(c, pw, ph, (ox, oy), region, s)
             c.saveState()
             p = c.beginPath()
-            p.rect(a[0] * mm, (ph - a[1] - a[3]) * mm, a[2] * mm, a[3] * mm)
+            # 只畫這一段（區域外的不畫），也不超出可用範圍
+            cx0, cy0 = max(a[0], ox), max(a[1], oy)
+            cx1, cy1 = min(a[0] + a[2], ox + region[2] * s), min(a[1] + a[3], oy + region[3] * s)
+            p.rect(cx0 * mm, (ph - cy1) * mm, (cx1 - cx0) * mm, (cy1 - cy0) * mm)
             c.clipPath(p, stroke=0, fill=0)
             draw_prims(pg, sf["prims"], layers=layers)
             if extra:
                 extra(pg)
             c.restoreState()
             return scale_txt(s)
-        jobs.append((title, run))
+        # 方向「自動」：寬的圖用橫式、高的圖用直式
+        jobs.append((title, run, ("L" if region[2] >= region[3] else "P") if auto else None))
 
     for sf in drawing.get("surfaces", []):
         full = (-40, -40, sf["W"] + 80, sf["H"] + 80)
@@ -255,8 +263,10 @@ def export_pdf(path, drawing, opt):
             else:
                 layout_job(sf, full, "%s 配置圖" % sf["name"])
                 if paging == "segments" and sf.get("segments"):
-                    for i, (y0, y1) in enumerate(sf["segments"]):
-                        layout_job(sf, (-30, y0 - 10, sf["W"] + 60, (y1 - y0) + 20), "%s 第 %d 段（%d～%d）" % (sf["name"], i + 1, y0, y1))
+                    for i, sg in enumerate(sf["segments"]):
+                        y0, y1 = sg[0], sg[1]
+                        x0, x1 = (sg[2], sg[3]) if len(sg) > 3 else (-30, sf["W"] + 30)
+                        layout_job(sf, (x0, y0 - 10, x1 - x0, (y1 - y0) + 20), "%s 第 %d 段（%d～%d）" % (sf["name"], i + 1, y0, y1))
         if pages.get("cutout", True) and sf.get("cutouts"):
             cuts = sf["cutouts"]
 
@@ -270,19 +280,24 @@ def export_pdf(path, drawing, opt):
             layout_job(sf, full, "%s 開孔圖" % sf["name"], layers=("外框", "開孔", "尺寸"), extra=numbers)
             rows = [["編號", "位號", "型號", "開孔", "中心 X", "中心 Y"]] + [[str(q["no"]), q["tag"], q["model"], q["shape"] + (" 缺口 %.1f" % q["notch"] if q.get("notch") else ""), "%.1f" % q["cx"], "%.1f" % q["cy"]] for q in cuts]
             for t, chunk in _table_pages(rows, "%s 開孔表（座標從左上角起算，mm）" % sf["name"], ph, area, [12, 22, 40, 26, 18, 18]):
-                jobs.append(t)
+                jobs.append(t + (None,))
     if pages.get("bom", True) and drawing.get("bom"):
         rows = [["位號", "品名", "廠牌", "型號", "數量", "安裝面"]] + [[b["tags"], b.get("name") or b["cat"], b["brand"], b["model"], str(b["qty"]), b["surfaces"]] for b in drawing["bom"]]
-        jobs.extend(t for t, _ in _table_pages(rows, "零件清單", ph, area, [34, 18, 12, 26, 6, 14]))
+        jobs.extend(t + (None,) for t, _ in _table_pages(rows, "零件清單", ph, area, [34, 18, 12, 26, 6, 14]))
     if pages.get("cuts", True) and drawing.get("cuts", {}).get("rows"):
         cu = drawing["cuts"]
         rows = [["安裝面", "項目", "長度 mm"]] + [[r["surface"], r["name"], "%.0f" % r["len"]] for r in cu["rows"]]
         rows += [["合計", s["name"], "%.0f（約 %d 支 2 m）" % (s["len"], s["bars2m"])] for s in cu["sum"]]
-        jobs.extend(t for t, _ in _table_pages(rows, "線槽與 DIN 軌裁切長度", ph, area, [30, 40, 30]))
+        jobs.extend(t + (None,) for t, _ in _table_pages(rows, "線槽與 DIN 軌裁切長度", ph, area, [30, 40, 30]))
     c = canvas.Canvas(path, pagesize=(pw * mm, ph * mm))
     c.setTitle(info.get("name", "盤面配置"))
     total = len(jobs)
-    for i, (title, run) in enumerate(jobs, 1):
+    for i, (title, run, orient) in enumerate(jobs, 1):
+        if orient == "P":
+            pw, ph = min(base), max(base)
+        else:
+            pw, ph = base
+        c.setPageSize((pw * mm, ph * mm))
         st = run(c) or "—"
         if use_tb:
             title_block(c, pw, ph, m, info, title, st, i, total)
@@ -290,7 +305,7 @@ def export_pdf(path, drawing, opt):
             _text(c, m["l"] * mm, (ph - m["t"] - 3) * mm, title, 3.0)
         c.showPage()
     c.save()
-    return {"path": path, "pages": total, "titles": [t for t, _ in jobs], "font": _font_ok or ""}
+    return {"path": path, "pages": total, "titles": [j[0] for j in jobs], "font": _font_ok or ""}
 
 
 def _table_pages(rows, title, ph, area_fn, weights):

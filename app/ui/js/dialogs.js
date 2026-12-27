@@ -229,12 +229,12 @@
   };
   // ---------- 輸出 ----------
   PL.openExportPdf = function () {
-    const st = S.app.pdf || { paper: 'A3', landscape: true, scaleMode: 'margin', margins: { t: 10, b: 10, l: 10, r: 10 }, ratio: 10, paging: 'segments', pages: { layout: true, cutout: true, bom: true, cuts: true, title: true }, autoDims: true, clear: false };
+    const st = S.app.pdf || { paper: 'A3', landscape: 'auto', scaleMode: 'margin', margins: { t: 10, b: 10, l: 10, r: 10 }, ratio: 10, paging: 'segments', pages: { layout: true, cutout: true, bom: true, cuts: true, title: true }, autoDims: true, clear: false };
     const surf = S.proj.surfaces.map(s => ck('pxS_' + s.id, esc(s.name), true)).join('');
     const body = '<div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="sec">紙張與比例</div>' +
       fld('紙張', '<select id="pxPaper">' + PL.PAPERS.map(p => '<option' + (p[0] === st.paper ? ' selected' : '') + ' value="' + p[0] + '">' + p[0] + '（' + p[1] + '×' + p[2] + '）</option>').join('') + '<option value="custom"' + (st.paper === 'custom' ? ' selected' : '') + '>自訂尺寸</option></select>') +
       '<div class="grid2">' + fld('自訂 寬', inp('pxPW', st.pw || 297, 60, 'number')) + fld('自訂 高', inp('pxPH', st.ph || 420, 60, 'number')) + '</div>' +
-      fld('方向', '<select id="pxLand"><option value="1"' + (st.landscape ? ' selected' : '') + '>橫式</option><option value="0"' + (!st.landscape ? ' selected' : '') + '>直式</option></select>') +
+      fld('方向', '<select id="pxLand"><option value="auto"' + (st.landscape === 'auto' ? ' selected' : '') + '>自動（每頁依圖形）</option><option value="1"' + (st.landscape === true ? ' selected' : '') + '>橫式</option><option value="0"' + (st.landscape === false ? ' selected' : '') + '>直式</option></select>') +
       '<div class="small muted">縮放方式</div>' + ['fill:填滿頁面', 'margin:留邊（上下左右可改）', 'fixed:固定比例（大盤面會切成多頁）'].map(x => { const [k, t] = x.split(':'); return '<label class="ck"><input type="radio" name="pxScale" value="' + k + '"' + (st.scaleMode === k ? ' checked' : '') + '>' + t + '</label>'; }).join('') +
       '<div class="grid2">' + fld('上', inp('pxMt', st.margins.t, 50, 'number')) + fld('下', inp('pxMb', st.margins.b, 50, 'number')) + fld('左', inp('pxMl', st.margins.l, 50, 'number')) + fld('右', inp('pxMr', st.margins.r, 50, 'number')) + '</div>' + fld('固定比例 1:', inp('pxRatio', st.ratio, 60, 'number')) +
       '</div><div><div class="sec">分頁方式</div>' + ['surface:每個安裝面一頁', 'segments:每個面一頁全圖＋依線槽分段放大', 'tile:依固定比例切成多頁'].map(x => { const [k, t] = x.split(':'); return '<label class="ck"><input type="radio" name="pxPaging" value="' + k + '"' + (st.paging === k ? ' checked' : '') + '>' + t + '</label>'; }).join('') +
@@ -242,7 +242,7 @@
       '<div class="sec">安裝面</div>' + surf + '</div></div>';
     PL.modal('輸出 PDF', body, [{ label: '取消' }, { label: '輸出 PDF', primary: true, id: 'pxGo', act: async () => {
       const paper = v('pxPaper'), pp = PL.PAPERS.find(p => p[0] === paper);
-      const o = { paper: paper, pw: nv('pxPW'), ph: nv('pxPH'), landscape: v('pxLand') === '1', scaleMode: (document.querySelector('input[name=pxScale]:checked') || {}).value || 'margin',
+      const o = { paper: paper, pw: nv('pxPW'), ph: nv('pxPH'), landscape: v('pxLand') === 'auto' ? 'auto' : v('pxLand') === '1', scaleMode: (document.querySelector('input[name=pxScale]:checked') || {}).value || 'margin',
         margins: { t: nv('pxMt'), b: nv('pxMb'), l: nv('pxMl'), r: nv('pxMr') }, ratio: Math.max(1, nv('pxRatio') || 10), paging: (document.querySelector('input[name=pxPaging]:checked') || {}).value || 'segments',
         pages: { layout: v('pxLayout'), cutout: v('pxCut'), bom: v('pxBom'), cuts: v('pxCuts'), title: v('pxTitle') }, autoDims: v('pxDims'), clear: v('pxClear') };
       S.app.pdf = o; PL.saveApp();

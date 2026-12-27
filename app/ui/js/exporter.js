@@ -74,9 +74,10 @@
       segs = segs.filter(g => partRects.some(r => r.y < g[1] && r.y + r.h > g[0]));
       // 門板、側板沒有線槽時：依零件上下分群，每群一頁放大
       if (!bands.length && partRects.length) {
-        const ys = partRects.map(r => [r.y, r.y + r.h]).sort((a, b) => a[0] - b[0]); const grp = [];
-        ys.forEach(q => { const g = grp[grp.length - 1]; if (g && q[0] - g[1] < 150) g[1] = Math.max(g[1], q[1]); else grp.push(q.slice()); });
-        segs = grp.map(g => [r1(Math.max(0, g[0] - 60)), r1(Math.min(s.H, g[1] + 60))]).filter(g => (g[1] - g[0]) < s.H * 0.7);
+        const ys = partRects.map(r => [r.y, r.y + r.h, r.x, r.x + r.w]).sort((a, b) => a[0] - b[0]); const grp = [];
+        ys.forEach(q => { const g = grp[grp.length - 1]; if (g && q[0] - g[1] < 150) { g[1] = Math.max(g[1], q[1]); g[2] = Math.min(g[2], q[2]); g[3] = Math.max(g[3], q[3]); } else grp.push(q.slice()); });
+        // 只放大有零件的那一塊（上下、左右都留 60 mm）
+        segs = grp.map(g => [r1(Math.max(0, g[0] - 60)), r1(Math.min(s.H, g[1] + 60)), r1(Math.max(-30, g[2] - 60)), r1(Math.min(s.W + 30, g[3] + 60))]).filter(g => (g[1] - g[0]) < s.H * 0.7);
       }
       // 開孔清單（門板、側板）
       const cut = []; let no = 1;
