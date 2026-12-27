@@ -492,7 +492,7 @@ def _():
     import openpyxl
     p = os.path.join(OUT, "料單.xlsx")
     wb = openpyxl.Workbook(); ws = wb.active
-    ws.append(["位號", "型號", "數量", "說明"]); ws.append(["", "LC1D09M7", 3, "接觸器"]); ws.append(["", "FR-E840-0170-5-60", 1, "變頻器"]); ws.append(["", "不存在的料XYZ", 1, "測試"])
+    ws.append(["位號", "型號", "數量", "說明"]); ws.append(["", "LC1D09M7", 10, "接觸器"]); ws.append(["", "FR-E840-0170-5-60", 1, "變頻器"]); ws.append(["", "不存在的料XYZ", 1, "測試"])
     wb.save(p)
     api_path("import_bom_excel", p)
     page.click("[data-lt=todo]"); page.wait_for_timeout(150)
