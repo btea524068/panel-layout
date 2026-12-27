@@ -17,8 +17,9 @@
   PL.byId = id => PL.curSurface().items.find(i => i.id === id);
   PL.selItems = () => PL.curSurface().items.filter(i => S.sel.has(i.id));
   PL.commit = function () { S.hist.push(JSON.stringify(S.proj)); S.dirty = true; };
-  PL.undo = function () { const p = S.hist.undo(JSON.stringify(S.proj)); if (p) { S.proj = JSON.parse(p); S.sel.clear(); PL.refresh(); } };
-  PL.redo = function () { const p = S.hist.redoOne(JSON.stringify(S.proj)); if (p) { S.proj = JSON.parse(p); S.sel.clear(); PL.refresh(); } };
+  const keepSel = () => { const ids = new Set(PL.curSurface().items.map(i => i.id)); S.sel = new Set([...S.sel].filter(id => ids.has(id))); };
+  PL.undo = function () { const p = S.hist.undo(JSON.stringify(S.proj)); if (p) { S.proj = JSON.parse(p); keepSel(); PL.refresh(); } };
+  PL.redo = function () { const p = S.hist.redoOne(JSON.stringify(S.proj)); if (p) { S.proj = JSON.parse(p); keepSel(); PL.refresh(); } };
   PL.refresh = function (light) {
     if (!S.proj) return;
     if (!PL.curSurface()) S.surf = S.proj.surfaces[0] && S.proj.surfaces[0].id;

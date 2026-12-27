@@ -4,7 +4,9 @@
   const $ = id => document.getElementById(id);
   let modalStack = null;
   PL.modal = function (title, body, buttons, width) {
-    $('modalTitle').textContent = title; $('modalBody').innerHTML = body;
+    // 每次換新的內容區，前一個對話框掛的事件不會留下來
+    const old = $('modalBody'), nb = old.cloneNode(false); old.parentNode.replaceChild(nb, old);
+    $('modalTitle').textContent = title; nb.innerHTML = body;
     $('modal').style.width = width ? width + 'px' : '';
     const foot = $('modalFoot'); foot.innerHTML = '';
     (buttons || [{ label: '關閉' }]).forEach(b => {

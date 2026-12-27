@@ -70,6 +70,7 @@ def step(name, area):
         print(("PASS " if ok else "FAIL ") + area + " / " + name + " " + str(info)[:200], flush=True)
         try:
             page.keyboard.press("Escape")
+            page.evaluate("()=>{PL.closeModal&&PL.closeModal();const m=document.getElementById('menuPop');m&&m.classList.add('hidden');if(PL.S.tool!=='select')PL.setTool('select')}")
         except Exception:  # noqa
             pass
         return fn
@@ -180,7 +181,7 @@ def _():
         rails = items("rail")
     r = rails[0]
     it = lib_drop("LC1D09", r["x"] + 80, r["y"] + 9)
-    ry = ev("(id)=>{const it=PL.byId(id);return [PL.rect(it).y+PL.railOffset(it.p), PL.rect(PL.curSurface().items.find(i=>i.kind==='rail')).y+17.5]}", it["id"])
+    ry = ev("(id)=>{const it=PL.byId(id);return [PL.rect(it).y+PL.railOffset(it), PL.rect(PL.curSurface().items.find(i=>i.kind==='rail')).y+17.5]}", it["id"])
     assert abs(ry[0] - ry[1]) < 1.5, ry
     return "零件軌道中心 %.1f／軌道中心 %.1f" % tuple(ry)
 
@@ -194,7 +195,7 @@ def _():
     rect = ev("(id)=>PL.rect(PL.byId(id))", it["id"])
     for k in ["rail", "edge", "duct", "clearEdge"]:
         page.click("[data-snap=%s]" % k)
-    off = ev("(id)=>Math.abs(PL.rect(PL.byId(id)).y+PL.railOffset(PL.byId(id).p)-(PL.rect(PL.curSurface().items.find(i=>i.kind==='rail')).y+17.5))", it["id"])
+    off = ev("(id)=>Math.abs(PL.rect(PL.byId(id)).y+PL.railOffset(PL.byId(id))-(PL.rect(PL.curSurface().items.find(i=>i.kind==='rail')).y+17.5))", it["id"])
     assert off > 10, off
     return "吸附設定 %s，偏離軌道 %.1f mm" % (json.dumps(on, ensure_ascii=False)[:120], off)
 
@@ -203,7 +204,7 @@ def _():
 def _():
     r = items("rail")[0]
     it = lib_drop("LC1D09", r["x"] + 500, r["y"] + 35, alt=True)
-    off = ev("(id)=>Math.abs(PL.rect(PL.byId(id)).y+PL.railOffset(PL.byId(id).p)-(PL.rect(PL.curSurface().items.find(i=>i.kind==='rail')).y+17.5))", it["id"])
+    off = ev("(id)=>Math.abs(PL.rect(PL.byId(id)).y+PL.railOffset(PL.byId(id))-(PL.rect(PL.curSurface().items.find(i=>i.kind==='rail')).y+17.5))", it["id"])
     assert off > 10, off
     return "偏離 %.1f mm" % off
 
@@ -333,8 +334,9 @@ def _():
 
 @step("量測：兩元件邊到邊（三角形 ΔX、ΔY、斜距）", "量測")
 def _():
-    ps = [i for i in items("part")][:2]
-    a = ev("(id)=>PL.center(PL.byId(id))", ps[0]["id"]); b = ev("(id)=>PL.center(PL.byId(id))", ps[1]["id"])
+    ids = ev("()=>{const s=PL.curSurface(),P=s.items.filter(i=>i.kind==='part');const inR=(c,r)=>c[0]>=r.x&&c[0]<=r.x+r.w&&c[1]>=r.y&&c[1]<=r.y+r.h;return P.filter(i=>{const c=PL.center(i);return !P.some(o=>o!==i&&inR(c,PL.rect(o)))}).slice(0,2).map(i=>i.id)}")
+    assert len(ids) == 2, ids
+    a = ev("(id)=>PL.center(PL.byId(id))", ids[0]); b = ev("(id)=>PL.center(PL.byId(id))", ids[1])
     page.click("[data-tool=measure]"); page.wait_for_timeout(100)
     if page.locator("#mMode").count():
         page.select_option("#mMode", "edge")
@@ -395,7 +397,9 @@ def _():
 def _():
     n0 = ev("()=>PL.S.proj.surfaces.length")
     page.click("[data-menu=insert]"); page.locator("#menuPop div", has_text="安裝面").first.click(); page.wait_for_timeout(200)
-    assert modal_open(); shot("安裝面對話框")
+    assert modal_open()
+    page.fill("#sfName", "右側板"); page.select_option("#sfKind", "side"); page.fill("#sfW", "400"); page.fill("#sfH", "1800")
+    shot("安裝面對話框")
     page.click("#modalFoot .primary"); page.wait_for_timeout(200)
     n1 = ev("()=>PL.S.proj.surfaces.length")
     assert n1 == n0 + 1, (n0, n1)
@@ -404,9 +408,7 @@ def _():
 
 @step("風扇放到側板、點一下看開孔", "安裝面")
 def _():
-    names = ev("()=>PL.S.proj.surfaces.map(s=>s.name)")
-    side = [n for n in names if "側" in n][0]
-    tab(side)
+    tab("右側板")
     fan = lib_drop("KA1238", 150, 200)
     page.mouse.click(*mm(fan["x"] + 10, fan["y"] + 10)); page.wait_for_timeout(150)
     cut = ev("(id)=>PL.cutout(PL.byId(id))", fan["id"])
@@ -660,7 +662,10 @@ def _():
 
 
 browser.close(); pw.stop()
-proc.terminate()
+if os.name == "nt":
+    subprocess.call(["taskkill", "/F", "/T", "/PID", str(proc.pid)])
+else:
+    proc.terminate()
 ok = sum(r["ok"] for r in results); bad = [r for r in results if not r["ok"]]
 json.dump(results, open(os.path.join(OUT, "results.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 with open(os.path.join(OUT, "測試結果.md"), "w", encoding="utf-8") as f:

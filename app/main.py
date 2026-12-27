@@ -227,7 +227,7 @@ class Api:
 
     def export_library_excel(self, parts, path=None):
         from excelio import export_library
-        path = path or self._ask_save("零件庫", ".xlsx", "Excel", self.store.lib_dir)
+        path = path or self._ask_save("零件庫", ".xlsx", "Excel")
         return {"path": export_library(path, parts)} if path else None
 
     def import_library_excel(self, path=None):

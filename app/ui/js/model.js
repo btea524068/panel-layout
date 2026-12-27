@@ -228,7 +228,9 @@
     let x = PL.rect(arr[0]).x + PL.rect(arr[0]).w;
     for (let i = 1; i < arr.length; i++) {
       const prev = PL.clearOf(arr[i - 1]), cur = PL.clearOf(arr[i]);
-      const need = Math.max(gap, useClear ? Math.max(prev.r, cur.l) : 0);
+      // DIN 軌上的模組（斷路器、繼電器等）本來就並排靠緊；其他零件留零件間距
+      const din = arr[i - 1].p.mount === 'din' && arr[i].p.mount === 'din';
+      const need = Math.max(din ? 0 : gap, useClear ? Math.max(prev.r, cur.l) : 0);
       arr[i].x = r1(x + need); x = arr[i].x + PL.rect(arr[i]).w;
     }
   };

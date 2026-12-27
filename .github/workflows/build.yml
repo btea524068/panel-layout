@@ -56,20 +56,20 @@ jobs:
       - name: 測試結果推到 test-results 分支
         if: always()
         run: |
-          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
           $sha = "${{ github.sha }}".Substring(0,7)
-          New-Item -ItemType Directory -Force res | Out-Null
-          Copy-Item -Recurse -Force e2e_out\shots res\shots -ErrorAction SilentlyContinue
-          Copy-Item -Force e2e_out\*.md res\ -ErrorAction SilentlyContinue
-          Copy-Item -Force e2e_out\results.json res\ -ErrorAction SilentlyContinue
-          Get-ChildItem e2e_out\appdata\匯出 -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 3MB } | ForEach-Object { New-Item -ItemType Directory -Force res\outputs | Out-Null; Copy-Item $_.FullName res\outputs\ }
-          "$sha e2e=${{ steps.e2e.outcome }} win=${{ steps.win.outcome }}" | Out-File -Encoding utf8 res\STATUS.txt
-          git fetch origin test-results 2>$null
-          git checkout --orphan tr; git rm -rf --cached . | Out-Null
-          Get-ChildItem -Force | Where-Object { $_.Name -notin @('.git','res') } | Remove-Item -Recurse -Force
-          Move-Item res\* . ; Remove-Item res
-          git add -A; git commit -m "測試結果 $sha" | Out-Null
-          git push -f origin tr:test-results
+          $r = Join-Path $env:RUNNER_TEMP "res"
+          New-Item -ItemType Directory -Force $r | Out-Null
+          Copy-Item -Recurse -Force e2e_out\shots (Join-Path $r "shots") -ErrorAction SilentlyContinue
+          Copy-Item -Force e2e_out\*.md $r -ErrorAction SilentlyContinue
+          Copy-Item -Force e2e_out\results.json $r -ErrorAction SilentlyContinue
+          $o = Join-Path $r "outputs"; New-Item -ItemType Directory -Force $o | Out-Null
+          Get-ChildItem e2e_out\appdata\匯出 -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 3MB } | ForEach-Object { Copy-Item $_.FullName $o }
+          "$sha e2e=${{ steps.e2e.outcome }} win=${{ steps.win.outcome }}" | Out-File -Encoding utf8 (Join-Path $r "STATUS.txt")
+          Set-Location $r
+          git init -q; git checkout -q -b test-results
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git add -A; git commit -qm "測試結果 $sha"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results
       - name: 測試沒過就標失敗
         if: steps.e2e.outcome != 'success' || steps.win.outcome != 'success'
         run: exit 1
