@@ -28,6 +28,14 @@ jobs:
         run: node tests/test_logic.js
       - name: 做 EXE
         run: python build.py
+      - name: 測試 build_exe.bat（照使用者的方式點開）
+        shell: cmd
+        run: |
+          rmdir /s /q dist 2>nul
+          cmd /c "build_exe.bat < nul" > bat_log.txt 2>&1
+          type bat_log.txt
+          findstr /c:"不是內部或外部命令" bat_log.txt && exit /b 1
+          if not exist "dist\盤面配置軟體.exe" exit /b 1
       - name: 實際操作測試（EXE 的本機服務 + Edge）
         id: e2e
         continue-on-error: true
