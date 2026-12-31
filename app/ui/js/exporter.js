@@ -1,7 +1,7 @@
 /* 盤面配置軟體：把安裝面轉成繪圖指令（給 PDF、DXF 共用） */
 (function (G) {
-  // 估計文字長度（mm）：英數字約 0.6 字高、中文約 1 字高
-  function textLen(t, h) { let n = 0; for (const c of String(t || '')) n += c.charCodeAt(0) < 0x2E80 ? 0.6 : 1; return n * h; }
+  // 估計文字長度（mm）：英數字約 0.7 字高、中文約 1.05 字高（照 PDF 字型實際寬度抓寬一點）
+  function textLen(t, h) { let n = 0; for (const c of String(t || '')) n += c.charCodeAt(0) < 0x2E80 ? 0.7 : 1.05; return n * h; }
   const PL = G.PL = G.PL || {};
   const r1 = PL.r1;
   // opt: { surfaces:[id], clear, base, nameplate, autoDims, holes }
@@ -51,12 +51,12 @@
             const room = r.h - 6; let vh = Math.min(th, r.w * 0.6), vs = it.tag + ' ' + it.p.model;
             if (textLen(vs, vh) > room) vs = it.tag;
             if (textLen(vs, vh) > room) vh = Math.max(1.5, room / Math.max(1, textLen(vs, 1)));
-            L('text', { x: r.x + r.w / 2 + vh * 0.35, y: r.y + r.h - 3, s: vs, h: vh, anchor: 'start', rot: 90, layer: '文字' });
+            L('text', { x: r.x + r.w / 2 + vh * 0.35, y: r.y + r.h - 3, s: vs, h: vh, anchor: 'start', rot: 90, layer: '文字', maxw: room });
           } else {
             const room = r.w - 2, th2 = Math.min(th, room / Math.max(1, textLen(it.tag, 1)));
-            L('text', { x: r.x + r.w / 2, y: r.y + Math.min(r.h / 2, th2 * 1.3), s: it.tag, h: th2, anchor: 'middle', layer: '文字', bold: true });
+            L('text', { x: r.x + r.w / 2, y: r.y + Math.min(r.h / 2, th2 * 1.3), s: it.tag, h: th2, anchor: 'middle', layer: '文字', bold: true, maxw: room });
             const mh = Math.min(Math.max(2, th2 * 0.6), room / Math.max(1, textLen(it.p.model, 1)));
-            if (r.h > th2 * 3 && mh >= 1.2) L('text', { x: r.x + r.w / 2, y: r.y + th2 * 2.5, s: it.p.model, h: mh, anchor: 'middle', layer: '文字' });
+            if (r.h > th2 * 3 && mh >= 1.2) L('text', { x: r.x + r.w / 2, y: r.y + th2 * 2.5, s: it.p.model, h: mh, anchor: 'middle', layer: '文字', maxw: room });
           }
         } else if (it.kind === 'dim') {
           L('dim', { x1: it.x1, y1: it.y1, x2: it.x2, y2: it.y2, orient: it.orient || 'a', off: it.off || 0, layer: '尺寸' });

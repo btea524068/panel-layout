@@ -125,6 +125,14 @@ def draw_prims(pg, prims, min_text=1.6, layers=None):
             c.line(pg.X(p["x1"]), pg.Y(p["y1"]), pg.X(p["x2"]), pg.Y(p["y2"]))
         elif k == "text":
             h = max(min_text, p.get("h", 3) * pg.s)
+            if p.get("maxw"):
+                # 字不能超出零件框：用 PDF 字型實際量寬度，放不下就縮小；縮到太小看不清就不寫
+                fn = font_name()
+                w1 = pdfmetrics.stringWidth(str(p.get("s", "")), fn, 2.834645) / 2.834645  # 字高 1 mm 時的寬度（mm）
+                fit = p["maxw"] * pg.s / w1 if w1 > 0 else h
+                if fit < min_text * 0.7:
+                    continue
+                h = min(h, fit)
             _text(c, pg.X(p["x"]), pg.Y(p["y"]), str(p.get("s", "")), h, p.get("anchor", "start"), p.get("rot", 0) or 0)
         elif k == "dim":
             draw_dim(pg, p, min_text)
