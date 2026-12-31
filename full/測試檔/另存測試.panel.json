@@ -1,0 +1,350 @@
+{
+ "app": "panel-layout",
+ "version": 1,
+ "name": "存檔測試",
+ "customer": "",
+ "drafter": "阿量",
+ "checker": "",
+ "date": "",
+ "rev": "A",
+ "enclosure": {
+  "W": 1300,
+  "H": 2050,
+  "D": 400,
+  "doors": "double",
+  "setback": 30
+ },
+ "surfaces": [
+  {
+   "id": "s_main",
+   "name": "主盤",
+   "kind": "plate",
+   "W": 1199,
+   "H": 1946,
+   "mapX": 0,
+   "mapY": 0,
+   "items": [
+    {
+     "id": "imybmxj2kdt",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 20,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybmxj2kdu",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 1134,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybmxj2kdv",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 20,
+     "len": 1069
+    },
+    {
+     "id": "imybmxj2kdw",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 157.9,
+     "len": 1049
+    },
+    {
+     "id": "imybmxj2kdx",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 285.9,
+     "len": 1069
+    },
+    {
+     "id": "imybmxj2kdy",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 423.8,
+     "len": 1049
+    },
+    {
+     "id": "imybmxj2kdz",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 551.7,
+     "len": 1069
+    },
+    {
+     "id": "imybmxj2ke0",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 689.6,
+     "len": 1049
+    },
+    {
+     "id": "imybmxj2ke1",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 817.6,
+     "len": 1069
+    },
+    {
+     "id": "imybmxj2ke2",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 955.5,
+     "len": 1049
+    },
+    {
+     "id": "imybmxj2ke3",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1083.4,
+     "len": 1069
+    },
+    {
+     "id": "imybmxj2ke4",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1221.3,
+     "len": 1049
+    },
+    {
+     "id": "imybmxj2ke5",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1349.3,
+     "len": 1069
+    },
+    {
+     "id": "imybmxj2ke6",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1487.2,
+     "len": 1049
+    },
+    {
+     "id": "imybmxj2ke7",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1615.1,
+     "len": 1069
+    },
+    {
+     "id": "imybmxj2ke8",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1753,
+     "len": 1049
+    },
+    {
+     "id": "imybmxj2ke9",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1881,
+     "len": 1069
+    },
+    {
+     "id": "imybmxjv5ea",
+     "kind": "part",
+     "pid": "lc1d09m7",
+     "p": {
+      "id": "lc1d09m7",
+      "brand": "施耐德",
+      "dev": "contactor",
+      "cat": "接觸器",
+      "model": "LC1D09M7",
+      "name": "",
+      "W": 45,
+      "H": 77,
+      "D": 86,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://cdn.erply.com/files/396198/LC1D09M7-en-US.pdf (SE product datasheet 轉存); https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20(bookmap)_0000058904.xml/$/_17718040_58351 (SE 官方 TeSys Deca Digest)",
+      "note": "TeSys Deca 9A AC220V 線圈；D=86 含安全蓋。螺絲安裝孔距",
+      "heatW": 3.6,
+      "group": "ctr"
+     },
+     "x": 274,
+     "y": 260.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-QA1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmxnuueb",
+     "kind": "part",
+     "pid": "lc1d09m7",
+     "p": {
+      "id": "lc1d09m7",
+      "brand": "施耐德",
+      "dev": "contactor",
+      "cat": "接觸器",
+      "model": "LC1D09M7",
+      "name": "",
+      "W": 45,
+      "H": 77,
+      "D": 86,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://cdn.erply.com/files/396198/LC1D09M7-en-US.pdf (SE product datasheet 轉存); https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20(bookmap)_0000058904.xml/$/_17718040_58351 (SE 官方 TeSys Deca Digest)",
+      "note": "TeSys Deca 9A AC220V 線圈；D=86 含安全蓋。螺絲安裝孔距",
+      "heatW": 3.6,
+      "group": "ctr"
+     },
+     "x": 376.2,
+     "y": 260.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-QA2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_ldoor",
+   "name": "左門",
+   "kind": "door",
+   "W": 650,
+   "H": 2050,
+   "mapX": -50.5,
+   "mapY": -52,
+   "items": []
+  },
+  {
+   "id": "s_rdoor",
+   "name": "右門",
+   "kind": "door",
+   "W": 650,
+   "H": 2050,
+   "mapX": 599.5,
+   "mapY": -52,
+   "items": []
+  }
+ ],
+ "settings": {
+  "scheme": "iec2019",
+  "dash": true,
+  "startNo": 1,
+  "perSurface": false,
+  "customCodes": {},
+  "checks": {
+   "overlap": {
+    "on": true
+   },
+   "outside": {
+    "on": true
+   },
+   "partGap": {
+    "on": true,
+    "v": 5
+   },
+   "ductGap": {
+    "on": true,
+    "v": 5
+   },
+   "clear": {
+    "on": true
+   },
+   "clearDuct": {
+    "on": true
+   },
+   "clearPart": {
+    "on": true
+   },
+   "ductSpace": {
+    "on": true,
+    "v": 80
+   },
+   "doorPitch": {
+    "on": true
+   },
+   "baseHit": {
+    "on": true,
+    "v": 20
+   },
+   "depth": {
+    "on": true,
+    "v": 30
+   },
+   "reserve": {
+    "on": true,
+    "v": 20
+   }
+  },
+  "snap": {
+   "rail": true,
+   "duct": true,
+   "edge": true,
+   "clearEdge": true,
+   "grid": false,
+   "gridSize": 5
+  },
+  "show": {
+   "clear": true,
+   "gaps": true,
+   "issues": true,
+   "base": true,
+   "nameplate": true,
+   "cutout": true,
+   "ghost": false,
+   "holes": false
+  },
+  "duct": "4565",
+  "rail": "35x7.5",
+  "heat": {
+   "ambient": 35,
+   "inside": 40,
+   "install": "free_standing_single",
+   "altitude": 0
+  }
+ },
+ "bom": [],
+ "macros": []
+}

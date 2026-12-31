@@ -1,0 +1,327 @@
+{
+ "app": "panel-layout",
+ "version": 1,
+ "name": "新專案",
+ "customer": "",
+ "drafter": "",
+ "checker": "",
+ "date": "",
+ "rev": "A",
+ "enclosure": {
+  "W": 1300,
+  "H": 2050,
+  "D": 400,
+  "doors": "double",
+  "setback": 30
+ },
+ "surfaces": [
+  {
+   "id": "s_main",
+   "name": "主盤",
+   "kind": "plate",
+   "W": 1199,
+   "H": 1946,
+   "mapX": 0,
+   "mapY": 0,
+   "items": [
+    {
+     "id": "imybmj6rn1",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 20,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybmj6rn2",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 1134,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybmj6rn3",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 20,
+     "len": 1069
+    },
+    {
+     "id": "imybmj6rn4",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 157.9,
+     "len": 1049
+    },
+    {
+     "id": "imybmj6rn5",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 285.9,
+     "len": 1069
+    },
+    {
+     "id": "imybmj6rn6",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 423.8,
+     "len": 1049
+    },
+    {
+     "id": "imybmj6rn7",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 551.7,
+     "len": 1069
+    },
+    {
+     "id": "imybmj6rn8",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 689.6,
+     "len": 1049
+    },
+    {
+     "id": "imybmj6rn9",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 817.6,
+     "len": 1069
+    },
+    {
+     "id": "imybmj6rna",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 955.5,
+     "len": 1049
+    },
+    {
+     "id": "imybmj6rnb",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1083.4,
+     "len": 1069
+    },
+    {
+     "id": "imybmj6rnc",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1221.3,
+     "len": 1049
+    },
+    {
+     "id": "imybmj6rnd",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1349.3,
+     "len": 1069
+    },
+    {
+     "id": "imybmj6rne",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1487.2,
+     "len": 1049
+    },
+    {
+     "id": "imybmj6rnf",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1615.1,
+     "len": 1069
+    },
+    {
+     "id": "imybmj6rng",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1753,
+     "len": 1049
+    },
+    {
+     "id": "imybmj6rnh",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1881,
+     "len": 1069
+    },
+    {
+     "id": "imybmkjgpl",
+     "kind": "part",
+     "pid": "fr-e840-0170-5-60",
+     "p": {
+      "id": "fr-e840-0170-5-60",
+      "brand": "三菱",
+      "dev": "vfd",
+      "cat": "變頻器",
+      "model": "FR-E840-0170-5-60",
+      "name": "",
+      "W": 220,
+      "H": 150,
+      "D": 147,
+      "mount": "screw",
+      "status": "ok",
+      "source": "FR-E800 使用手冊(連接篇)(簡中).pdf (Drive) p.外形 PDF p.181(印刷p.180)；間隔 PDF p.47(印刷p.46)；型號說明 PDF p.14-15",
+      "note": "垂直安裝；40 °C 以下可並排",
+      "clear": {
+       "t": 100,
+       "b": 100,
+       "l": 10,
+       "r": 10
+      },
+      "holes": {
+       "px": 208,
+       "py": 138,
+       "d": 5
+      },
+      "heatW": 197,
+      "group": "drv"
+     },
+     "x": 473.9,
+     "y": 282.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-TA1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_ldoor",
+   "name": "左門",
+   "kind": "door",
+   "W": 650,
+   "H": 2050,
+   "mapX": -50.5,
+   "mapY": -52,
+   "items": []
+  },
+  {
+   "id": "s_rdoor",
+   "name": "右門",
+   "kind": "door",
+   "W": 650,
+   "H": 2050,
+   "mapX": 599.5,
+   "mapY": -52,
+   "items": []
+  }
+ ],
+ "settings": {
+  "scheme": "iec2019",
+  "dash": true,
+  "startNo": 1,
+  "perSurface": false,
+  "customCodes": {},
+  "checks": {
+   "overlap": {
+    "on": true
+   },
+   "outside": {
+    "on": true
+   },
+   "partGap": {
+    "on": true,
+    "v": 5
+   },
+   "ductGap": {
+    "on": true,
+    "v": 5
+   },
+   "clear": {
+    "on": true
+   },
+   "clearDuct": {
+    "on": true
+   },
+   "clearPart": {
+    "on": true
+   },
+   "ductSpace": {
+    "on": true,
+    "v": 80
+   },
+   "doorPitch": {
+    "on": true
+   },
+   "baseHit": {
+    "on": true,
+    "v": 20
+   },
+   "depth": {
+    "on": true,
+    "v": 30
+   },
+   "reserve": {
+    "on": true,
+    "v": 20
+   }
+  },
+  "snap": {
+   "rail": true,
+   "duct": true,
+   "edge": true,
+   "clearEdge": true,
+   "grid": false,
+   "gridSize": 5
+  },
+  "show": {
+   "clear": true,
+   "gaps": true,
+   "issues": true,
+   "base": true,
+   "nameplate": true,
+   "cutout": true,
+   "ghost": false,
+   "holes": false
+  },
+  "duct": "4565",
+  "rail": "35x7.5",
+  "heat": {
+   "ambient": 35,
+   "inside": 40,
+   "install": "free_standing_single",
+   "altitude": 0
+  }
+ },
+ "bom": [],
+ "macros": []
+}

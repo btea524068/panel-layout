@@ -1,0 +1,9 @@
+2026-12-31 14:06:13 執行 apply_update 失敗：
+Traceback (most recent call last):
+  File "main.py", line 419, in wrap
+  File "main.py", line 359, in apply_update
+  File "updater.py", line 111, in prepare
+ValueError: 分割檔 盤面配置軟體_v1.0.99.part01 內容不對（檔案壞了或還在同步）
+
+2026-12-31 14:06:55 開始更新 v1.0.2 → v1.0.99
+2026-12-31 14:07:08 回到上一版 v1.0.99 → v1.0.2

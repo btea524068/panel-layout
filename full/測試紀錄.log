@@ -1,0 +1,490 @@
+    0.4s === t_A1
+    6.2s   ✓ A01 視窗標題  "盤面配置軟體 v1.0.2"
+    6.2s   ✓ A01 標題的版本＝程式版本  "1.0.2"
+    6.2s   ✓ A02 EXE 旁邊建好的資料夾  ["備份", "匯出", "專案", "盤面配置軟體.exe", "零件庫"]
+    6.3s   ✓ A02 零件庫.json 筆數＝畫面零件庫筆數  {"檔案": 183, "畫面": 183}
+    6.3s   ✓ A03 啟動後的空白盤有線槽、DIN 軌  {"ducts": 10, "rails": 7, "name": "主盤"}
+    6.8s   ✓ A07 關於視窗顯示 PDF 中文字型  "盤面配置軟體 v1.0.2\n資料夾：D:\\a\\panel-layout\\panel-layout\\full_out\\程式資料夾\nPDF 字型：C:\\Windows\\Fonts\\msjh.ttc"
+    7.9s 結果： {'通過': 4, '失敗': 0, '未測': 205} 沒操作到： ['act:about', 'act:addSurface', 'act:array', 'act:backups', 'act:bomClear', 'act:bomImport', 'act:check', 'act:checkSettings', 'act:copy', 'act:del', 'act:editPart', 'act:enclosure', 'act:exportBom', 'act:exportDxf', 'act:exportPdf', 'act:exportTags', 'act:fit', 'act:fromOld', 'act:fullLen', 'act:keys', 'act:libManage', 'act:lockSel', 'act:macroSave', 'act:new', 'act:open', 'act:openExport', 'act:pack', 'act:partNew', 'act:paste', 'act:projectSettings', 'act:redo', 'act:renumber', 'act:rotate', 'act:save', 'act:saveAs', 'act:selectAll', 'act:surfaceEdit', 'act:undo', 'act:update', 'act:view3d', 'act:zoomIn', 'act:zoomOut', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_bom_excel', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_folder', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:clear', 'show:cutout', 'show:gaps', 'show:ghost', 'show:holes', 'show:issues', 'show:nameplate', 'snap:clearEdge', 'snap:duct', 'snap:edge', 'snap:grid', 'snap:rail', 'tool:dim', 'tool:measure', 'tool:note', 'tool:pan', 'tool:select']
+    7.9s === t_A4
+   10.0s   ✓ A04 視窗 1200×760 版面  {"實際畫面": [1600, 900], "超出的按鈕": [], "出現捲軸": [false, false]}
+   12.4s   ✓ A04 視窗 1900×1060 版面  {"實際畫面": [1600, 900], "超出的按鈕": [], "出現捲軸": [false, false]}
+   13.4s 結果： {'通過': 5, '失敗': 0, '未測': 204} 沒操作到： ['act:about', 'act:addSurface', 'act:array', 'act:backups', 'act:bomClear', 'act:bomImport', 'act:check', 'act:checkSettings', 'act:copy', 'act:del', 'act:editPart', 'act:enclosure', 'act:exportBom', 'act:exportDxf', 'act:exportPdf', 'act:exportTags', 'act:fit', 'act:fromOld', 'act:fullLen', 'act:keys', 'act:libManage', 'act:lockSel', 'act:macroSave', 'act:new', 'act:open', 'act:openExport', 'act:pack', 'act:partNew', 'act:paste', 'act:projectSettings', 'act:redo', 'act:renumber', 'act:rotate', 'act:save', 'act:saveAs', 'act:selectAll', 'act:surfaceEdit', 'act:undo', 'act:update', 'act:view3d', 'act:zoomIn', 'act:zoomOut', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_bom_excel', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_folder', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:clear', 'show:cutout', 'show:gaps', 'show:ghost', 'show:holes', 'show:issues', 'show:nameplate', 'snap:clearEdge', 'snap:duct', 'snap:edge', 'snap:grid', 'snap:rail', 'tool:dim', 'tool:measure', 'tool:note', 'tool:pan', 'tool:select']
+   13.4s === t_B
+   15.8s   ✓ B01 檔案 ▸ 新建專案 開出對話框  "新建專案 — 箱體與安裝面"
+   16.7s   ✓ Y10 有變更時按開啟，先問要不要存  "還沒儲存"
+   18.9s   ✓ B01 檔案 ▸ 開啟 跳出 Windows 開檔視窗  "Open"
+   20.8s   ✓ B01 檔案 ▸ 從舊案建立新案 跳出開檔視窗  "Open"
+   23.9s   ✓ B01 檔案 ▸ 儲存（第一次）跳存檔視窗並存好  {"視窗": "Save As", "檔案": "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\選單儲存.panel.json"}
+   26.9s   ✓ B01 檔案 ▸ 另存新檔  {"視窗": "Save As", "檔案": "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\選單另存.panel.json"}
+   27.7s   ✓ B01 檔案 ▸ 自動備份還原  "自動備份還原"
+   28.4s   ✓ B01 檔案 ▸ 專案設定  "專案設定"
+   29.3s   ✓ B02 編輯 ▸ 復原  149.8
+   29.8s   ✓ B02 編輯 ▸ 重做  150.8
+   30.9s   ✓ B02 編輯 ▸ 複製＋貼上  [2, 3]
+   31.3s   ✓ B02 編輯 ▸ 刪除（刪掉貼上的那顆）  2
+   31.8s   ✓ B02 編輯 ▸ 全選  [19, 19]
+   32.3s   ✓ B02 編輯 ▸ 旋轉 90°  [{"x": 150.8, "y": 136.9, "w": 45, "h": 77}, {"x": 134.8, "y": 152.9, "w": 77, "h": 45}]
+   33.3s   ✓ B02 編輯 ▸ 陣列複製  "陣列複製"
+   34.1s   ✓ B02 編輯 ▸ 排緊（DIN 軌接觸器靠緊）  0.0
+   35.1s   ✓ B02 編輯 ▸ 鎖定／解鎖  [true, false]
+   35.6s   ✓ B02 編輯 ▸ 重新編號全部位號  ["-QA1", "-QA2"]
+   38.0s   ✓ B03 檢視 ▸ 放大 ×1.25、縮小、全圖  [0.2738951695786228, 0.3423689619732785, 0.2738951695786228, 0.2738951695786228]
+   39.0s   ✓ B03 檢視 ▸ 3D 預覽  "3D 預覽（主盤）"
+   39.6s   ✓ B04 插入 ▸ 橫線槽 切到工具  "duct-h"
+   40.2s   ✓ B04 插入 ▸ 直線槽 切到工具  "duct-v"
+   40.6s   ✓ B04 插入 ▸ 橫 DIN 軌 切到工具  "rail-h"
+   41.1s   ✓ B04 插入 ▸ 直 DIN 軌 切到工具  "rail-v"
+   41.5s   ✓ B04 插入 ▸ 文字 切到工具  "note"
+   42.0s   ✓ B04 插入 ▸ 尺寸標註 切到工具  "dim"
+   42.4s   ✓ B04 插入 ▸ 新增安裝面  "新增安裝面"
+   43.1s   ✓ B05 零件庫 ▸ 新建零件  "零件編輯器 — 新建零件"
+   43.9s   ✓ B05 零件庫 ▸ 零件庫管理  "零件庫管理"
+   46.0s   ✓ B05 零件庫 ▸ 匯入料單 跳開檔視窗  "Open"
+   46.6s   ✓ B05 零件庫 ▸ 把選取的存成組合 問名稱  "組合名稱"
+   47.4s   ✓ B06 檢查 ▸ 立即檢查（切到檢查結果、顯示數量）  "✓ 沒有發現問題"
+   48.0s   ✓ B06 檢查 ▸ 檢查設定  "檢查設定"
+   48.6s   ✓ B06 檢查 ▸ 量測工具
+   49.1s   ✓ B07 輸出 ▸ 輸出 PDF  "輸出 PDF"
+   49.8s   ✓ B07 輸出 ▸ 輸出 DXF  "輸出 DXF"
+   53.8s   ✓ B07 輸出 ▸ 零件清單 Excel（存檔視窗）  {"視窗": "Save As", "檔案": "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\選單零件清單.xlsx"}
+   57.0s   ✓ B07 輸出 ▸ 位號標籤 CSV（存檔視窗）  {"視窗": "Save As", "檔案": "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\選單位號.csv"}
+   60.5s   ✓ B07 輸出 ▸ 開啟匯出資料夾（檔案總管）  ["匯出 - File Explorer"]
+   60.5s   ✓ X03 檔案總管開出「匯出」資料夾  ["匯出 - File Explorer"]
+   61.6s   ✓ B08 說明 ▸ 檢查更新  "檢查更新"
+   62.4s   ✓ B08 說明 ▸ 快捷鍵  "V\t選取\nH 或按住空白鍵\t平移\n滑鼠滾輪\t縮放\nF\t全圖\nM\t量測\nD\t標註尺寸\nR\t旋轉 90°\n方向鍵\t移動 1 mm（Shift 10 mm）\nDelete\t刪除\nCtrl+C / Ctrl+V / Ctrl+D\t複製／貼上／原地複"
+   62.4s   ✓ Z01 快捷鍵視窗內容  "V\t選取\nH 或按住空白鍵\t平移\n滑鼠滾輪\t縮放\nF\t全圖\nM\t量測\nD\t標註尺寸\nR\t旋轉 90°\n方向鍵\t移動 1 mm（Shift 10 mm）\nDelete\t刪除\nCtrl+C / Ctrl+V / Ctrl+D\t複製／貼上／原地複製\nCtrl+Z / Ctrl+Y\t復原／重做\nCtrl+S\t儲存\n拖曳時按住 Alt\t暫時不吸附\n由左往右框選\t框住才選；由右往左碰到就選"
+   63.1s   ✓ B08 說明 ▸ 關於  "盤面配置軟體 v1.0.2\n資料夾：D:\\a\\panel-layout\\panel-layout\\full_out\\程式資料夾\nPDF 字型：C:\\Windows\\Fonts\\msjh.ttc"
+   63.1s   ✓ Z01 關於視窗有版本  "盤面配置軟體 v1.0.2\n資料夾：D:\\a\\panel-layout\\panel-layout\\full_out\\程式資料夾\nPDF 字型：C:\\Windows\\Fonts\\msjh.ttc"
+   64.1s   ✓ B09 點外面收選單、Esc 收選單、Esc 關對話框  [true, false, false, false]
+   64.3s 收掉「選擇開啟的應用程式」視窗
+   64.9s 結果： {'通過': 17, '失敗': 0, '未測': 192} 沒操作到： ['act:bomClear', 'act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_bom_excel', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:clear', 'show:cutout', 'show:gaps', 'show:ghost', 'show:holes', 'show:issues', 'show:nameplate', 'snap:clearEdge', 'snap:duct', 'snap:edge', 'snap:grid', 'snap:rail', 'tool:pan', 'tool:select']
+   64.9s === t_C
+   65.7s   ✓ C01 工具列「新建」  "新建專案 — 箱體與安裝面"
+   67.5s   ✓ C01 工具列「開啟」跳開檔視窗  "Open"
+   68.9s   ✓ C01 工具列「復原」「重做」  [463.9, 463.9, 473.9]
+   69.7s   ✓ C01 工具列「儲存」（已有檔名直接存）  "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\選單另存.panel.json"
+   69.8s   ✓ C02 工具「pan」按下去狀態與游標  {"tool": "pan", "on": true, "pan": true, "cross": false}
+   70.0s   ✓ C02 工具「measure」按下去狀態與游標  {"tool": "measure", "on": true, "pan": false, "cross": true}
+   70.2s   ✓ C02 工具「dim」按下去狀態與游標  {"tool": "dim", "on": true, "pan": false, "cross": true}
+   70.3s   ✓ C02 工具「duct-h」按下去狀態與游標  {"tool": "duct-h", "on": true, "pan": false, "cross": true}
+   70.4s   ✓ C02 工具「duct-v」按下去狀態與游標  {"tool": "duct-v", "on": true, "pan": false, "cross": true}
+   70.5s   ✓ C02 工具「rail-h」按下去狀態與游標  {"tool": "rail-h", "on": true, "pan": false, "cross": true}
+   70.6s   ✓ C02 工具「rail-v」按下去狀態與游標  {"tool": "rail-v", "on": true, "pan": false, "cross": true}
+   70.7s   ✓ C02 工具「note」按下去狀態與游標  {"tool": "note", "on": true, "pan": false, "cross": true}
+   70.8s   ✓ C02 工具「select」按下去狀態與游標  {"tool": "select", "on": true, "pan": false, "cross": false}
+   73.7s   ✓ C03 對齊／均分「靠左」  [{"x": 170.9, "y": 664.6}, {"x": 170.9, "y": 727.6}, {"x": 170.9, "y": 664.6}]
+   74.3s   ✓ C03 對齊／均分「靠右」  [{"x": 639.9, "y": 664.6}, {"x": 639.9, "y": 727.6}, {"x": 639.9, "y": 664.6}]
+   74.8s   ✓ C03 對齊／均分「靠上」  [{"x": 170.9, "y": 664.6}, {"x": 389.9, "y": 664.6}, {"x": 639.9, "y": 664.6}]
+   75.3s   ✓ C03 對齊／均分「靠下」  [{"x": 170.9, "y": 727.6}, {"x": 389.9, "y": 727.6}, {"x": 639.9, "y": 727.6}]
+   75.8s   ✓ C03 對齊／均分「水平置中」  [{"x": 405.4, "y": 664.6}, {"x": 405.4, "y": 727.6}, {"x": 405.4, "y": 664.6}]
+   76.3s   ✓ C03 對齊／均分「垂直置中」  [{"x": 170.9, "y": 696.1}, {"x": 389.9, "y": 696.1}, {"x": 639.9, "y": 696.1}]
+   76.9s   ✓ C03 對齊／均分「水平均分」  [{"x": 170.9, "y": 664.6}, {"x": 405.4, "y": 727.6}, {"x": 639.9, "y": 664.6}]
+   77.4s   ✓ C03 對齊／均分「垂直均分」  [{"x": 170.9, "y": 664.6}, {"x": 389.9, "y": 727.6}, {"x": 639.9, "y": 696.1}]
+   77.9s   ✓ C04 工具列「陣列複製」  "陣列複製"
+   78.5s   ✓ C04 工具列「排緊」（同一排 DIN 模組靠緊）  [0.0, -0.0]
+   78.8s   ✓ C04 工具列「存成組合」問組合名稱
+   79.2s   ✓ C05 吸附「rail」開關與按鈕亮暗  [true, [false, false], true]
+   79.6s   ✓ C05 吸附「duct」開關與按鈕亮暗  [true, [false, false], true]
+   79.8s   ✓ C05 吸附「edge」開關與按鈕亮暗  [true, [false, false], true]
+   80.0s   ✓ C05 吸附「clearEdge」開關與按鈕亮暗  [true, [false, false], true]
+   80.2s   ✓ C05 吸附「grid」開關與按鈕亮暗  [false, [true, true], false]
+   80.9s   ✓ C06 顯示「clear」切換後畫面圖層出現／消失  [13928, 13074, 13928]
+   81.4s   ✓ C06 顯示「gaps」切換後畫面圖層出現／消失  [13928, 11992, 13928]
+   81.9s   ✓ C06 顯示「issues」切換後畫面圖層出現／消失  [14450, 13073, 14450]
+   82.4s   ✓ C06 顯示「holes」切換後畫面圖層出現／消失  [13010, 13534, 13010]
+   82.8s   ✓ C07 工具列「3D 預覽」
+   83.4s   ✓ C07 工具列「檢查」  "發現 3 個問題"
+   83.7s   ✓ C07 工具列「輸出 PDF」
+   84.2s   ✓ C07 工具列「輸出 DXF」
+   84.6s   ✓ C08 門板專用的 4 個開關只在門板顯示  {"主盤": 0, "左門": 4}
+   85.8s 結果： {'通過': 25, '失敗': 0, '未測': 184} 沒操作到： ['act:bomClear', 'act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_bom_excel', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+   85.8s === t_D
+   86.8s   ✓ D09 按取消，專案沒變  "新專案"
+   88.8s   ✓ D03 加到常用規格後重開對話框看得到  ["落地箱 1300×2050×400（XZ-177c）", "自訂 800×1000×300"]
+   89.0s   ✓ D01 選「落地箱 1300×2050×400（XZ-177c）」帶入 1300×2050×400
+   89.2s   ✓ D01 選「自訂 800×1000×300」帶入 800×1000×300
+   89.2s   ✓ D05 背板自動算 寬−101、高−104  ["1300", "2050", "1199", "1946"]
+   90.3s   ✓ D02 自訂箱體尺寸  {"W": 1300, "H": 2050, "D": 400, "doors": "double", "setback": 30}
+   90.4s   ✓ D05 手填背板尺寸  ["主盤", "plate", 1111, 1888]
+   90.4s   ✓ D06 8 種安裝面都建立  [["主盤", "plate", 1111, 1888], ["左側盤", "plate", 299, 1888], ["右側盤", "plate", 299, 1888], ["左門", "door", 650, 2050], ["右門", "door", 650, 2050], ["左側板", "side", 400, 2050], ["右側板", "side", 400, 2050], ["操作箱 1", "box", 300, 200]]
+   90.4s   ✓ D04 雙門 → 左門、右門
+   90.5s   ✓ D07 預設線槽用 6565  ["6565", "6565", "6565", "6565"]
+   90.5s   ✓ D08 專案名稱、客戶、繪製者  {"name": "完整測試案", "cust": "測試客戶", "draft": "阿量", "enc": {"W": 1300, "H": 2050, "D": 400, "doors": "double", "setback": 30}, "surf": [["主盤", "plate", 1111, 1888], ["左側盤", "plate", 299, 1888], ["右側盤", "plate", 299, 1888], ["左門", "door", 650, 2050], ["右門", "door", 650, 2050], ["左側板", "side", 400, 2050]
+   91.5s   ✓ D04 單門 → 只有「門」  {"surf": ["主盤", "門"], "n": 0, "doors": "single"}
+   91.5s   ✓ D07 不勾「先放線槽」→ 空白背板  {"surf": ["主盤", "門"], "n": 0, "doors": "single"}
+   92.1s   ✓ D07 線槽 2265：規格與寬度  {"規格": ["2265"], "寬": 22}
+   92.8s   ✓ D07 線槽 3365：規格與寬度  {"規格": ["3365"], "寬": 33}
+   93.5s   ✓ D07 線槽 4565：規格與寬度  {"規格": ["4565"], "寬": 45}
+   94.2s   ✓ D07 線槽 5050：規格與寬度  {"規格": ["5050"], "寬": 50}
+   94.9s   ✓ D07 線槽 8080：規格與寬度  {"規格": ["8080"], "寬": 80}
+   99.5s 結果： {'通過': 34, '失敗': 0, '未測': 175} 沒操作到： ['act:bomClear', 'act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_bom_excel', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+   99.5s === t_E
+  100.1s   ✓ E01 搜尋「FR-E840」列出 5 筆、都符合  []
+  100.4s   ✓ E01 搜尋「變頻器」列出 5 筆、都符合  []
+  100.5s   ✓ E01 搜尋「OMRON」列出 2 筆、都符合  []
+  101.3s   ✓ E02 主盤：勾選只列非門板件 151 筆，不勾列全部 183 筆  [151, 183]
+  101.9s   ✓ E02 左門：只列門板件＋燈塔、蜂鳴器、照明、插座（門上也能裝）36 筆  36
+  102.7s   ✓ E03 點廠牌展開分類、點分類展開零件、再點收合  [0, 4, 4, 0, 0]
+  103.3s   ✓ E04 拖「duct:2265」放上盤面  {"kind": "duct", "size": "2265", "orient": "h", "len": 500}
+  103.8s   ✓ E04 拖「duct:3365」放上盤面  {"kind": "duct", "size": "3365", "orient": "h", "len": 500}
+  104.3s   ✓ E04 拖「duct:4565」放上盤面  {"kind": "duct", "size": "4565", "orient": "h", "len": 500}
+  104.8s   ✓ E04 拖「duct:5050」放上盤面  {"kind": "duct", "size": "5050", "orient": "h", "len": 500}
+  105.3s   ✓ E04 拖「duct:6565」放上盤面  {"kind": "duct", "size": "6565", "orient": "h", "len": 500}
+  105.8s   ✓ E04 拖「duct:8080」放上盤面  {"kind": "duct", "size": "8080", "orient": "h", "len": 500}
+  106.3s   ✓ E04 拖「ductv:4565」放上盤面  {"kind": "duct", "size": "4565", "orient": "v", "len": 500}
+  106.8s   ✓ E04 拖「rail:h」放上盤面  {"kind": "rail", "size": null, "orient": "h", "len": 500}
+  107.3s   ✓ E04 拖「rail:v」放上盤面  {"kind": "rail", "size": null, "orient": "v", "len": 500}
+  107.9s   ✓ E06 雙擊零件開零件編輯器  "零件編輯器 — 修改 LC1D09M7"
+  108.4s   ✓ E07 缺尺寸的料有紅點和「缺尺寸」，有尺寸的沒有（TBR 共 8 筆，缺 6 筆）  [["dot d-missing", "缺尺寸"], ["dot d-missing", "缺尺寸"], ["dot d-missing", "缺尺寸"], ["dot d-missing", "缺尺寸"], ["dot d-missing", "缺尺寸"], ["dot d-missing", "缺尺寸"], ["dot d-partial", "9.3×42"], ["dot d-partial", "9.3×41.4"]]
+  109.3s 結果： {'通過': 40, '失敗': 0, '未測': 169} 沒操作到： ['act:bomClear', 'act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_bom_excel', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  109.3s === t_E05
+  256.1s   ✓ E05 零件庫 183 筆每一筆都拖過：164 筆放上去尺寸都對；缺尺寸的 19 筆會直接開零件編輯器補尺寸  {"總數": 183, "有問題": [], "缺尺寸": ["ABR60W/1200Ω", "ABR200W/350Ω", "ABR300W/250Ω", "ABR500W/13Ω", "ABR1000W/75Ω", "XZ-035 380→220V 6kVA", "BC62", "AD1040-05F", "DP6", "DP10", "DP16", "TBR-10", "TBR-20", "TBR-30", "TBR-45", "TBR-60", "TBR-100", "NHT 系列", "KA-08 濾網組（8 吋）"]}
+  258.2s   ✓ E05 缺尺寸的 ABR60W/1200Ω 在零件編輯器填 120×80 存好，就放到拖的位置  {"x": 3984.6, "y": 7946.9, "w": 120, "h": 80}
+  260.7s 結果： {'通過': 41, '失敗': 0, '未測': 168} 沒操作到： ['act:bomClear', 'act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_bom_excel', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  260.7s === t_F
+  264.4s   ✓ F01 用開檔視窗匯入料單，清單有 3 個型號和數量  {"視窗": "Open", "清單": ["LC1D09M7 還剩 3／3", "FR-E840-0170-5-60 還剩 1／1", "XYZ-不存在-123 零件庫沒有 還剩 2／2"]}
+  264.6s   ✓ F02 零件庫沒有的型號有標出來  "XYZ-不存在-123 零件庫沒有 還剩 2／2"
+  265.2s   ✓ F02 拖零件庫沒有的料會提示、不會放上去  "零件庫找不到 XYZ-不存在-123，請先新建這個零件"
+  266.8s   ✓ F03 拖一顆少一顆，放完打勾  ["LC1D09M7 還剩 2／3", "LC1D09M7 還剩 1／3", "✓ LC1D09M7 已放完"]
+  266.9s   ✓ F05 料單的說明帶到零件  "輸送帶馬達"
+  267.3s   ✓ F04 清除料單  "還沒匯入料單。按「匯入料單 Excel」，表裡有「型號」和「"
+  268.1s 結果： {'通過': 46, '失敗': 0, '未測': 163} 沒操作到： ['act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  268.1s === t_G
+  273.0s   ✓ G01 工具列、選單、屬性面板三個入口都能存組合  ["組合_toolbar", "組合_menu", "組合_props"]
+  274.1s   ✓ G02 拖出整組 3 顆，相對位置一樣  {"原本": [[0.0, 0.0], [59.0, 0.0], [118.0, 0.0]], "拖出": [[0.0, 0.0], [59.0, 0.0], [118.0, 0.0]]}
+  275.5s   ✓ G03 刪除組合會先確認；取消不刪、確定才刪  [3, 2, "刪除組合「組合_props」？"]
+  276.4s 結果： {'通過': 49, '失敗': 0, '未測': 160} 沒操作到： ['act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  276.4s === t_H
+  278.6s   ✓ H01 拖移零件約 50 mm  [149.8, 199.8]
+  279.5s   ✓ H02 左往右框住才選、右往左碰到就選  {"左往右": 2, "右往左": 5}
+  279.7s   ✓ H11 點空白處取消選取
+  280.2s   ✓ H03 滾輪放大，游標下的點不動  {"z": [0.2738951695786228, 0.3149794450154162], "游標下": [599.9347826086959, 899.7591973244148]}
+  281.3s   ✓ H04 平移工具與按住空白鍵平移  [{"z": 0.2738951695786228, "x": 370.79984583761563, "y": 40}, {"z": 0.2738951695786228, "x": 470.7998458376155, "y": 90}, {"z": 0.2738951695786228, "x": 390.7998458376155, "y": 90}]
+  281.7s   ✓ H05 全圖（F）、放大、縮小  [0.2738951695786228, 0.2738951695786228, 0.3423689619732785, 0.2738951695786228]
+  282.3s   ✓ H06 雙擊零件開零件編輯器  "零件編輯器 — 修改 LC1D09M7"
+  284.0s   ✓ H06 雙擊文字改字
+  284.9s   ✓ H07 拉 DIN 軌端點把手改短  [1049, 829.9]
+  285.5s   ✓ H08 鎖定的零件拖不動  [299.8, 299.8]
+  285.9s   ✓ H09 狀態列：游標座標、縮放、位號方式、使用率、選取數、存檔狀態  ["游標 X 121.2　Y 565.9 mm", "縮放 27%", "選取 1 個", "", "位號：IEC 81346-2:2019 國際標準", "已用 1%", "尚未儲存", "選取 2 個"]
+  286.3s   ✓ H10 畫布按右鍵不會跳瀏覽器選單（被擋掉）
+  287.1s 結果： {'通過': 60, '失敗': 0, '未測': 149} 沒操作到： ['act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  287.1s === t_I
+  288.2s   ✓ I01 接觸器的軌道中心吸到 DIN 軌中心  [175.4, 175.4]
+  289.5s   ✓ I02 斷路器吸到直 DIN 軌中心  [917.5, 917.5]
+  290.3s   ✓ I03 斷路器上緣離線槽 5 mm  [335.9, 330.9]
+  291.1s   ✓ I04 旁邊零件留 5 mm 間距／邊緣對齊  {"x差": 5.0, "y差": 0.0}
+  291.2s   ✓ I04 上緣對齊  [335.9, 335.9]
+  291.9s   ✓ I05 吸到上一顆的散熱框邊  {"間距": 100.0, "散熱": [0, 100]}
+  292.8s   ✓ I06 格點 5 mm  [425, 1525]
+  293.7s   ✓ I07 吸附全關時不會吸到 DIN 軌  [182.6, 175.4]
+  294.5s   ✓ I08 按住 Alt 拖時不吸  [182.6, 175.4]
+  295.3s   ✓ I09 放在離左邊緣 4 mm 會吸到安裝面邊緣 0  0
+  296.4s   ✓ I10 拖線槽靠近另一條會接續、對齊  [{"x": 104.8, "y": 1836, "w": 300, "h": 45}, {"x": 404.8, "y": 1836, "w": 500, "h": 45}]
+  297.4s 結果： {'通過': 70, '失敗': 0, '未測': 139} 沒操作到： ['act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  297.4s === t_J
+  299.1s   ✓ J01 Ctrl+Z、Ctrl+Y、Ctrl+Shift+Z  [149.8, 149.8, 150.8, 150.8]
+  299.7s   ✓ J06 方向鍵 1 mm、Shift 10 mm（←1 ↑1 Shift↓10 Shift→10）  [{"x": 150.8, "y": 136.9, "w": 45, "h": 77}, {"x": 159.8, "y": 145.9, "w": 45, "h": 77}]
+  300.3s   ✓ J02 Ctrl+C／Ctrl+V、Ctrl+D  [4, 5, 6]
+  300.7s   ✓ J03 Delete、Backspace 刪除  [6, 5, 4]
+  300.9s   ✓ J04 Ctrl+A 全選  [21, 21]
+  301.2s   ✓ J05 R 旋轉：寬高互換、中心不動  [{"x": 159.8, "y": 145.9, "w": 45, "h": 77}, {"x": 143.8, "y": 161.9, "w": 77, "h": 45}, [182.3, 184.4], [182.3, 184.4]]
+  301.5s   ✓ J05 屬性「旋轉 90°」按鈕  180
+  301.6s   ✓ J05 屬性旋轉下拉 270°
+  301.7s   ✓ J05 屬性旋轉下拉 0°
+  301.8s   ✓ J05 屬性旋轉下拉 90°
+  303.5s   ✓ J07 屬性面板「left」
+  303.9s   ✓ J07 屬性面板「right」
+  304.3s   ✓ J07 屬性面板「top」
+  304.6s   ✓ J07 屬性面板「bottom」
+  305.0s   ✓ J07 屬性面板「hcenter」
+  305.3s   ✓ J07 屬性面板「vcenter」
+  305.7s   ✓ J07 屬性面板「dh」
+  306.0s   ✓ J07 屬性面板「dv」
+  306.8s   ✓ J08 陣列複製 4 個、往右 50、往下 10  {"x 間距": [50.0, 50.0, 50.0], "y 間距": [10.0, 10.0, 10.0]}
+  309.4s   ✓ J09 DIN 軌上的斷路器排緊後靠在一起  [0.0, 0.0]
+  311.2s   ✓ J09 螺絲固定零件排緊留 5 mm；開間距框時留散熱 10 mm  [5.0, 10.0]
+  311.3s   ✓ J10 鎖定／解鎖  [true, false]
+  311.4s   ✓ J11 重新編號（沒有重複、照種類代碼）  ["-QA1", "-QA3", "-QA4", "-QA2", "-QA5", "-QA6", "-FC1", "-FC2", "-FC3", "-TA1", "-TA2"]
+  311.8s   ✓ J12 Esc 取消選取並回到選取工具
+  312.6s 結果： {'通過': 82, '失敗': 0, '未測': 127} 沒操作到： ['act:editPart', 'act:enclosure', 'act:fullLen', 'act:surfaceEdit', 'act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  312.6s === t_K
+  313.6s   ✓ K01 沒選東西時改安裝面名稱、寬、高  ["主盤（改名）", 1150, 1850, "主盤（改名）"]
+  314.7s   ✓ K02 門板對主盤的 X／Y 位移  [-50.5, [-30, -40]]
+  315.1s   ✓ K02 背板到門距離  [370, 300]
+  315.5s   ✓ K03 「改這個面」開安裝面設定  "安裝面設定"
+  316.8s   ✓ K03 「箱體設定」改箱體，零件沒被清掉  {"W": 1400, "H": 2100, "D": 500, "doors": "double", "setback": 50}
+  318.2s   ✓ K04 改位號、說明，零件清單跟著變  {"brand": "三菱", "model": "FR-E840-0170-5-60", "cat": "變頻器", "name": "", "qty": 1, "tags": "-TA9", "surfaces": "主盤（改名）"}
+  318.6s   ✓ K05 背板零件 X／Y（左上角）  {"x": 222.5, "y": 333, "w": 220, "h": 150}
+  318.8s   ✓ K06 屬性旋轉下拉  {"x": 257.5, "y": 298, "w": 150, "h": 220}
+  319.8s   ✓ K08 自訂散熱（沒勾時不能改，勾了才能改上下左右）  [{"t": 100, "b": 100, "l": 10, "r": 10}, {"t": 150, "b": 120, "l": 15, "r": 25}]
+  320.1s   ✓ K08 這顆的散熱區可以壓到線槽
+  320.2s   ✓ K08 取消自訂散熱回到零件庫的值  [{"t": 100, "b": 100, "l": 10, "r": 10}, false]
+  320.4s   ✓ K10 改發熱量，發熱合計跟著變  [207.8, 343.8]
+  320.7s   ✓ K10 屬性鎖定位置
+  321.1s   ✓ K11 「編輯零件資料」  "零件編輯器 — 修改 FR-E840-0170-5-60"
+  321.5s   ✓ K11 「刪除」
+  322.6s   ✓ K07 端子台填 12 極，寬＝每極 5.1 × 12  61.199999999999996
+  323.5s   ✓ K12 線槽：規格、X、Y、長度  ["6565", 100, 1200, 600, 65]
+  323.8s   ✓ K12 線槽「拉滿到兩邊線槽」  {"線槽": [65, 1069], "兩邊直線槽內側": [65, 1134]}
+  323.9s   ✓ K12 線槽方向改直
+  324.2s   ✓ K12 線槽刪除
+  325.0s   ✓ K13 DIN 軌：規格、X、Y、長度  {"規格選項": ["35x7.5", "35x15"], "結果": ["35x15", 150, 300, 700]}
+  325.2s   ✓ K13 DIN 軌拉滿  1069
+  325.3s   ✓ K13 DIN 軌方向改直
+  325.6s   ✓ K13 DIN 軌刪除
+  327.4s   ✓ K14 標註方向 水平／垂直／斜向 切換，畫面跟著變  {"v": ["v", null, 17772], "a": ["a", null, 17556], "h": ["h", null, 17774]}
+  328.3s   ✓ K15 文字內容、字高  ["改過的文字", 20, 20]
+  328.6s   ✓ K15 文字刪除
+  330.9s   ✓ K16 多選時屬性面板的按鈕都在  ["靠左", "靠右", "靠上", "靠下", "水平置中", "垂直置中", "水平均分", "垂直均分", "排緊", "陣列複製", "存成組合", "鎖定／解鎖", "刪除"]
+  331.9s   ✓ K16 多選：鎖定、陣列、排緊、刪除  [true, "陣列複製", 8, 5]
+  332.7s 結果： {'通過': 97, '失敗': 0, '未測': 112} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  332.7s === t_L
+  333.5s   ✓ L01 切到側板，零件庫只列門板件、螺絲固定件（和燈塔、蜂鳴器、照明、插座）  {"主盤": 151, "側板": 74, "應該": 74}
+  334.5s   ✓ L02 新增「背板」安裝面  ["新背板", "plate", 500, 400]
+  335.1s   ✓ L02 新增「門板」安裝面  ["新門板", "door", 500, 400]
+  335.7s   ✓ L02 新增「側板」安裝面  ["新側板", "side", 500, 400]
+  336.2s   ✓ L02 新增「操作箱」安裝面  ["新操作箱", "box", 500, 400]
+  336.2s   ✓ L02 分頁多 4 個
+  336.8s   ✓ L03 雙擊分頁改名稱、尺寸、位移  ["操作箱改名", 350, 12, 34]
+  338.5s   ✓ L04 刪除安裝面要確認（取消不刪、確定才刪）  [12, 11]
+  341.7s   ✓ L04 只剩一個安裝面時不能刪  "至少要留一個安裝面"
+  342.6s 結果： {'通過': 101, '失敗': 0, '未測': 108} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info', 'show:base', 'show:cutout', 'show:ghost', 'show:nameplate']
+  342.6s === t_M
+  346.2s   ✓ K05 門板零件用中心 X／Y  [200, 950]
+  346.4s   ✓ M03 門板按鈕放上去預設有銘牌；取消勾選就沒有  [{"shape": "rect", "x": 186.5, "y": 920.5, "w": 27, "h": 12, "model": "HWNP", "text": ""}, null]
+  346.8s   ✓ M03 勾銘牌自動帶入 HWNP（27×12）  {"shape": "rect", "x": 186.5, "y": 920.5, "w": 27, "h": 12, "model": "HWNP", "text": "運轉"}
+  346.8s   ✓ K09 銘牌文字  {"shape": "rect", "x": 186.5, "y": 920.5, "w": 27, "h": 12, "model": "HWNP", "text": "運轉"}
+  347.1s   ✓ M03 急停用圓形警示銘牌  {"shape": "circle", "cx": 435.6, "cy": 905.5, "r": 30, "x": 405.6, "y": 875.5, "w": 60, "h": 60, "model": "HWAV-0"}
+  347.7s   ✓ M01 門板「cutout」顯示切換  [9060, 8303, 9060]
+  347.7s   ✓ C06 門板開關「cutout」
+  348.2s   ✓ M02 門板「base」顯示切換  [9060, 8200, 9060]
+  348.2s   ✓ C06 門板開關「base」
+  348.7s   ✓ M03 門板「nameplate」顯示切換  [9060, 8427, 9060]
+  348.7s   ✓ C06 門板開關「nameplate」
+  349.1s   ✓ M04 門板「ghost」顯示切換  [9060, 11553, 9060]
+  349.1s   ✓ C06 門板開關「ghost」
+  349.1s   ✓ M01 按鈕圓孔 Ø22.3＋缺口 3.2、人機方孔  [{"shape": "circle", "cx": 200, "cy": 950, "d": 22.3, "notch": 3.2}, {"shape": "rect", "x": 190.60000000000002, "y": 350, "w": 258, "h": 200}]
+  349.1s   ✓ M02 按鈕門後底座 30 寬  {"x": 185, "y": 929.3, "w": 30, "h": 41.4, "D": 45.8}
+  349.1s   ✓ M05 按鈕中心距 20 mm（型錄 30）會警示  ["重疊", "中心距", "銘牌", "銘牌", "底座"]
+  349.3s   ✓ M05 拉開到 80 mm 就沒有  []
+  350.6s   ✓ M06 背板到門 150 mm 時按鈕底座撞到變頻器  ["-SJ1 的門後底座（深 45.8）會撞到主盤（改名）的 -TA1（深 147），背板到門 150 mm"]
+  350.7s   ✓ M06 背板到門夠深就沒有  []
+  351.9s 結果： {'通過': 108, '失敗': 0, '未測': 101} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info']
+  351.9s === t_N
+  355.4s   ✓ N01 重疊：有→移開沒有→關掉沒有  [["重疊：-TA1 和 -TA2 重疊 20 mm"], [], []]
+  356.6s   ✓ N02 超出安裝面：有→移回沒有→關掉沒有  [["超出：-TA2 超出檢查測試範圍"], [], []]
+  358.4s   ✓ N03 零件間距 5：隔 3 有、隔 6 沒有；改成 10 又有；關掉沒有  [["間距：-TA1 和 -TA2 左右只隔 3 mm，最少 5 mm"], [], ["間距：-TA1 和 -TA2 左右只隔 6 mm，最少 10 mm"], []]
+  359.8s   ✓ N04 離線槽 5：隔 3 有、隔 6 沒有；改成 8 又有；關掉沒有  [["離線槽：-TA2 離線槽只有 3 mm，最少 5 mm"], [], ["離線槽：-TA2 離線槽只有 6 mm，最少 8 mm"], []]
+  361.1s   ✓ N05 散熱下方需 100：靠底邊有、留夠沒有、關掉沒有  [["散熱：-TA2 下方散熱需 100 mm，實際 20 mm（超出安裝面）"], [], []]
+  363.0s   ✓ N06 散熱壓到線槽：有→這顆設可壓就沒有→整個關掉也沒有  [["散熱：-TA2 下方散熱需 100 mm，實際 40 mm（壓到線槽 4565）"], [], []]
+  365.0s   ✓ N07 散熱壓到接觸器：有→關掉沒有→移開沒有  [["散熱：-TA2 下方散熱需 100 mm，實際 30 mm（壓到-QA5）"], [], []]
+  366.2s   ✓ N08 上下線槽 80：隔 60 有、隔 90 沒有；改 100 又有；關掉沒有  [["線槽間距：上下線槽只隔 60 mm，最少 80 mm"], [], ["線槽間距：上下線槽只隔 90 mm，最少 100 mm"], []]
+  366.9s   ✓ N11 零件深 147：背板到門 167 有、187 沒有；餘裕改 50 又有；關掉沒有  [["深度：-TA2 深 147 mm，背板到門只有 167 mm（要留 30）"], [], ["深度：-TA2 深 147 mm，背板到門只有 187 mm（要留 50）"], []]
+  367.6s   ✓ N12 已用 12.8%：預留設 92.2% 有提示、82.2% 沒有  [1, 0]
+  371.0s   ✓ N09 銘牌碰到下一顆按鈕有警示、關掉沒有；底座互撞有警示  [["銘牌：-SJ2 的銘牌碰到 -SJ1"], [], ["底座：-SJ1 和 -SJ2 的門後底座互相撞到"]]
+  373.1s   ✓ N10 底座深 45.8＋變頻器深 147：餘裕 20 時差 10 有、差 30 沒有；改 40 又有；關掉沒有  [["底座：-SJ1 的門後底座（深 45.8）會撞到主盤（改名）的 -TA3（深 147），背板到門 202.8 mm"], [], ["底座：-SJ1 的門後底座（深 45.8）會撞到主盤（改名）的 -TA3（深 147），背板到門 222.8 mm"], []]
+  374.0s   ✓ N13 點下方檢查結果跳到左門並選起來  {"surf": "左門", "sel": ["imybmqzezcf", "imybmqzyxcg"]}
+  375.2s   ✓ N13 點圖上的 ! 會選起有問題的零件、下方標出那一筆  {"sel": 2, "hot": 1, "tab": "on"}
+  375.5s   ✓ N15 檢查按鈕顯示問題數量  "發現 10 個問題"
+  376.1s   ✓ N14 取消不改
+  379.7s   ✓ N14 存成公司預設寫進設定檔；還原預設回到公司預設；新專案用公司預設  {"設定檔": 7, "還原後": "7", "新專案": 7}
+  380.4s 結果： {'通過': 123, '失敗': 0, '未測': 86} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info']
+  380.4s === t_O
+  383.1s   ✓ O01 邊到邊：ΔX 269.1 ΔY 193.8 斜距 331.6 角度 35.8°（手算 269.1／193.8）  {"dx": 269.1, "dy": 193.8, "dist": 331.6, "ang": 35.8, "p1": [406.5, 673.8], "p2": [675.6, 867.6], "dz": 61}
+  383.6s   ✓ O02 中心到中心：ΔX 401.6 ΔY 307.3 斜距 505.7  {"dx": 401.6, "dy": 307.3, "dist": 505.7, "ang": 37.4, "p1": [296.5, 598.8], "p2": [698.1, 906.1], "dz": 61}
+  383.6s   ✓ O04 前後深度差 61.0 mm  [61, 61]
+  384.1s   ✓ O03 兩點量測吸到兩顆零件的角點  {"dx": 534.1, "dy": 420.8, "dist": 680, "ang": 38.2, "p1": [186.5, 523.8], "p2": [720.6, 944.6]}
+  384.7s   ✓ O05 「留成尺寸標註」留下 ΔX、ΔY、斜距 3 條；「清除」清掉量測  [0, 3]
+  385.4s   ✓ O06 標註工具：水平、垂直、Shift 斜向  [["h", 75, 1504.7, 398.7, 1504.7], ["v", 75, 1522.2, 75, 1748.8], ["a", 497.3, 1496.9, 698.1, 1646.6]]
+  386.3s 結果： {'通過': 129, '失敗': 0, '未測': 80} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info']
+  386.3s === t_P
+  389.2s   ✓ P01 放上 FR-E840-0170-5-60 自動給 -TA1（變頻器）
+  389.3s   ✓ P01 放上 LC1D09M7 自動給 -QA1（電磁接觸器）
+  389.3s   ✓ P01 放上 A9F74306 自動給 -FC1（小型斷路器）
+  389.9s   ✓ P02 編號方式「iec2019」重新編號  {"位號": {"vfd": "-TA1", "contactor": "-QA1", "mcb": "-FC1"}, "代碼": {"vfd": "TA", "contactor": "QA", "mcb": "FC"}}
+  390.6s   ✓ P02 編號方式「iec2009」重新編號  {"位號": {"vfd": "-TA1", "contactor": "-QA1", "mcb": "-FC1"}, "代碼": {"vfd": "TA", "contactor": "QA", "mcb": "FC"}}
+  391.2s   ✓ P02 編號方式「old」重新編號  {"位號": {"vfd": "-U1", "contactor": "-K1", "mcb": "-F1"}, "代碼": {"vfd": "U", "contactor": "K", "mcb": "F"}}
+  391.8s   ✓ P02 編號方式「tw」重新編號  {"位號": {"vfd": "INV1", "contactor": "MC1", "mcb": "NFB1"}, "代碼": {"vfd": "INV", "contactor": "MC", "mcb": "NFB"}}
+  392.4s   ✓ P02 編號方式「custom」重新編號  {"位號": {"vfd": "-INV1", "contactor": "-QA1", "mcb": "-FC1"}, "代碼": {"vfd": "INV", "contactor": "QA", "mcb": "FC"}}
+  392.4s   ✓ P03 自訂代碼：變頻器改用 INV  "-INV1"
+  392.9s   ✓ P03 代碼表有中文名稱與各標準欄  "中文名稱\tIEC 81346 2019\t2009\t舊式單字母\t台灣慣用\t自訂\n塑殼斷路器（無熔絲）\tQA\tQA\tQ\tNFB\t\n小型斷路器\tFC\tFC\tF\tNFB\t\n保險絲座\tFC\tFC\tF\tF\t\n電磁接觸器\tQA\tQA\tK\tMC\t\n積熱電驛\tFC\tFC\tF\tTH\t\n輔助繼電器\tKF\tKF\tK\tCR\t\n安全繼電器\tKF\tKF\tK\tSR\t\n相序保護電驛\tBA\tBA\tK\tPSR\t\nPLC CPU／基板\t"
+  393.3s   ✓ P04 不加 -、起始號 11：變頻器依序 TA11  ["TA11"]
+  395.7s   ✓ P04 每個安裝面分開編號（門板也從 1 開始）  "-SJ1"
+  396.3s   ✓ P02 狀態列顯示目前位號方式  "位號：自訂（在代碼表自己改）"
+  396.6s   ✓ P05 手動改位號，零件清單、位號表都用新位號
+  397.3s 結果： {'通過': 134, '失敗': 0, '未測': 75} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_library_folder', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:save_settings', 'api:set_update_auto', 'api:update_info']
+  397.3s === t_Q
+  398.1s   ✓ Q01 專案資料存進專案、公司名稱存進設定  ["包裝機控制盤", "大園紙業", "阿量", "主管", "B", "2026-12-31", "測試自動化公司"]
+  401.5s   ✓ Q02 選了新位置：設定記住、新位置放了一份零件庫、馬上改用新位置  {"視窗": "Save As", "提示": "零件庫改用 D:\\a\\panel-layout\\panel-layout\\full_out\\公司共用碟\\零件庫\\零件庫.json（共 183 筆）", "libDir": "D:\\a\\panel-layout\\panel-layout\\full_out\\公司共用碟\\零件庫", "現在用": "D:\\a\\panel-layout\\panel-layout\\full_out\\公司共用碟\\零件庫\\零件庫.json"}
+  402.2s 結果： {'通過': 136, '失敗': 0, '未測': 73} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_dxf_outline', 'api:import_image', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_library', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  402.2s === t_R
+  403.5s   ✓ R14 型號空白不能存、會提示  "請填型號"
+  404.6s   ✓ R11 改寬度，預覽立刻跟著變
+  405.1s   ✓ R01 基本資料、種類、來源、備註存進零件庫  {"brand": "測試廠", "name": "測試電源", "cat": "電源供應器", "dev": "psu", "source": "型錄 p.12", "note": "測試用"}
+  405.1s   ✓ R02 寬高深、發熱  [125.5, 97, 128, 21.5]
+  405.1s   ✓ R04 孔距、孔徑  {"px": 110, "py": 80, "d": 4.5}
+  405.1s   ✓ R08 散熱上下左右  {"t": 30, "b": 40, "l": 10, "r": 12}
+  405.1s   ✓ R12 「儲存到零件庫」寫進零件庫檔  "D:\\a\\panel-layout\\panel-layout\\full_out\\公司共用碟\\零件庫\\零件庫.json"
+  405.9s   ✓ R02 放上盤面尺寸正確  {"x": 434.5, "y": 981.4, "w": 125.5, "h": 97}
+  405.9s   ✓ R03 螺絲固定零件放在背板  "screw"
+  406.4s   ✓ R04 畫面畫出 4 個安裝孔  [{"cx": 442.25, "cy": 989.9000000000001, "d": 4.5}, {"cx": 552.25, "cy": 989.9000000000001, "d": 4.5}, {"cx": 442.25, "cy": 1069.9, "d": 4.5}, {"cx": 552.25, "cy": 1069.9, "d": 4.5}]
+  407.3s   ✓ R13 改零件寬度，圖上那顆也跟著變  [140, "圖上 1 個同型號零件也一起更新了"]
+  408.9s   ✓ R12 複製成新零件：開新的編輯器，型號加「（複製）」  "TEST-PSU-240W（複製）"
+  409.7s   ✓ R12 「複製成新零件」多一筆、原本的不變；「取消」不存  [[1, 1], 140]
+  411.5s   ✓ R03 安裝方式「din」放到主盤
+  411.5s   ✓ R02 DIN 軌中心離上緣 18  18
+  413.6s   ✓ R03 安裝方式「module」放到主盤
+  415.8s   ✓ R03 安裝方式「door」放到左門
+  416.0s   ✓ R05 圓孔 Ø30.5＋缺口 4  {"shape": "circle", "cx": 398.1, "cy": 800, "d": 30.5, "notch": 4}
+  416.0s   ✓ R06 門後底座 35×45 深 60  {"x": 380.6, "y": 777.5, "w": 35, "h": 45, "D": 60}
+  416.0s   ✓ R07 方形銘牌 30×14  {"shape": "rect", "x": 383.1, "y": 763, "w": 30, "h": 14, "model": "TEST-NP", "text": ""}
+  416.0s   ✓ R08 最小中心距 45×60
+  418.2s   ✓ R03 安裝方式「door」放到左門
+  418.5s   ✓ R05 方孔 36×28  {"shape": "rect", "x": 380.1, "y": 786, "w": 36, "h": 28}
+  418.5s   ✓ R07 圓形銘牌  {"shape": "circle", "cx": 398.1, "cy": 800, "r": 35, "x": 363.1, "y": 765, "w": 70, "h": 70, "model": "TEST-NPC"}
+  419.3s   ✓ R05 開孔選「不開」
+  424.0s   ✓ R09 用開檔視窗匯入 DXF：外形 45×90、預覽畫出外形  {"視窗": "Open", "寬高": ["45", "90"]}
+  427.9s   ✓ R10 匯入圖片後預覽有圖、按清除就沒有  {"視窗": "Open"}
+  429.8s   ✓ R02 端子台每極 6.2 × 10 極 = 62  62
+  430.5s 結果： {'通過': 150, '失敗': 0, '未測': 59} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_library_excel', 'api:export_pdf', 'api:export_tags_csv', 'api:import_library_excel', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  430.5s === t_S
+  430.8s   ✓ S01 計數：共 192 筆、缺尺寸 19 筆  "共 192 筆，顯示 192 筆；缺尺寸 19 筆"
+  431.2s   ✓ S01 搜尋 TEST-PSU 列出 2 筆  2
+  431.6s   ✓ S02 編輯  "零件編輯器 — 修改 TEST-PSU-240W"
+  434.5s   ✓ S02 刪除要確認；確定後從零件庫檔刪掉，圖上不受影響  [1, 0]
+  435.3s   ✓ S03 「新建零件」
+  439.6s   ✓ S04 匯出 Excel：191 筆、TEST-PSU-240W 寬 140  {"欄": ["廠牌", "分類", "種類代碼", "型號", "名稱", "寬W", "高H", "深D", "安裝(din/screw/door)", "發熱W"]}
+  443.5s   ✓ S05 匯入 Excel：只改了 1 筆就顯示更新 1 筆、新增 1 筆  {"提示": "匯入完成：新增 1、更新 1、沒變 190", "結果": [150, 33]}
+  446.8s   ✓ S06 開出零件庫資料夾  ["零件庫 - File Explorer"]
+  447.0s 收掉「選擇開啟的應用程式」視窗
+  447.7s 結果： {'通過': 156, '失敗': 0, '未測': 53} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_pdf', 'api:export_tags_csv', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  447.7s === t_T
+  451.2s   ✓ T01 3D 畫面有內容  [6348, 572099664]
+  452.0s   ✓ T02 拖曳旋轉、滾輪縮放後畫面改變  [[6348, 572099664], [4032, 787418959], [5070, 904379631]]
+  452.6s   ✓ T03 取消線槽／DIN 軌、勾盤門半透明，畫面改變  [[5070, 904379631], [422, 718987895], [8473, 95785174]]
+  453.4s 結果： {'通過': 159, '失敗': 0, '未測': 50} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_pdf', 'api:export_tags_csv', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  453.4s === t_U
+  453.8s   ✓ U01 檢查結果 7 筆＝分頁標題的數字  "檢查結果（7）"
+  454.1s   ✓ U02 零件清單數量合計 3＝圖上零件 3（端子台按片數算）  "零件清單（3）"
+  454.3s   ✓ U02 清單上方有匯出按鈕  ["匯出 Excel", "位號標籤 CSV"]
+  454.5s   ✓ U03 裁切長度合計和 2 m 支數（手算比對）  {"手算": {"線槽 4565": 22692, "DIN 軌 35x7.5": 9429}, "畫面": {"線槽 4565": 22692, "DIN 軌 35x7.5": 9429}, "支數": {"線槽 4565": 12, "DIN 軌 35x7.5": 5}}
+  454.9s   ✓ U04 空間使用率 9%  "空間\n主盤\t已用 9%\t剩 91%\n左側盤\t已用 0%\t剩 100%\n右側盤\t已用 0%\t剩 100%\n發熱量估算（IEC TR 60890 有效面積，k = "
+  455.4s   ✓ U05 外氣 35／盤內 40：自然散熱 192.5 W（手算 192.5）、需要風扇：風量至少 32.9 m³/h（或改裝冷氣 53.1 W）  {"P": 245.6, "A": 7, "k": 5.5, "Ti": 40, "Tu": 35, "Qs": 192.5, "unknown": [], "f": 3.1, "need": "fan", "V": 32.9, "msg": "需要風扇：風量至少 32.9 m³/h（或改裝冷氣 53.1 W）"}
+  455.7s   ✓ U05 海拔 600 m 風量係數用 3.4  3.4
+  455.8s   ✓ U05 外氣 45 比盤內 40 熱 → 建議冷氣  "外氣比盤內允許溫度高，風扇沒用，要裝冷氣：冷氣能力至少 438.1 W"
+  456.4s   ✓ U05 安裝方式 7 種，散熱面積跟著變  [7, 5.93, 6.67, 5.61, 6.35, 5.28, 4.92]
+  457.1s 結果： {'通過': 164, '失敗': 0, '未測': 45} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_pdf', 'api:export_tags_csv', 'api:list_backups', 'api:open_file', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  457.1s === t_V
+  537.7s 「Save As」視窗按了還在，重新填一次（第 1 次）
+  544.0s   ✓ V01 18 種紙張頁面大小都正確；自訂 600×900 正確  {"不對的": [], "自訂": [600.0, 900.0]}
+  556.0s   ✓ V02 自動：全圖直式、分段橫式；橫式全橫；直式全直  {"auto": ["直", "橫", "橫"], "1": ["橫", "橫", "橫"], "0": ["直", "直", "直"]}
+  560.1s   ✓ V03 固定 1:10：主盤外框在紙上 119.9×194.6 mm（1199×1946 ÷ 10）  {"要": [119.9, 194.6]}
+  564.3s   ✓ V03 留邊上下左右 30 mm：圖都在框內（左 53.4 右 53.4 上 55.7）
+  568.2s   ✓ V03 填滿頁面：圖佔紙張 84%，比留邊 30 mm 的 73% 大
+  582.1s 「Save As」視窗按了還在，重新填一次（第 1 次）
+  584.4s   ✓ V04 每面一頁 2 頁；依線槽分段 6 頁；A4 1:5 切成 3 頁  {"分段頁標題": ["主盤 配置圖", "主盤 第 1 段（20～330）", "主盤 第 2 段（551～862）", "左門 配置圖", "左門 第 1 段（283～617）", "左門 第 2 段（825～985）"], "切頁": ["主盤 配置圖（1/3）", "主盤 配置圖（2/3）", "主盤 配置圖（3/3）"]}
+  590.8s 「Save As」視窗按了還在，重新填一次（第 1 次）
+  593.4s   ✓ V05 全勾：有配置圖、開孔圖、開孔表、零件清單、裁切長度頁  ["主盤 配置圖", "主盤 第 1 段（20～330）", "主盤 第 2 段（551～862）", "左門 配置圖", "左門 第 1 段（283～617）", "左門 第 2 段（825～985）", "左門 開孔圖", "左門 開孔表（座標從左上角起算，mm）", "零件清單", "線槽與 DIN 軌裁切長度（1/2）", "線槽與 DIN 軌裁切長度（2/2）"]
+  597.7s   ✓ V05 取消「開孔」就沒有那頁  9
+  603.7s 「Save As」視窗按了還在，重新填一次（第 1 次）
+  606.0s   ✓ V05 取消「零件清單」就沒有那頁  10
+  609.9s   ✓ V05 取消「裁切長度」就沒有那頁  9
+  614.0s   ✓ V05 取消標題欄就沒有標題欄
+  621.9s   ✓ V05 勾「自動標尺寸」才有尺寸數字（背板寬 1199 出現 1 次 vs 不勾 0 次）
+  629.9s   ✓ V05 勾散熱區多畫散熱框（25→33）、勾安裝孔多畫孔（14→22）
+  633.8s   ✓ V06 只勾左門就只出左門  ["左門 配置圖"]
+  633.9s   ✓ V07 PDF 中文字正常，標題欄有專案、客戶、繪製、公司名稱  {"缺": [], "應該有": ["完整測試案", "測試客戶", "阿量", "測試自動化公司", "主盤", "零件清單", "配置圖"]}
+  645.3s   ✓ V08 用存檔視窗選的路徑存檔  {"視窗": "Save As", "存到": "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\開啟測試.pdf"}
+  645.3s   ✓ V08 輸出後自動用電腦的 PDF 程式開啟（測試電腦是 Edge）  ["msedge.exe"]
+  646.2s 結果： {'通過': 172, '失敗': 0, '未測': 37} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_dxf', 'api:export_tags_csv', 'api:list_backups', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  646.2s === t_W
+  648.7s   ✓ W07 用存檔視窗選位置  {"視窗": "Save As", "檔": ["D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\全部_主盤.dxf", "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\全部_左側盤.dxf"]}
+  648.8s   ✓ W02 每個安裝面一個檔：8 個  ["全部_主盤.dxf", "全部_左側盤.dxf", "全部_右側盤.dxf", "全部_左門.dxf", "全部_右門.dxf", "全部_左側板.dxf", "全部_右側板.dxf", "全部_操作箱 1.dxf"]
+  649.0s   ✓ W01 R2000（AC1015）  {"全部_主盤.dxf": "AC1015", "全部_左側盤.dxf": "AC1015", "全部_右側盤.dxf": "AC1015", "全部_左門.dxf": "AC1015", "全部_右門.dxf": "AC1015", "全部_左側板.dxf": "AC1015", "全部_右側板.dxf": "AC1015", "全部_操作箱 1.dxf": "AC1015"}
+  655.2s 「Save As」視窗按了還在，重新填一次（第 1 次）
+  656.3s   ✓ W01 R12（AC1009）  "AC1009"
+  656.3s   ✓ W02 全部存成一個檔  ["D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\舊版.dxf"]
+  659.0s   ✓ W04 只勾主盤就只出主盤  ["D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\只有主盤.dxf"]
+  662.0s   ✓ W03 尺寸、散熱區、安裝孔、底座、銘牌圖層：勾了才有  {"主盤全勾": {"外框": 1, "線槽": 10, "文字": 22, "DIN軌": 14, "零件": 6, "散熱區": 8, "安裝孔": 8, "尺寸": 66}, "主盤全不勾": {"外框": 1, "線槽": 10, "文字": 22, "DIN軌": 14, "零件": 6}, "左門全勾": {"外框": 1, "散熱區": 4, "底座": 3, "零件": 3, "開孔": 6, "文字": 6, "銘牌": 2, "尺寸": 12}, "左門全不勾": {"外框": 1, "零件": 3, "開孔": 6, "文字": 6}}
+  662.1s   ✓ W05 單位 mm（INSUNITS=4），主盤外框 1199.0×1946.0＝1199×1946  4
+  662.2s   ✓ W05 線槽長 1069 在 DXF 也是 1069  [45.0, 1069.0]
+  662.4s   ✓ W06 全部 DXF 用 CAD 函式庫讀取稽核 0 個錯誤  {"全部_主盤.dxf": 0, "全部_左側盤.dxf": 0, "全部_右側盤.dxf": 0, "全部_左門.dxf": 0, "全部_右門.dxf": 0, "全部_左側板.dxf": 0, "全部_右側板.dxf": 0, "全部_操作箱 1.dxf": 0, "舊版.dxf": 0}
+  664.0s   ✓ W06 DXF 文字（位號、中文）讀得出來  ["4565 L=1906", "4565 L=1906", "4565 L=1069", "4565 L=1069", "4565 L=1069", "4565 L=1069", "4565 L=1069", "4565 L=1069"]
+  664.6s 結果： {'通過': 179, '失敗': 0, '未測': 30} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:export_bom_excel', 'api:export_tags_csv', 'api:list_backups', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  664.6s === t_X
+  668.8s   ✓ X01 Excel 欄位、數量合計 9＝畫面 9、位號表 9 列  {"分頁": ["零件清單", "位號", "專案"], "欄": ["位號", "品名", "廠牌", "型號", "數量", "安裝面"]}
+  672.1s   ✓ X02 CSV 有 UTF-8 BOM（Excel 直接開不亂碼）、內容筆數正確  [["位號", "型號", "說明", "安裝面"], ["-FC1", "A9F74306", "iC60N 3P C6A", "主盤"], ["-FC2", "A9F74306", "iC60N 3P C6A", "主盤"]]
+  672.9s 結果： {'通過': 181, '失敗': 0, '未測': 28} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:list_backups', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  672.9s === t_Y6
+  672.9s   ✓ Y06 程式開了 668 秒，備份資料夾有 1 個自動備份（第一個在開程式後 300 秒）  ["完整測試案_20261231_135804.panel.json"]
+  673.7s 結果： {'通過': 182, '失敗': 0, '未測': 27} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:list_backups', 'api:open_project', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:save_project', 'api:set_update_auto', 'api:update_info']
+  673.7s === t_Y
+  678.3s   ✓ Y01 第一次儲存跳存檔視窗  {"視窗": "Save As", "檔": "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\存檔測試.panel.json"}
+  678.4s   ✓ Y05 沒存時標題有 *，存了就沒有  ["— 存檔測試 *", "— 存檔測試"]
+  684.1s   ✓ Y01 之後按儲存直接存，不再跳視窗  [1798725856.2290933, 1798725859.84734]
+  687.1s   ✓ Y02 另存新檔：存到新檔並改用新檔  "D:\\a\\panel-layout\\panel-layout\\full_out\\測試檔\\另存測試.panel.json"
+  691.0s   ✓ Y03 用開檔視窗開啟  {"視窗": "Open"}
+  691.1s   ✓ Y09 存檔再開，整個專案內容一模一樣（4031 字）
+  697.2s   ✓ Y04 從舊案建新案：名稱加（新案）、儲存時另存新檔、舊檔不動  {"新案": ["存檔測試（新案）", null, true], "儲存視窗": "Save As"}
+  702.8s   ✓ Y10 有變更時：取消→不動作；先儲存→存好再開新建；不儲存→直接開新建  {"取消": ["存檔測試（新案）", false], "先儲存": [true, "新建專案 — 箱體與安裝面"], "不儲存": "新建專案 — 箱體與安裝面"}
+  705.0s   ✓ Y10 還原備份前也會先問  "還沒儲存"
+  705.6s 結果： {'通過': 188, '失敗': 0, '未測': 21} 沒操作到： ['act:update', 'api:apply_update', 'api:autosave', 'api:check_update', 'api:list_backups', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:set_update_auto', 'api:update_info']
+  705.6s === t_Y7
+  707.5s   ✓ Y07 連續備份 12 次後只留最近 10 份  10
+  709.6s   ✓ Y08 備份清單 10 筆，點「開啟」還原成功  {"清單": 10, "還原後": "存檔測試（新案）"}
+  710.3s 結果： {'通過': 190, '失敗': 0, '未測': 19} 沒操作到： ['act:update', 'api:apply_update', 'api:check_update', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:set_update_auto', 'api:update_info']
+  710.3s === t_Z2
+  711.3s   ✓ Z02 V／H／M／D 切換工具  {"h": true, "v": true, "m": true, "d": true}
+  711.4s   ✓ Z02 其他快捷鍵在各項測試都實際按過  []
+  712.1s 結果： {'通過': 191, '失敗': 0, '未測': 18} 沒操作到： ['act:update', 'api:apply_update', 'api:check_update', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:set_update_auto', 'api:update_info']
+  712.1s === t_Z4
+  743.0s   ✓ Z04 照一般做法排一面盤：拖 31 顆零件、每排用「排緊」、刪線槽併出變頻器的空間；主盤和左門沒有重疊、超出、間距、散熱、深度問題  {"主盤檢查": [], "左門檢查": []}
+  758.0s   ✓ Z04 這面盤輸出 PDF 18 頁（有配置圖、開孔、零件清單、裁切長度）、DXF 4 檔、零件清單 Excel 數量 49 都對得上  ["主盤 配置圖", "主盤 第 1 段（20～330）", "主盤 第 2 段（285～596）", "主盤 第 3 段（551～862）", "主盤 第 4 段（817～1128）", "主盤 第 5 段（1349～1926）", "左門 配置圖", "左門 第 1 段（283～617）", "左門 第 2 段（925～1085）", "左門 開孔圖", "左門 開孔表（座標從左上角起算，mm）", "右門 配置圖", "右側板 配置圖", "右側板 第 1 段（180～420）", "右側板 開孔圖", "右側板 開孔表（座標從左上角起算，mm）", "零件清單", "線槽與 DIN 軌
+  758.7s 結果： {'通過': 192, '失敗': 0, '未測': 17} 沒操作到： ['act:update', 'api:apply_update', 'api:check_update', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:set_update_auto', 'api:update_info']
+  758.7s === t_restart
+  765.4s ！！程式畫面被關閉 t_restart 程式還在跑： False
+  767.5s   ✓ A05 按 X 跳確認；取消不關、確定關掉  {"確認視窗文字": "盤面配置軟體 v1.0.2 / OK / Cancel / 確定要結束嗎？還沒儲存的內容會不見（每 5 分鐘有自動備份）", "截圖": "283_桌面_關閉確認視窗.png", "按取消後還在執行": true, "關閉了": true}
+  771.6s 等畫面載入，Playwright 看到： ['about:blank'] 除錯埠列出： ['about:blank'] 程式還在跑： True
+  776.6s 等畫面載入，Playwright 看到： ['about:blank'] 除錯埠列出： ['http://127.0.0.1:51819/index.html'] 程式還在跑： True
+  777.7s   ✓ G04 組合重開程式後還在（2 個）  ["組合_toolbar", "組合_menu"]
+  777.8s   ✓ A08 重開後：PDF／DXF 設定、公司預設檢查、常用箱體、公司名稱、組合、零件庫位置、新零件、吸附、顯示都還在  {"不一樣的": {}, "相同項目": ["PDF 設定", "DXF 設定", "公司預設檢查", "常用箱體", "公司名稱", "組合", "零件庫位置", "新零件", "吸附", "顯示"]}
+  778.7s 結果： {'通過': 195, '失敗': 0, '未測': 14} 沒操作到： ['act:update', 'api:apply_update', 'api:check_update', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:set_update_auto', 'api:update_info']
+  778.7s === t_A9
+  781.8s   ✓ A09 範例專案打得開  {"name": "範例：包裝機控制盤", "surf": ["主盤:58", "左門:7", "右門:0"]}
+  783.5s 結果： {'通過': 196, '失敗': 0, '未測': 13} 沒操作到： ['act:update', 'api:apply_update', 'api:check_update', 'api:pick_update_folder', 'api:ping', 'api:rollback', 'api:set_update_auto', 'api:update_info']
+  783.5s === t_UPD
+  784.3s   ✓ V09 顯示目前版本 v1.0.2，找不到資料夾時說明要選哪裡  "目前版本：v1.0.2\n更新資料夾：（還沒設定）\n找不到更新資料夾。請按「選更新資料夾」，選雲端「盤面配置軟體\\更新」裡的 最新版.json。\n開程式時自動檢查（有新版會在下面狀態列提示）"
+  787.9s   ✓ V11 同版本：已是最新版、更新鈕不能按  {"訊息": "已經是最新版 v1.0.2（雲端上是 v1.0.2）。", "更新鈕停用": true}
+  787.9s   ✓ V10 用開檔視窗選 最新版.json，資料夾記進設定  "D:\\a\\panel-layout\\panel-layout\\full_out\\更新測試\\同版本"
+  791.0s   ✓ V12 少一個分割檔：顯示還在同步、更新鈕不能按  {"訊息": "雲端有新版 v1.0.99，但 X: 槽還在同步（9／10 個檔好了）。等同步完再按「重新檢查」。\n新功能", "更新鈕停用": true}
+  797.5s   ✓ V13 分割檔壞掉：擋下來、程式還在、EXE 沒變  {"提示": "更新失敗：分割檔 盤面配置軟體_v1.0.99.part01 內容不對（檔案壞了或還在同步）", "還在跑": true}
+  801.1s   ✓ V16 有新版：顯示版本和更新內容，更新鈕可以按  {"訊息": "有新版 v1.0.99（2026-12-31，54.4 MB）\n測試用的新版\n這版改了檢查更新\n按「更新並重開」會先處理還沒儲存的專案，再關掉程式換成新版、自動重開。零件庫、專案、匯出、備份、設定都不會動到。"}
+  805.3s ！！程式畫面被關閉 t_UPD 程式還在跑： False
+  815.3s   ✓ V10 重開程式後還記得更新資料夾  "D:\\a\\panel-layout\\panel-layout\\full_out\\更新測試\\正常"
+  816.8s   ✓ V14 開程式自動檢查：狀態列提示有新版，點了開更新視窗  {"狀態列": "有新版 v1.0.99，按這裡更新", "點了": "檢查更新"}
+  821.2s ！！程式畫面被關閉 t_UPD 程式還在跑： False
+  831.1s   ✓ V14 關掉自動檢查後重開就不提示  false
+  835.6s   ✓ V15 有沒存的變更先問，按取消就不更新  {"先問": "還沒儲存", "取消後": "檢查更新"}
+  840.6s 舊程式結束了： True 用了 4.0 秒
+  840.6s ！！程式畫面被關閉 t_UPD 程式還在跑： False
+  841.0s 新程式開起來了 pid=5152，用了 4.4 秒
+  847.6s   ✓ V16 更新並重開：9 秒後新版開起來，標題是 v1.0.99，跳出已更新說明  {"標題": "盤面配置軟體 v1.0.99", "說明": "已更新到 v1.0.99，原本的 v1.0.2 留成上一版，要換回去可以按「說明 → 檢查更新 → 回到上一版」。\n零件庫、專案、備份、設定都沒有動。"}
+  847.7s   ✓ V17 更新後資料都在、舊版留成上一版、暫存清掉  {"EXE 是新版": true, "上一版是舊的": true, "零件庫沒變": true, "專案檔沒變": true, "更新前有自動備份": true, "設定還在": true, "暫存清掉": true}
+  853.2s 舊程式結束了： True 用了 4.0 秒
+  853.2s ！！程式畫面被關閉 t_UPD 程式還在跑： False
+  853.3s 新程式開起來了 pid=9460，用了 4.0 秒
+  860.2s   ✓ V18 回到上一版：9 秒後換回 v1.0.2  {"標題": "盤面配置軟體 v1.0.2", "說明": "已回到 v1.0.2"}
+  860.4s   ✓ V18 回上一版後還檢查得到新版，可以再更新  "newer"
+  861.1s 結果： {'通過': 206, '失敗': 0, '未測': 3} 沒操作到： ['api:ping']
+  861.1s === t_A6
+  865.7s   ✓ A06 沒有 WebView2 時用瀏覽器開也能載入零件庫、拖零件  {"零件庫": 183, "錯誤": []}
+  866.8s 結果： {'通過': 207, '失敗': 0, '未測': 2} 沒操作到： []
+  866.8s === t_Z3
+  866.8s   ✓ Z03 build_exe.bat 在 Windows 執行完做出 EXE；檔案全部是 Windows 換行（LF 單獨 0 個）  ["54036 INFO: Build complete! The results are available in: D:\\a\\panel-layout\\panel-layout\\dist", "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe -m PyInstaller --noconfirm --clean --onefile --windowed --distpath D:\\a\\panel-layout\\panel-layout\\dist --workpath D:\\a\\panel-lay
+  867.5s 結果： {'通過': 208, '失敗': 0, '未測': 1} 沒操作到： []
+  867.5s === t_Z5
+  867.5s 測試故意造成、會記在 logger.log 的錯誤（不算）： ['ValueError: 分割檔 盤面配置軟體_v1.0.99.part01 內容不對（檔案壞了或還在同步）']
+  867.5s   ✓ Z05 整個測試畫面沒有程式錯誤、logger.log 沒有錯誤  {"畫面錯誤": [], "紀錄檔": []}
+  872.2s ！！程式畫面被關閉 t_Z5 程式還在跑： False
+  874.3s 結果： {'通過': 209, '失敗': 0, '未測': 0} 沒操作到： []

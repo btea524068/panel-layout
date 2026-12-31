@@ -1,0 +1,1023 @@
+{
+ "app": "panel-layout",
+ "version": 1,
+ "name": "完整測試案",
+ "customer": "測試客戶",
+ "drafter": "阿量",
+ "checker": "",
+ "date": "",
+ "rev": "A",
+ "enclosure": {
+  "W": 1300,
+  "H": 2050,
+  "D": 400,
+  "doors": "double",
+  "setback": 30
+ },
+ "surfaces": [
+  {
+   "id": "s_main",
+   "name": "主盤",
+   "kind": "plate",
+   "W": 1199,
+   "H": 1946,
+   "mapX": 0,
+   "mapY": 0,
+   "items": [
+    {
+     "id": "imybml4mv4h",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 20,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybml4mv4i",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 1134,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybml4mv4j",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 20,
+     "len": 1069
+    },
+    {
+     "id": "imybml4mv4k",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 157.9,
+     "len": 1049
+    },
+    {
+     "id": "imybml4mv4l",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 285.9,
+     "len": 1069
+    },
+    {
+     "id": "imybml4mv4m",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 423.8,
+     "len": 1049
+    },
+    {
+     "id": "imybml4mv4n",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 551.7,
+     "len": 1069
+    },
+    {
+     "id": "imybml4mv4o",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 689.6,
+     "len": 1049
+    },
+    {
+     "id": "imybml4mv4p",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 817.6,
+     "len": 1069
+    },
+    {
+     "id": "imybml4mv4q",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 955.5,
+     "len": 1049
+    },
+    {
+     "id": "imybml4mv4r",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1083.4,
+     "len": 1069
+    },
+    {
+     "id": "imybml4mv4s",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1221.3,
+     "len": 1049
+    },
+    {
+     "id": "imybml4mv4t",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1349.3,
+     "len": 1069
+    },
+    {
+     "id": "imybml4mv4u",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1487.2,
+     "len": 1049
+    },
+    {
+     "id": "imybml4mv4v",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1615.1,
+     "len": 1069
+    },
+    {
+     "id": "imybml4mv4w",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1753,
+     "len": 1049
+    },
+    {
+     "id": "imybml4mv4x",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1881,
+     "len": 1069
+    },
+    {
+     "id": "imybmswogdk",
+     "kind": "part",
+     "pid": "a9f74306",
+     "p": {
+      "id": "a9f74306",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74306",
+      "name": "iC60N 3P C6A",
+      "W": 54,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://123elec.com/media/wysiwyg/telechargement/document/Fiche-technique-disjoncteur-Schneider-Acti9-iC60-A9F74363.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 3P C6A",
+      "heatW": 6.3,
+      "group": "brk"
+     },
+     "x": 127.1,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmsx80dl",
+     "kind": "part",
+     "pid": "a9f74306",
+     "p": {
+      "id": "a9f74306",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74306",
+      "name": "iC60N 3P C6A",
+      "W": 54,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://123elec.com/media/wysiwyg/telechargement/document/Fiche-technique-disjoncteur-Schneider-Acti9-iC60-A9F74363.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 3P C6A",
+      "heatW": 6.3,
+      "group": "brk"
+     },
+     "x": 186.1,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmsxrydm",
+     "kind": "part",
+     "pid": "lc1d09m7",
+     "p": {
+      "id": "lc1d09m7",
+      "brand": "施耐德",
+      "dev": "contactor",
+      "cat": "接觸器",
+      "model": "LC1D09M7",
+      "name": "",
+      "W": 45,
+      "H": 77,
+      "D": 86,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://cdn.erply.com/files/396198/LC1D09M7-en-US.pdf (SE product datasheet 轉存); https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20(bookmap)_0000058904.xml/$/_17718040_58351 (SE 官方 TeSys Deca Digest)",
+      "note": "TeSys Deca 9A AC220V 線圈；D=86 含安全蓋。螺絲安裝孔距",
+      "heatW": 3.6,
+      "group": "ctr"
+     },
+     "x": 245.1,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-QA1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmsycddn",
+     "kind": "part",
+     "pid": "lc1d09m7",
+     "p": {
+      "id": "lc1d09m7",
+      "brand": "施耐德",
+      "dev": "contactor",
+      "cat": "接觸器",
+      "model": "LC1D09M7",
+      "name": "",
+      "W": 45,
+      "H": 77,
+      "D": 86,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://cdn.erply.com/files/396198/LC1D09M7-en-US.pdf (SE product datasheet 轉存); https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20(bookmap)_0000058904.xml/$/_17718040_58351 (SE 官方 TeSys Deca Digest)",
+      "note": "TeSys Deca 9A AC220V 線圈；D=86 含安全蓋。螺絲安裝孔距",
+      "heatW": 3.6,
+      "group": "ctr"
+     },
+     "x": 295.1,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-QA2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmsywrdo",
+     "kind": "part",
+     "pid": "fr-e840-0170-5-60",
+     "p": {
+      "id": "fr-e840-0170-5-60",
+      "brand": "三菱",
+      "dev": "vfd",
+      "cat": "變頻器",
+      "model": "FR-E840-0170-5-60",
+      "name": "",
+      "W": 220,
+      "H": 150,
+      "D": 147,
+      "mount": "screw",
+      "status": "ok",
+      "source": "FR-E800 使用手冊(連接篇)(簡中).pdf (Drive) p.外形 PDF p.181(印刷p.180)；間隔 PDF p.47(印刷p.46)；型號說明 PDF p.14-15",
+      "note": "垂直安裝；40 °C 以下可並排",
+      "clear": {
+       "t": 100,
+       "b": 100,
+       "l": 10,
+       "r": 10
+      },
+      "holes": {
+       "px": 208,
+       "py": 138,
+       "d": 5
+      },
+      "heatW": 197,
+      "group": "drv"
+     },
+     "x": 186.1,
+     "y": 601.7,
+     "rot": 0,
+     "count": 1,
+     "tag": "-TA1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmszgrdp",
+     "kind": "part",
+     "pid": "mr-j4-200a",
+     "p": {
+      "id": "mr-j4-200a",
+      "brand": "三菱",
+      "dev": "servo",
+      "cat": "伺服驅動器",
+      "model": "MR-J4-200A",
+      "name": "",
+      "W": 90,
+      "H": 168,
+      "D": 195,
+      "mount": "screw",
+      "status": "ok",
+      "source": "MR-J4-A 伺服驅動器技術資料集.pdf (Drive) p.外形 PDF p.237(印刷9-4)；間隔 PDF p.35-36(印刷2-2,2-3)；密著 PDF p.19-20(印刷1-4,1-5)",
+      "note": "2 台以上：上 100、下 40、單台間 10",
+      "clear": {
+       "t": 40,
+       "b": 40,
+       "l": 10,
+       "r": 10
+      },
+      "holes": {
+       "px": 78,
+       "py": 156,
+       "d": 5
+      },
+      "heatW": 90,
+      "group": "drv"
+     },
+     "x": 751.7,
+     "y": 601.7,
+     "rot": 0,
+     "count": 1,
+     "tag": "-TA2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_lside",
+   "name": "左側盤",
+   "kind": "plate",
+   "W": 299,
+   "H": 1946,
+   "mapX": null,
+   "mapY": null,
+   "items": [
+    {
+     "id": "imybml4mv4y",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 20,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybml4mv4z",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 234,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybml4mv50",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 20,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv51",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 157.9,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv52",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 285.9,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv53",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 423.8,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv54",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 551.7,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv55",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 689.6,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv56",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 817.6,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv57",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 955.5,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv58",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1083.4,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv59",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1221.3,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5a",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1349.3,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5b",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1487.2,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5c",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1615.1,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5d",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1753,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5e",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1881,
+     "len": 169
+    }
+   ]
+  },
+  {
+   "id": "s_rside",
+   "name": "右側盤",
+   "kind": "plate",
+   "W": 299,
+   "H": 1946,
+   "mapX": null,
+   "mapY": null,
+   "items": [
+    {
+     "id": "imybml4mv5f",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 20,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybml4mv5g",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 234,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybml4mv5h",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 20,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5i",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 157.9,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5j",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 285.9,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5k",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 423.8,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5l",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 551.7,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5m",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 689.6,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5n",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 817.6,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5o",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 955.5,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5p",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1083.4,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5q",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1221.3,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5r",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1349.3,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5s",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1487.2,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5t",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1615.1,
+     "len": 169
+    },
+    {
+     "id": "imybml4mv5u",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1753,
+     "len": 149
+    },
+    {
+     "id": "imybml4mv5v",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1881,
+     "len": 169
+    }
+   ]
+  },
+  {
+   "id": "s_ldoor",
+   "name": "左門",
+   "kind": "door",
+   "W": 650,
+   "H": 2050,
+   "mapX": -50.5,
+   "mapY": -52,
+   "items": [
+    {
+     "id": "imybmt0bzdq",
+     "kind": "part",
+     "pid": "gs2110-wtbd-n",
+     "p": {
+      "id": "gs2110-wtbd-n",
+      "brand": "三菱",
+      "dev": "hmi",
+      "cat": "人機",
+      "model": "GS2110-WTBD-N",
+      "name": "",
+      "W": 272,
+      "H": 214,
+      "D": 56,
+      "mount": "door",
+      "status": "partial",
+      "source": "Mitsubishi Electric official GOT SIMPLE spec page (mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/spec.html) + GOT2000 GS21 catalog L08649ENG-D p.catalog p.26-27",
+      "note": "門後深度約 50 未確認",
+      "cutout": {
+       "shape": "rect",
+       "w": 258,
+       "h": 200
+      },
+      "base": {
+       "W": 258,
+       "H": 200,
+       "D": 50
+      },
+      "heatW": 7.6,
+      "clear": {
+       "t": 10,
+       "b": 10,
+       "l": 10,
+       "r": 10
+      },
+      "group": "plc"
+     },
+     "x": 162.1,
+     "y": 343,
+     "rot": 0,
+     "count": 1,
+     "tag": "-PH1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmt0vydr",
+     "kind": "part",
+     "pid": "idec-yw1b-m1e10b",
+     "p": {
+      "id": "idec-yw1b-m1e10b",
+      "brand": "IDEC",
+      "dev": "pb",
+      "cat": "按鈕",
+      "model": "YW1B-M1E10B",
+      "name": "平頭按鈕 黑 1a",
+      "W": 29,
+      "H": 29,
+      "D": 56.8,
+      "mount": "door",
+      "status": "partial",
+      "source": "IDEC 型錄",
+      "note": "底座尺寸由型錄圖面讀出，未確認",
+      "cutout": {
+       "shape": "circle",
+       "d": 22.3,
+       "notch": 3.2
+      },
+      "base": {
+       "W": 30,
+       "H": 41.4,
+       "D": 45.8
+      },
+      "nameplate": {
+       "model": "HWNP",
+       "W": 27,
+       "H": 12,
+       "gap": 3
+      },
+      "pitch": {
+       "h": 30,
+       "v": 50
+      },
+      "group": "misc"
+     },
+     "x": 162.1,
+     "y": 885.5,
+     "rot": 0,
+     "count": 1,
+     "tag": "-SJ1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": true,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmt1fxds",
+     "kind": "part",
+     "pid": "idec-yw1b-v4e02r",
+     "p": {
+      "id": "idec-yw1b-v4e02r",
+      "brand": "IDEC",
+      "dev": "estop",
+      "cat": "急停",
+      "model": "YW1B-V4E02R",
+      "name": "急停 Ø40",
+      "W": 40,
+      "H": 40,
+      "D": 78.3,
+      "mount": "door",
+      "status": "partial",
+      "source": "IDEC 型錄",
+      "note": "底座尺寸由型錄圖面讀出，未確認",
+      "cutout": {
+       "shape": "circle",
+       "d": 22.3,
+       "notch": 3.2
+      },
+      "base": {
+       "W": 30,
+       "H": 41.4,
+       "D": 45.8
+      },
+      "nameplate": {
+       "model": "HWAV-0",
+       "shape": "circle",
+       "d": 60,
+       "gap": 0
+      },
+      "pitch": {
+       "h": 50,
+       "v": 50
+      },
+      "group": "misc"
+     },
+     "x": 394.1,
+     "y": 885.5,
+     "rot": 0,
+     "count": 1,
+     "tag": "-SG1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": true,
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_rdoor",
+   "name": "右門",
+   "kind": "door",
+   "W": 650,
+   "H": 2050,
+   "mapX": 599.5,
+   "mapY": -52,
+   "items": []
+  },
+  {
+   "id": "s_lpanel",
+   "name": "左側板",
+   "kind": "side",
+   "W": 400,
+   "H": 2050,
+   "mapX": null,
+   "mapY": null,
+   "items": []
+  },
+  {
+   "id": "s_rpanel",
+   "name": "右側板",
+   "kind": "side",
+   "W": 400,
+   "H": 2050,
+   "mapX": null,
+   "mapY": null,
+   "items": []
+  },
+  {
+   "id": "s_box1",
+   "name": "操作箱 1",
+   "kind": "box",
+   "W": 300,
+   "H": 200,
+   "mapX": null,
+   "mapY": null,
+   "items": []
+  }
+ ],
+ "settings": {
+  "scheme": "iec2019",
+  "dash": true,
+  "startNo": 1,
+  "perSurface": false,
+  "customCodes": {},
+  "checks": {
+   "overlap": {
+    "on": true
+   },
+   "outside": {
+    "on": true
+   },
+   "partGap": {
+    "on": true,
+    "v": 5
+   },
+   "ductGap": {
+    "on": true,
+    "v": 5
+   },
+   "clear": {
+    "on": true
+   },
+   "clearDuct": {
+    "on": true
+   },
+   "clearPart": {
+    "on": true
+   },
+   "ductSpace": {
+    "on": true,
+    "v": 80
+   },
+   "doorPitch": {
+    "on": true
+   },
+   "baseHit": {
+    "on": true,
+    "v": 20
+   },
+   "depth": {
+    "on": true,
+    "v": 30
+   },
+   "reserve": {
+    "on": true,
+    "v": 20
+   }
+  },
+  "snap": {
+   "rail": true,
+   "duct": true,
+   "edge": true,
+   "clearEdge": true,
+   "grid": false,
+   "gridSize": 5
+  },
+  "show": {
+   "clear": true,
+   "gaps": true,
+   "issues": true,
+   "base": true,
+   "nameplate": true,
+   "cutout": true,
+   "ghost": false,
+   "holes": false
+  },
+  "duct": "4565",
+  "rail": "35x7.5",
+  "heat": {
+   "ambient": 35,
+   "inside": 40,
+   "install": "free_standing_single",
+   "altitude": 0
+  }
+ },
+ "bom": [],
+ "macros": []
+}

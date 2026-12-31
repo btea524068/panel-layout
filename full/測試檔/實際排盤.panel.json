@@ -1,0 +1,1469 @@
+{
+ "app": "panel-layout",
+ "version": 1,
+ "name": "實際排盤：紙箱堆疊機",
+ "customer": "大園紙業",
+ "drafter": "阿量",
+ "checker": "",
+ "date": "",
+ "rev": "A",
+ "enclosure": {
+  "W": 1300,
+  "H": 2050,
+  "D": 400,
+  "doors": "double",
+  "setback": 30
+ },
+ "surfaces": [
+  {
+   "id": "s_main",
+   "name": "主盤",
+   "kind": "plate",
+   "W": 1199,
+   "H": 1946,
+   "mapX": 0,
+   "mapY": 0,
+   "items": [
+    {
+     "id": "imybmyctbew",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 20,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybmyctbex",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "v",
+     "x": 1134,
+     "y": 20,
+     "len": 1906
+    },
+    {
+     "id": "imybmyctbey",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 20,
+     "len": 1069
+    },
+    {
+     "id": "imybmyctbez",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 157.9,
+     "len": 1049
+    },
+    {
+     "id": "imybmyctbf0",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 285.9,
+     "len": 1069
+    },
+    {
+     "id": "imybmyctbf1",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 423.8,
+     "len": 1049
+    },
+    {
+     "id": "imybmyctbf2",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 551.7,
+     "len": 1069
+    },
+    {
+     "id": "imybmyctbf3",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 689.6,
+     "len": 1049
+    },
+    {
+     "id": "imybmyctbf4",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 817.6,
+     "len": 1069
+    },
+    {
+     "id": "imybmyctbf5",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 955.5,
+     "len": 1049
+    },
+    {
+     "id": "imybmyctbf6",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1083.4,
+     "len": 1069
+    },
+    {
+     "id": "imybmyctbf7",
+     "kind": "rail",
+     "type": "35x7.5",
+     "orient": "h",
+     "x": 75,
+     "y": 1221.3,
+     "len": 1049
+    },
+    {
+     "id": "imybmyctbf8",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1349.3,
+     "len": 1069
+    },
+    {
+     "id": "imybmyctbfc",
+     "kind": "duct",
+     "size": "4565",
+     "orient": "h",
+     "x": 65,
+     "y": 1881,
+     "len": 1069
+    },
+    {
+     "id": "imybmydv0fd",
+     "kind": "part",
+     "pid": "a9f74363",
+     "p": {
+      "id": "a9f74363",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74363",
+      "name": "iC60N 3P C63A",
+      "W": 54,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://123elec.com/media/wysiwyg/telechargement/document/Fiche-technique-disjoncteur-Schneider-Acti9-iC60-A9F74363.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 3P C63A",
+      "heatW": 16.8,
+      "group": "brk"
+     },
+     "x": 70,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyefffe",
+     "kind": "part",
+     "pid": "a9f74316",
+     "p": {
+      "id": "a9f74316",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74316",
+      "name": "iC60N 3P C16A",
+      "W": 54,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://123elec.com/media/wysiwyg/telechargement/document/Fiche-technique-disjoncteur-Schneider-Acti9-iC60-A9F74363.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 3P C16A",
+      "heatW": 6.3,
+      "group": "brk"
+     },
+     "x": 124,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyezdff",
+     "kind": "part",
+     "pid": "a9f74316",
+     "p": {
+      "id": "a9f74316",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74316",
+      "name": "iC60N 3P C16A",
+      "W": 54,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://123elec.com/media/wysiwyg/telechargement/document/Fiche-technique-disjoncteur-Schneider-Acti9-iC60-A9F74363.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 3P C16A",
+      "heatW": 6.3,
+      "group": "brk"
+     },
+     "x": 178,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC3",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyfjdfg",
+     "kind": "part",
+     "pid": "a9f74316",
+     "p": {
+      "id": "a9f74316",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74316",
+      "name": "iC60N 3P C16A",
+      "W": 54,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://123elec.com/media/wysiwyg/telechargement/document/Fiche-technique-disjoncteur-Schneider-Acti9-iC60-A9F74363.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 3P C16A",
+      "heatW": 6.3,
+      "group": "brk"
+     },
+     "x": 232,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC4",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyg3cfh",
+     "kind": "part",
+     "pid": "a9f74316",
+     "p": {
+      "id": "a9f74316",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74316",
+      "name": "iC60N 3P C16A",
+      "W": 54,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://123elec.com/media/wysiwyg/telechargement/document/Fiche-technique-disjoncteur-Schneider-Acti9-iC60-A9F74363.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 3P C16A",
+      "heatW": 6.3,
+      "group": "brk"
+     },
+     "x": 286,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC5",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmygnqfi",
+     "kind": "part",
+     "pid": "a9f74216",
+     "p": {
+      "id": "a9f74216",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74216",
+      "name": "iC60N 2P C16A",
+      "W": 36,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://www.canpower.ro/shop/assets/images/mail/doc_produs/FT/12/A9F74202.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 2P C16A",
+      "heatW": 4.2,
+      "group": "brk"
+     },
+     "x": 340,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC6",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyh7ofj",
+     "kind": "part",
+     "pid": "a9f74216",
+     "p": {
+      "id": "a9f74216",
+      "brand": "施耐德",
+      "dev": "mcb",
+      "cat": "微型斷路器",
+      "model": "A9F74216",
+      "name": "iC60N 2P C16A",
+      "W": 36,
+      "H": 85,
+      "D": 78.5,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://www.canpower.ro/shop/assets/images/mail/doc_produs/FT/12/A9F74202.pdf (SE官方 datasheet 之經銷商轉存)",
+      "note": "iC60N 2P C16A",
+      "heatW": 4.2,
+      "group": "brk"
+     },
+     "x": 376,
+     "y": 132.9,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC7",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyip2fk",
+     "kind": "part",
+     "pid": "lc1d09m7-lr3d",
+     "p": {
+      "id": "lc1d09m7-lr3d",
+      "brand": "施耐德",
+      "dev": "contactor",
+      "cat": "接觸器+積熱",
+      "model": "LC1D09M7+LR3D",
+      "name": "",
+      "W": 45,
+      "H": 123,
+      "D": 86,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20(bookmap)_0000058904.xml/$/_17718046_58496 (SE 官方 Open Starters 尺寸)",
+      "note": "接觸器下方直掛積熱",
+      "heatW": 3.6,
+      "railY": 38.5,
+      "group": "ctr"
+     },
+     "x": 79,
+     "y": 402.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-QA1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyj9hfl",
+     "kind": "part",
+     "pid": "lc1d09m7-lr3d",
+     "p": {
+      "id": "lc1d09m7-lr3d",
+      "brand": "施耐德",
+      "dev": "contactor",
+      "cat": "接觸器+積熱",
+      "model": "LC1D09M7+LR3D",
+      "name": "",
+      "W": 45,
+      "H": 123,
+      "D": 86,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20(bookmap)_0000058904.xml/$/_17718046_58496 (SE 官方 Open Starters 尺寸)",
+      "note": "接觸器下方直掛積熱",
+      "heatW": 3.6,
+      "railY": 38.5,
+      "group": "ctr"
+     },
+     "x": 124,
+     "y": 402.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-QA2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyjtwfm",
+     "kind": "part",
+     "pid": "lc1d09m7-lr3d",
+     "p": {
+      "id": "lc1d09m7-lr3d",
+      "brand": "施耐德",
+      "dev": "contactor",
+      "cat": "接觸器+積熱",
+      "model": "LC1D09M7+LR3D",
+      "name": "",
+      "W": 45,
+      "H": 123,
+      "D": 86,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20(bookmap)_0000058904.xml/$/_17718046_58496 (SE 官方 Open Starters 尺寸)",
+      "note": "接觸器下方直掛積熱",
+      "heatW": 3.6,
+      "railY": 38.5,
+      "group": "ctr"
+     },
+     "x": 169,
+     "y": 402.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-QA3",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmykeafn",
+     "kind": "part",
+     "pid": "lc1d32m7",
+     "p": {
+      "id": "lc1d32m7",
+      "brand": "施耐德",
+      "dev": "contactor",
+      "cat": "接觸器",
+      "model": "LC1D32M7",
+      "name": "",
+      "W": 45,
+      "H": 85,
+      "D": 92,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://eshop.se.com/id/tesys-d-contactor-3p3-no-ac-3-440-v-32-a-220-v-ac-coil-lc1d32m7.html (SE官方 eshop); https://productinfo.se.com/nadigest/5c51d645347bdf0001f1f280/Master/17718_MAIN%20(bookmap)_0000058904.xml/$/_17718040_58351 (SE 官方 TeSys Deca Digest)",
+      "note": "D25–D38 框架；D=92 含蓋。孔距未確認",
+      "heatW": 9,
+      "group": "ctr"
+     },
+     "x": 214,
+     "y": 398.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-QA4",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmykyofo",
+     "kind": "part",
+     "pid": "omron-g2r-2-sn-dc24-s-p2rfz-08-e",
+     "p": {
+      "id": "omron-g2r-2-sn-dc24-s-p2rfz-08-e",
+      "brand": "OMRON",
+      "dev": "relay",
+      "cat": "繼電器",
+      "model": "G2R-2-SN DC24(S)＋P2RFZ-08-E",
+      "name": "",
+      "W": 16,
+      "H": 78.5,
+      "D": 70.5,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://www.fa.omron.co.jp/data_pdf/cat/common_sockets_ds_e_6_4_csm1819.pdf?id=811 (OMRON 官方座子型錄); https://media.onlinecomponents.com/productfiles/mf-omi/2g2r-_-s_ds.pdf (OMRON G2R-S 型錄轉存)",
+      "note": "深度取 70.5（範圍 62–70.5）",
+      "heatW": 0.53,
+      "group": "rly"
+     },
+     "x": 259,
+     "y": 398.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-KF1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmylinfp",
+     "kind": "part",
+     "pid": "omron-g2r-2-sn-dc24-s-p2rfz-08-e",
+     "p": {
+      "id": "omron-g2r-2-sn-dc24-s-p2rfz-08-e",
+      "brand": "OMRON",
+      "dev": "relay",
+      "cat": "繼電器",
+      "model": "G2R-2-SN DC24(S)＋P2RFZ-08-E",
+      "name": "",
+      "W": 16,
+      "H": 78.5,
+      "D": 70.5,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://www.fa.omron.co.jp/data_pdf/cat/common_sockets_ds_e_6_4_csm1819.pdf?id=811 (OMRON 官方座子型錄); https://media.onlinecomponents.com/productfiles/mf-omi/2g2r-_-s_ds.pdf (OMRON G2R-S 型錄轉存)",
+      "note": "深度取 70.5（範圍 62–70.5）",
+      "heatW": 0.53,
+      "group": "rly"
+     },
+     "x": 275,
+     "y": 398.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-KF2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmym3hfq",
+     "kind": "part",
+     "pid": "omron-g2r-2-sn-dc24-s-p2rfz-08-e",
+     "p": {
+      "id": "omron-g2r-2-sn-dc24-s-p2rfz-08-e",
+      "brand": "OMRON",
+      "dev": "relay",
+      "cat": "繼電器",
+      "model": "G2R-2-SN DC24(S)＋P2RFZ-08-E",
+      "name": "",
+      "W": 16,
+      "H": 78.5,
+      "D": 70.5,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://www.fa.omron.co.jp/data_pdf/cat/common_sockets_ds_e_6_4_csm1819.pdf?id=811 (OMRON 官方座子型錄); https://media.onlinecomponents.com/productfiles/mf-omi/2g2r-_-s_ds.pdf (OMRON G2R-S 型錄轉存)",
+      "note": "深度取 70.5（範圍 62–70.5）",
+      "heatW": 0.53,
+      "group": "rly"
+     },
+     "x": 291,
+     "y": 398.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-KF3",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmymnwfr",
+     "kind": "part",
+     "pid": "omron-g2r-2-sn-dc24-s-p2rfz-08-e",
+     "p": {
+      "id": "omron-g2r-2-sn-dc24-s-p2rfz-08-e",
+      "brand": "OMRON",
+      "dev": "relay",
+      "cat": "繼電器",
+      "model": "G2R-2-SN DC24(S)＋P2RFZ-08-E",
+      "name": "",
+      "W": 16,
+      "H": 78.5,
+      "D": 70.5,
+      "mount": "din",
+      "status": "partial",
+      "source": "https://www.fa.omron.co.jp/data_pdf/cat/common_sockets_ds_e_6_4_csm1819.pdf?id=811 (OMRON 官方座子型錄); https://media.onlinecomponents.com/productfiles/mf-omi/2g2r-_-s_ds.pdf (OMRON G2R-S 型錄轉存)",
+      "note": "深度取 70.5（範圍 62–70.5）",
+      "heatW": 0.53,
+      "group": "rly"
+     },
+     "x": 307,
+     "y": 398.8,
+     "rot": 0,
+     "count": 1,
+     "tag": "-KF4",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyo96fs",
+     "kind": "part",
+     "pid": "fx5u-80mt-es",
+     "p": {
+      "id": "fx5u-80mt-es",
+      "brand": "三菱",
+      "dev": "plc",
+      "cat": "PLC iQ-F",
+      "model": "FX5U-80MT/ES",
+      "name": "",
+      "W": 285,
+      "H": 90,
+      "D": 83,
+      "mount": "din",
+      "status": "ok",
+      "source": "MELSEC iQ-F FX5S_FX5UJ_FX5U_FX5UC使用手冊(硬體).pdf (Drive) p.外形 PDF p.104(印刷p.102)；間隔 PDF p.145(印刷p.143)；安裝 PDF p.146,149(印刷p.144,147)",
+      "note": "50 mm 是整組 PLC 對其他設備",
+      "clear": {
+       "t": 50,
+       "b": 50,
+       "l": 50,
+       "r": 50
+      },
+      "heatW": 45,
+      "holes": {
+       "px": 258,
+       "py": 80,
+       "d": 4.5
+      },
+      "group": "plc"
+     },
+     "x": 127,
+     "y": 662.1,
+     "rot": 0,
+     "count": 1,
+     "tag": "-KE1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyotlft",
+     "kind": "part",
+     "pid": "omron-k8ak-ph1",
+     "p": {
+      "id": "omron-k8ak-ph1",
+      "brand": "OMRON",
+      "dev": "phase",
+      "cat": "相序電驛",
+      "model": "K8AK-PH1",
+      "name": "",
+      "W": 22.5,
+      "H": 90,
+      "D": 100,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://www.fa.omron.co.jp/data_pdf/cat/k8ak-ph_n183-e1_3_6_csm1020913.pdf (OMRON 官方)",
+      "note": "",
+      "heatW": 4.1,
+      "group": "rly"
+     },
+     "x": 462,
+     "y": 662.1,
+     "rot": 0,
+     "count": 1,
+     "tag": "-BA1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmypdyfu",
+     "kind": "part",
+     "pid": "pilz-777301-pnoz-x2-8p",
+     "p": {
+      "id": "pilz-777301-pnoz-x2-8p",
+      "brand": "PILZ",
+      "dev": "safety",
+      "cat": "安全繼電器",
+      "model": "777301 PNOZ X2.8P",
+      "name": "",
+      "W": 22.5,
+      "H": 94,
+      "D": 121,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://www.farnell.com/datasheets/3763945.pdf (PILZ 官方 datasheet 轉存)",
+      "note": "",
+      "heatW": 2.5,
+      "group": "rly"
+     },
+     "x": 484.5,
+     "y": 658.1,
+     "rot": 0,
+     "count": 1,
+     "tag": "-KF5",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyqglfv",
+     "kind": "part",
+     "pid": "phoenix-ut-4-hesi-5-20",
+     "p": {
+      "id": "phoenix-ut-4-hesi-5-20",
+      "brand": "Phoenix",
+      "dev": "fuse",
+      "cat": "保險絲座",
+      "model": "UT 4-HESI (5×20)",
+      "name": "",
+      "W": 6.2,
+      "H": 57.8,
+      "D": 75.6,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://www.phoenixcontact.com/us/products/3046032/pdf (Phoenix 官方)",
+      "note": "玻璃保險絲 5×20 用",
+      "heatW": null,
+      "group": "brk"
+     },
+     "x": 79,
+     "y": 944.1,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC8",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyr10fw",
+     "kind": "part",
+     "pid": "phoenix-ut-4-hesi-5-20",
+     "p": {
+      "id": "phoenix-ut-4-hesi-5-20",
+      "brand": "Phoenix",
+      "dev": "fuse",
+      "cat": "保險絲座",
+      "model": "UT 4-HESI (5×20)",
+      "name": "",
+      "W": 6.2,
+      "H": 57.8,
+      "D": 75.6,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://www.phoenixcontact.com/us/products/3046032/pdf (Phoenix 官方)",
+      "note": "玻璃保險絲 5×20 用",
+      "heatW": null,
+      "group": "brk"
+     },
+     "x": 85.2,
+     "y": 944.1,
+     "rot": 0,
+     "count": 1,
+     "tag": "-FC9",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyrlvfx",
+     "kind": "part",
+     "pid": "dk2-5n",
+     "p": {
+      "id": "dk2-5n",
+      "brand": "町洋",
+      "dev": "terminal",
+      "cat": "端子台",
+      "model": "DK2.5N",
+      "name": "",
+      "W": 5.1,
+      "H": 40.7,
+      "D": 40.9,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://www.dinkle.com/en/terminal/DK2o5N",
+      "note": "每極寬；放置時填數量",
+      "per": true,
+      "group": "term"
+     },
+     "x": 91.4,
+     "y": 952.7,
+     "rot": 0,
+     "count": 10,
+     "tag": "-XD1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmys68fy",
+     "kind": "part",
+     "pid": "dk2-5n",
+     "p": {
+      "id": "dk2-5n",
+      "brand": "町洋",
+      "dev": "terminal",
+      "cat": "端子台",
+      "model": "DK2.5N",
+      "name": "",
+      "W": 5.1,
+      "H": 40.7,
+      "D": 40.9,
+      "mount": "din",
+      "status": "ok",
+      "source": "https://www.dinkle.com/en/terminal/DK2o5N",
+      "note": "每極寬；放置時填數量",
+      "per": true,
+      "group": "term"
+     },
+     "x": 142.4,
+     "y": 952.7,
+     "rot": 0,
+     "count": 10,
+     "tag": "-XD2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyu2cfz",
+     "kind": "part",
+     "pid": "fr-e840-0170-5-60",
+     "p": {
+      "id": "fr-e840-0170-5-60",
+      "brand": "三菱",
+      "dev": "vfd",
+      "cat": "變頻器",
+      "model": "FR-E840-0170-5-60",
+      "name": "",
+      "W": 220,
+      "H": 150,
+      "D": 147,
+      "mount": "screw",
+      "status": "ok",
+      "source": "FR-E800 使用手冊(連接篇)(簡中).pdf (Drive) p.外形 PDF p.181(印刷p.180)；間隔 PDF p.47(印刷p.46)；型號說明 PDF p.14-15",
+      "note": "垂直安裝；40 °C 以下可並排",
+      "clear": {
+       "t": 100,
+       "b": 100,
+       "l": 10,
+       "r": 10
+      },
+      "holes": {
+       "px": 208,
+       "py": 138,
+       "d": 5
+      },
+      "heatW": 197,
+      "group": "drv"
+     },
+     "x": 103,
+     "y": 1560.7,
+     "rot": 0,
+     "count": 1,
+     "tag": "-TA1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyumrg0",
+     "kind": "part",
+     "pid": "fr-e840-0170-5-60",
+     "p": {
+      "id": "fr-e840-0170-5-60",
+      "brand": "三菱",
+      "dev": "vfd",
+      "cat": "變頻器",
+      "model": "FR-E840-0170-5-60",
+      "name": "",
+      "W": 220,
+      "H": 150,
+      "D": 147,
+      "mount": "screw",
+      "status": "ok",
+      "source": "FR-E800 使用手冊(連接篇)(簡中).pdf (Drive) p.外形 PDF p.181(印刷p.180)；間隔 PDF p.47(印刷p.46)；型號說明 PDF p.14-15",
+      "note": "垂直安裝；40 °C 以下可並排",
+      "clear": {
+       "t": 100,
+       "b": 100,
+       "l": 10,
+       "r": 10
+      },
+      "holes": {
+       "px": 208,
+       "py": 138,
+       "d": 5
+      },
+      "heatW": 197,
+      "group": "drv"
+     },
+     "x": 340,
+     "y": 1560.7,
+     "rot": 0,
+     "count": 1,
+     "tag": "-TA2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyv7mg1",
+     "kind": "part",
+     "pid": "mr-j4-200a",
+     "p": {
+      "id": "mr-j4-200a",
+      "brand": "三菱",
+      "dev": "servo",
+      "cat": "伺服驅動器",
+      "model": "MR-J4-200A",
+      "name": "",
+      "W": 90,
+      "H": 168,
+      "D": 195,
+      "mount": "screw",
+      "status": "ok",
+      "source": "MR-J4-A 伺服驅動器技術資料集.pdf (Drive) p.外形 PDF p.237(印刷9-4)；間隔 PDF p.35-36(印刷2-2,2-3)；密著 PDF p.19-20(印刷1-4,1-5)",
+      "note": "2 台以上：上 100、下 40、單台間 10",
+      "clear": {
+       "t": 40,
+       "b": 40,
+       "l": 10,
+       "r": 10
+      },
+      "holes": {
+       "px": 78,
+       "py": 156,
+       "d": 5
+      },
+      "heatW": 90,
+      "group": "drv"
+     },
+     "x": 570,
+     "y": 1560.7,
+     "rot": 0,
+     "count": 1,
+     "tag": "-TA3",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_ldoor",
+   "name": "左門",
+   "kind": "door",
+   "W": 650,
+   "H": 2050,
+   "mapX": -50.5,
+   "mapY": -52,
+   "items": [
+    {
+     "id": "imybmywe5g2",
+     "kind": "part",
+     "pid": "gs2110-wtbd-n",
+     "p": {
+      "id": "gs2110-wtbd-n",
+      "brand": "三菱",
+      "dev": "hmi",
+      "cat": "人機",
+      "model": "GS2110-WTBD-N",
+      "name": "",
+      "W": 272,
+      "H": 214,
+      "D": 56,
+      "mount": "door",
+      "status": "partial",
+      "source": "Mitsubishi Electric official GOT SIMPLE spec page (mitsubishielectric.com/fa/products/hmi/got/pmerit/got_simple/spec.html) + GOT2000 GS21 catalog L08649ENG-D p.catalog p.26-27",
+      "note": "門後深度約 50 未確認",
+      "cutout": {
+       "shape": "rect",
+       "w": 258,
+       "h": 200
+      },
+      "base": {
+       "W": 258,
+       "H": 200,
+       "D": 50
+      },
+      "heatW": 7.6,
+      "clear": {
+       "t": 10,
+       "b": 10,
+       "l": 10,
+       "r": 10
+      },
+      "group": "plc"
+     },
+     "x": 192.8,
+     "y": 343,
+     "rot": 0,
+     "count": 1,
+     "tag": "-PH1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmywyjg3",
+     "kind": "part",
+     "pid": "idec-yw1b-m1e10b",
+     "p": {
+      "id": "idec-yw1b-m1e10b",
+      "brand": "IDEC",
+      "dev": "pb",
+      "cat": "按鈕",
+      "model": "YW1B-M1E10B",
+      "name": "平頭按鈕 黑 1a",
+      "W": 29,
+      "H": 29,
+      "D": 56.8,
+      "mount": "door",
+      "status": "partial",
+      "source": "IDEC 型錄",
+      "note": "底座尺寸由型錄圖面讀出，未確認",
+      "cutout": {
+       "shape": "circle",
+       "d": 22.3,
+       "notch": 3.2
+      },
+      "base": {
+       "W": 30,
+       "H": 41.4,
+       "D": 45.8
+      },
+      "nameplate": {
+       "model": "HWNP",
+       "W": 27,
+       "H": 12,
+       "gap": 3
+      },
+      "pitch": {
+       "h": 30,
+       "v": 50
+      },
+      "group": "misc"
+     },
+     "x": 192.8,
+     "y": 985.5,
+     "rot": 0,
+     "count": 1,
+     "tag": "-SJ1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": true,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyxihg4",
+     "kind": "part",
+     "pid": "idec-yw1b-m1e10b",
+     "p": {
+      "id": "idec-yw1b-m1e10b",
+      "brand": "IDEC",
+      "dev": "pb",
+      "cat": "按鈕",
+      "model": "YW1B-M1E10B",
+      "name": "平頭按鈕 黑 1a",
+      "W": 29,
+      "H": 29,
+      "D": 56.8,
+      "mount": "door",
+      "status": "partial",
+      "source": "IDEC 型錄",
+      "note": "底座尺寸由型錄圖面讀出，未確認",
+      "cutout": {
+       "shape": "circle",
+       "d": 22.3,
+       "notch": 3.2
+      },
+      "base": {
+       "W": 30,
+       "H": 41.4,
+       "D": 45.8
+      },
+      "nameplate": {
+       "model": "HWNP",
+       "W": 27,
+       "H": 12,
+       "gap": 3
+      },
+      "pitch": {
+       "h": 30,
+       "v": 50
+      },
+      "group": "misc"
+     },
+     "x": 226.8,
+     "y": 985.5,
+     "rot": 0,
+     "count": 1,
+     "tag": "-SJ2",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": true,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyy2hg5",
+     "kind": "part",
+     "pid": "idec-yw1b-m1e10b",
+     "p": {
+      "id": "idec-yw1b-m1e10b",
+      "brand": "IDEC",
+      "dev": "pb",
+      "cat": "按鈕",
+      "model": "YW1B-M1E10B",
+      "name": "平頭按鈕 黑 1a",
+      "W": 29,
+      "H": 29,
+      "D": 56.8,
+      "mount": "door",
+      "status": "partial",
+      "source": "IDEC 型錄",
+      "note": "底座尺寸由型錄圖面讀出，未確認",
+      "cutout": {
+       "shape": "circle",
+       "d": 22.3,
+       "notch": 3.2
+      },
+      "base": {
+       "W": 30,
+       "H": 41.4,
+       "D": 45.8
+      },
+      "nameplate": {
+       "model": "HWNP",
+       "W": 27,
+       "H": 12,
+       "gap": 3
+      },
+      "pitch": {
+       "h": 30,
+       "v": 50
+      },
+      "group": "misc"
+     },
+     "x": 345.1,
+     "y": 985.5,
+     "rot": 0,
+     "count": 1,
+     "tag": "-SJ3",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": true,
+      "text": ""
+     }
+    },
+    {
+     "id": "imybmyylzg6",
+     "kind": "part",
+     "pid": "idec-yw1b-v4e02r",
+     "p": {
+      "id": "idec-yw1b-v4e02r",
+      "brand": "IDEC",
+      "dev": "estop",
+      "cat": "急停",
+      "model": "YW1B-V4E02R",
+      "name": "急停 Ø40",
+      "W": 40,
+      "H": 40,
+      "D": 78.3,
+      "mount": "door",
+      "status": "partial",
+      "source": "IDEC 型錄",
+      "note": "底座尺寸由型錄圖面讀出，未確認",
+      "cutout": {
+       "shape": "circle",
+       "d": 22.3,
+       "notch": 3.2
+      },
+      "base": {
+       "W": 30,
+       "H": 41.4,
+       "D": 45.8
+      },
+      "nameplate": {
+       "model": "HWAV-0",
+       "shape": "circle",
+       "d": 60,
+       "gap": 0
+      },
+      "pitch": {
+       "h": 50,
+       "v": 50
+      },
+      "group": "misc"
+     },
+     "x": 424.8,
+     "y": 985.5,
+     "rot": 0,
+     "count": 1,
+     "tag": "-SG1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": true,
+      "text": ""
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_rdoor",
+   "name": "右門",
+   "kind": "door",
+   "W": 650,
+   "H": 2050,
+   "mapX": 599.5,
+   "mapY": -52,
+   "items": []
+  },
+  {
+   "id": "s_rpanel",
+   "name": "右側板",
+   "kind": "side",
+   "W": 400,
+   "H": 2050,
+   "mapX": null,
+   "mapY": null,
+   "items": [
+    {
+     "id": "imybmyzsjg7",
+     "kind": "part",
+     "pid": "kaku-ka1238ha2-4",
+     "p": {
+      "id": "kaku-ka1238ha2-4",
+      "brand": "KAKU",
+      "dev": "fan",
+      "cat": "風扇",
+      "model": "KA1238HA2（4 吋）",
+      "name": "",
+      "W": 120,
+      "H": 120,
+      "D": 38.5,
+      "mount": "door",
+      "status": "partial",
+      "source": "阿量提供外形圖",
+      "note": "開孔用一般做法 Ø114，可改",
+      "cutout": {
+       "shape": "circle",
+       "d": 114
+      },
+      "holes": {
+       "px": 104.8,
+       "py": 104.8,
+       "d": 4.2
+      },
+      "heatW": 0,
+      "group": "misc"
+     },
+     "x": 140,
+     "y": 240,
+     "rot": 0,
+     "count": 1,
+     "tag": "-GQ1",
+     "desc": "",
+     "locked": false,
+     "clear": null,
+     "np": {
+      "on": false,
+      "text": ""
+     }
+    }
+   ]
+  }
+ ],
+ "settings": {
+  "scheme": "iec2019",
+  "dash": true,
+  "startNo": 1,
+  "perSurface": false,
+  "customCodes": {},
+  "checks": {
+   "overlap": {
+    "on": true
+   },
+   "outside": {
+    "on": true
+   },
+   "partGap": {
+    "on": true,
+    "v": 5
+   },
+   "ductGap": {
+    "on": true,
+    "v": 5
+   },
+   "clear": {
+    "on": true
+   },
+   "clearDuct": {
+    "on": true
+   },
+   "clearPart": {
+    "on": true
+   },
+   "ductSpace": {
+    "on": true,
+    "v": 80
+   },
+   "doorPitch": {
+    "on": true
+   },
+   "baseHit": {
+    "on": true,
+    "v": 20
+   },
+   "depth": {
+    "on": true,
+    "v": 30
+   },
+   "reserve": {
+    "on": true,
+    "v": 20
+   }
+  },
+  "snap": {
+   "rail": true,
+   "duct": true,
+   "edge": true,
+   "clearEdge": true,
+   "grid": false,
+   "gridSize": 5
+  },
+  "show": {
+   "clear": true,
+   "gaps": true,
+   "issues": true,
+   "base": true,
+   "nameplate": true,
+   "cutout": true,
+   "ghost": false,
+   "holes": false
+  },
+  "duct": "4565",
+  "rail": "35x7.5",
+  "heat": {
+   "ambient": 35,
+   "inside": 40,
+   "install": "free_standing_single",
+   "altitude": 0
+  }
+ },
+ "bom": [],
+ "macros": []
+}
