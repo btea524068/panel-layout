@@ -210,16 +210,38 @@ def file_dialog(path, timeout=25, shot=None):
     title = d.window_text()
     if shot:
         desk_shot(shot)
+    # 檔名欄：Windows 開檔／存檔視窗的檔名框是控制項 1148（找不到再用第一個可輸入的欄位）
     eds = [e for e in d.descendants(class_name="Edit") if e.is_visible() and e.is_enabled()]
-    eds[0].set_edit_text(path)
-    time.sleep(0.3)
-    # 按「存檔／開啟」鈕（控制項編號 1）；不用鍵盤，避免要搶前景視窗
-    ok = [b for b in d.descendants(class_name="Button") if b.control_id() == 1]
-    if ok:
-        ok[0].click()
-    else:
-        d.send_message(0x0111, 1, 0)  # WM_COMMAND IDOK
-    time.sleep(1.5)
+    fn_ed = [e for e in eds if e.control_id() == 1148] or eds
+    fn_ed[0].set_edit_text(path)
+    time.sleep(0.4)
+    # 按「存檔／開啟」鈕（控制項編號 1）；不用搶前景視窗。沒關掉就再試別的方法
+    for k in range(3):
+        try:
+            if k == 0:
+                okb = [b for b in d.descendants(class_name="Button") if b.control_id() == 1]
+                okb[0].click() if okb else d.send_message(0x0111, 1, 0)
+            elif k == 1:
+                d.send_message(0x0111, 1, 0)  # WM_COMMAND IDOK
+            else:
+                fn_ed[0].send_keystrokes("{ENTER}")
+        except Exception as ex:  # noqa
+            log("按存檔鈕失敗：", ex)
+        for _ in range(10):
+            time.sleep(0.3)
+            try:
+                if not d.exists() or not d.is_visible():
+                    break
+                d2 = wait_dialog(0.1)
+                if d2 and d2.handle != d.handle:  # 跳出「要取代嗎」之類的確認視窗
+                    break
+            except Exception:  # noqa
+                break
+        else:
+            log("存檔視窗還開著，換方法再按一次（第 %d 次）；檔名欄是：%s" % (k + 1, fn_ed[0].window_text()))
+            continue
+        break
+    time.sleep(1.0)
     # 已存在要取代？
     d2 = wait_dialog(3)
     if d2:
