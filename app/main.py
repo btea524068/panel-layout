@@ -13,7 +13,7 @@ import webbrowser
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 APP_NAME = "盤面配置軟體"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 
 
 def app_dir():
@@ -142,19 +142,34 @@ class Api:
         return {"ok": True, "count": len(parts)}
 
     def save_settings(self, settings):
-        self.store.settings = settings or {}
+        new = dict(settings or {})
+        # 零件庫位置是 Python 這邊管的，畫面送來的設定沒有就保留原本的
+        if "libDir" not in new and self.store.settings.get("libDir"):
+            new["libDir"] = self.store.settings["libDir"]
+        self.store.settings = new
         self.store._save_json(self.store.settings_path, self.store.settings)
         return {"ok": True}
 
-    def pick_library_folder(self):
-        if self.serve or not self._window:
+    def pick_library_folder(self, path=None):
+        """選新的零件庫位置：用「另存新檔」視窗選資料夾（檔名固定 零件庫.json）。
+        新位置已有零件庫就直接用；沒有就把目前的零件庫複製一份過去。馬上生效。"""
+        if path is None:
+            if self.serve or not self._window:
+                return None
+            path = self._dialog("save", directory=self.store.lib_dir, save_filename="零件庫.json", file_types=("零件庫 (*.json)",))
+        if not path:
             return None
-        p = self._dialog("folder")
-        if not p:
-            return None
-        self.store.settings["libDir"] = p
+        d = path if os.path.isdir(path) else os.path.dirname(path)
+        os.makedirs(d, exist_ok=True)
+        target = os.path.join(d, "零件庫.json")
+        if not os.path.exists(target):
+            shutil.copyfile(self.store.lib_path, target)
+        self.store.settings["libDir"] = d
         self.store._save_json(self.store.settings_path, self.store.settings)
-        return p
+        # 馬上改用新位置，之後新增的零件都存到這裡
+        self.store.lib_dir = d
+        self.store.lib_path = target
+        return {"dir": d, "libPath": target, "library": self.store.library()}
 
     # ---------- 專案 ----------
     def open_project(self, path=None):
@@ -253,14 +268,20 @@ class Api:
 
     def open_file(self, path):
         if path and os.path.exists(path) and hasattr(os, "startfile") and not self.serve:
-            os.startfile(path)
-            return True
+            try:
+                os.startfile(path)
+                return True
+            except OSError as ex:  # 這台電腦沒有可以開這種檔的程式
+                log("開啟 %s 失敗：%s" % (path, ex))
         return False
 
     def open_folder(self, which="export"):
         d = {"export": self.store.export_dir, "lib": self.store.lib_dir, "backup": self.store.backup_dir, "project": self.store.project_dir}.get(which, self.store.root)
         if hasattr(os, "startfile") and not self.serve:
-            os.startfile(d)
+            try:
+                os.startfile(d)
+            except OSError as ex:
+                log("開啟資料夾 %s 失敗：%s" % (d, ex))
         return d
 
 

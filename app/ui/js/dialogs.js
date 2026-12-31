@@ -54,7 +54,7 @@
   function createProject() {
     const doors = v('npDoors');
     const p = PL.newProject({ name: v('npName') || '新專案', customer: v('npCust'), drafter: v('npDraft'), W: nv('npW'), H: nv('npH'), D: nv('npD'), doors: doors,
-      plateW: nv('npPW'), plateH: nv('npPH'), duct: v('npDuct'), checks: S.app.checks,
+      plateW: nv('npPW'), plateH: nv('npPH'), duct: v('npDuct'), checks: S.app.checks, snap: S.app.snap, show: S.app.show,
       surfaces: { main: v('npMain'), ldoor: doors === 'double' && v('npLdoor'), rdoor: doors === 'double' && v('npRdoor'), door: doors !== 'double' && v('npLdoor'), lside: v('npLside'), rside: v('npRside'), lpanel: v('npLpanel'), rpanel: v('npRpanel'), box: v('npBoxOn') } });
     if (!p.surfaces.length) { PL.toast('至少要選一個安裝面'); return false; }
     if (S.app.drafter !== v('npDraft')) { S.app.drafter = v('npDraft'); PL.saveApp(); }
@@ -89,6 +89,15 @@
     } });
     PL.modal(isNew ? '新增安裝面' : '安裝面設定', body, btns, 460);
   };
+  // ---------- 箱體（改目前專案，不會清掉零件） ----------
+  PL.openEnclosure = function () {
+    const e = S.proj.enclosure;
+    const body = '<div class="grid2">' + fld('外箱 寬', inp('enW', e.W, 70, 'number')) + fld('外箱 高', inp('enH', e.H, 70, 'number')) + fld('外箱 深', inp('enD', e.D, 70, 'number')) + fld('門', '<select id="enDoors"><option value="double"' + (e.doors === 'double' ? ' selected' : '') + '>雙門</option><option value="single"' + (e.doors !== 'double' ? ' selected' : '') + '>單門</option></select>') + '</div>' +
+      fld('背板到門 mm', inp('enRoom', PL.r1(e.D - (e.setback || 0)), 70, 'number')) +
+      '<div class="small muted" style="margin-top:6px">這裡只改箱體尺寸（發熱估算、深度檢查用）。要加減安裝面用分頁上的「＋ 新增安裝面」，或雙擊分頁修改。</div>';
+    PL.modal('箱體設定', body, [{ label: '取消' }, { label: '確定', primary: true, id: 'enOk', act: () => {
+      PL.commit(); e.W = nv('enW'); e.H = nv('enH'); e.D = nv('enD'); e.doors = v('enDoors'); e.setback = PL.r1(e.D - nv('enRoom')); PL.refresh(); PL.toast('箱體已更新'); } }], 460);
+  };
   // ---------- 專案設定 ----------
   PL.openProjectSettings = function () {
     const st = S.proj.settings;
@@ -98,7 +107,7 @@
       ck('psDash', '前面加 -（台灣慣用不加）', st.dash !== false) + fld('起始號', inp('psStart', st.startNo || 1, 60, 'number')) + ck('psPer', '每個安裝面分開編號', st.perSurface) + ck('psRenum', '確定後重新編號全部零件（由上而下、由左而右）', false) +
       '</div><div><div class="sec">公司資料（標題欄用，所有專案共用）</div>' + fld('公司名稱', inp('psCompany', S.app.company || '', 220)) +
       '<div class="sec">零件庫</div><div class="small">' + esc(S.libPath || '') + '</div><div class="row" style="margin-top:4px"><button id="psLibDir">改零件庫位置（公司共用碟）…</button></div>' +
-      '<div class="small muted" style="margin-top:4px">改位置後重新開程式生效；新位置沒有零件庫時會自動放一份</div></div></div>' +
+      '<div class="small muted" style="margin-top:4px">改完馬上生效；新位置沒有零件庫時會把目前的複製一份過去</div></div></div>' +
       '<div class="sec">代碼對照表（藍色是目前選的；選「自訂」時用最右欄，空白就用國際標準）</div><div class="lib-table-wrap" style="max-height:34vh"><table class="t"><thead><tr><th>中文名稱</th><th>IEC 81346 2019</th><th>2009</th><th>舊式單字母</th><th>台灣慣用</th><th>自訂</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div class="small muted">代碼依 IEC 81346-2:2019 表；安全繼電器、人機、急停各家用法不同，可以用自訂改。</div>';
     PL.modal('專案設定', body, [{ label: '取消' }, { label: '確定', primary: true, act: () => {
@@ -110,7 +119,7 @@
       if (S.app.company !== v('psCompany')) { S.app.company = v('psCompany'); PL.saveApp(); }
       PL.refresh();
     } }], 860);
-    $('psLibDir').onclick = async () => { const d = await PL.api('pick_library_folder'); if (d) PL.toast('零件庫位置改為 ' + d + '，重新開程式後生效'); else PL.toast('沒有改'); };
+    $('psLibDir').onclick = async () => { const r = await PL.api('pick_library_folder'); if (!r) { PL.toast('沒有改'); return; } S.app.libDir = r.dir; S.libPath = r.libPath; S.lib = r.library.parts; S.macros = r.library.macros || S.macros; PL.renderLib(); PL.renderMacros(); PL.toast('零件庫改用 ' + r.libPath + '（共 ' + S.lib.length + ' 筆）', 6000); };
   };
   // ---------- 檢查設定 ----------
   const CHECK_ROWS = [['overlap', '零件重疊'], ['outside', '零件超出安裝面'], ['partGap', '零件和零件的最小間距', 'mm'], ['ductGap', '零件與線槽的最小距離', 'mm'], ['clear', '散熱間距（用零件庫的值，單顆可改）'], ['clearDuct', '散熱區不可以壓到線槽'], ['clearPart', '散熱區不可以壓到別的零件'],
@@ -238,16 +247,16 @@
       '<div class="small muted">縮放方式</div>' + ['fill:填滿頁面', 'margin:留邊（上下左右可改）', 'fixed:固定比例（大盤面會切成多頁）'].map(x => { const [k, t] = x.split(':'); return '<label class="ck"><input type="radio" name="pxScale" value="' + k + '"' + (st.scaleMode === k ? ' checked' : '') + '>' + t + '</label>'; }).join('') +
       '<div class="grid2">' + fld('上', inp('pxMt', st.margins.t, 50, 'number')) + fld('下', inp('pxMb', st.margins.b, 50, 'number')) + fld('左', inp('pxMl', st.margins.l, 50, 'number')) + fld('右', inp('pxMr', st.margins.r, 50, 'number')) + '</div>' + fld('固定比例 1:', inp('pxRatio', st.ratio, 60, 'number')) +
       '</div><div><div class="sec">分頁方式</div>' + ['surface:每個安裝面一頁', 'segments:每個面一頁全圖＋依線槽分段放大', 'tile:依固定比例切成多頁'].map(x => { const [k, t] = x.split(':'); return '<label class="ck"><input type="radio" name="pxPaging" value="' + k + '"' + (st.paging === k ? ' checked' : '') + '>' + t + '</label>'; }).join('') +
-      '<div class="sec">要輸出的頁</div>' + ck('pxLayout', '配置圖', st.pages.layout) + ck('pxCut', '開孔圖＋開孔表（門板、側板）', st.pages.cutout) + ck('pxBom', '零件清單表', st.pages.bom) + ck('pxCuts', '線槽、DIN 軌裁切長度表', st.pages.cuts) + ck('pxTitle', '標題欄', st.pages.title) + ck('pxDims', '自動標尺寸', st.autoDims) + ck('pxClear', '畫散熱／間距區', st.clear) +
+      '<div class="sec">要輸出的頁</div>' + ck('pxLayout', '配置圖', st.pages.layout) + ck('pxCut', '開孔圖＋開孔表（門板、側板）', st.pages.cutout) + ck('pxBom', '零件清單表', st.pages.bom) + ck('pxCuts', '線槽、DIN 軌裁切長度表', st.pages.cuts) + ck('pxTitle', '標題欄', st.pages.title) + ck('pxDims', '自動標尺寸', st.autoDims) + ck('pxClear', '畫散熱／間距區', st.clear) + ck('pxHoles', '畫安裝孔（背板鑽孔位置）', st.holes !== false) +
       '<div class="sec">安裝面</div>' + surf + '</div></div>';
     PL.modal('輸出 PDF', body, [{ label: '取消' }, { label: '輸出 PDF', primary: true, id: 'pxGo', act: async () => {
       const paper = v('pxPaper'), pp = PL.PAPERS.find(p => p[0] === paper);
       const o = { paper: paper, pw: nv('pxPW'), ph: nv('pxPH'), landscape: v('pxLand') === 'auto' ? 'auto' : v('pxLand') === '1', scaleMode: (document.querySelector('input[name=pxScale]:checked') || {}).value || 'margin',
         margins: { t: nv('pxMt'), b: nv('pxMb'), l: nv('pxMl'), r: nv('pxMr') }, ratio: Math.max(1, nv('pxRatio') || 10), paging: (document.querySelector('input[name=pxPaging]:checked') || {}).value || 'segments',
-        pages: { layout: v('pxLayout'), cutout: v('pxCut'), bom: v('pxBom'), cuts: v('pxCuts'), title: v('pxTitle') }, autoDims: v('pxDims'), clear: v('pxClear') };
+        pages: { layout: v('pxLayout'), cutout: v('pxCut'), bom: v('pxBom'), cuts: v('pxCuts'), title: v('pxTitle') }, autoDims: v('pxDims'), clear: v('pxClear'), holes: v('pxHoles') };
       S.app.pdf = o; PL.saveApp();
       const ids = S.proj.surfaces.filter(s => v('pxS_' + s.id)).map(s => s.id);
-      const dw = PL.buildDrawing(S.proj, { surfaces: ids, autoDims: o.autoDims, clear: o.clear });
+      const dw = PL.buildDrawing(S.proj, { surfaces: ids, autoDims: o.autoDims, clear: o.clear, holes: o.holes });
       const opt = Object.assign({}, o, { paperW: pp ? pp[1] : o.pw, paperH: pp ? pp[2] : o.ph, company: S.app.company || '' });
       PL.toast('輸出中…');
       const r = await PL.api('export_pdf', dw, opt, S.proj.name);
@@ -258,12 +267,12 @@
   PL.openExportDxf = function () {
     const st = S.app.dxf || { version: 'R2000', split: true, clear: true, base: true, nameplate: true, autoDims: true };
     const body = fld('版本', '<select id="dxVer"><option value="R2000"' + (st.version === 'R2000' ? ' selected' : '') + '>R2000（AutoCAD 2000 以後都能開）</option><option value="R12"' + (st.version === 'R12' ? ' selected' : '') + '>R12（最舊的 AutoCAD 也能開）</option></select>') +
-      ck('dxSplit', '每個安裝面存一個檔', st.split) + ck('dxDims', '自動標尺寸', st.autoDims) + ck('dxClear', '畫散熱／間距區', st.clear) + ck('dxBase', '畫門後底座', st.base) + ck('dxNp', '畫銘牌', st.nameplate) +
-      '<div class="small muted" style="margin:6px 0">單位 mm、1:1；分圖層：外框、零件、線槽、DIN軌、散熱區、開孔、尺寸、文字、底座、銘牌。中文字型用 txt.shx＋chineset.shx。</div><div class="sec">安裝面</div>' + S.proj.surfaces.map(s => ck('dxS_' + s.id, esc(s.name), true)).join('');
+      ck('dxSplit', '每個安裝面存一個檔', st.split) + ck('dxDims', '自動標尺寸', st.autoDims) + ck('dxClear', '畫散熱／間距區', st.clear) + ck('dxBase', '畫門後底座', st.base) + ck('dxNp', '畫銘牌', st.nameplate) + ck('dxHoles', '畫安裝孔（背板鑽孔位置）', st.holes !== false) +
+      '<div class="small muted" style="margin:6px 0">單位 mm、1:1；分圖層：外框、零件、線槽、DIN軌、散熱區、開孔、安裝孔、尺寸、文字、底座、銘牌。中文字型用 txt.shx＋chineset.shx。</div><div class="sec">安裝面</div>' + S.proj.surfaces.map(s => ck('dxS_' + s.id, esc(s.name), true)).join('');
     PL.modal('輸出 DXF', body, [{ label: '取消' }, { label: '輸出 DXF', primary: true, id: 'dxGo', act: async () => {
-      const o = { version: v('dxVer'), split: v('dxSplit'), autoDims: v('dxDims'), clear: v('dxClear'), base: v('dxBase'), nameplate: v('dxNp') }; S.app.dxf = o; PL.saveApp();
+      const o = { version: v('dxVer'), split: v('dxSplit'), autoDims: v('dxDims'), clear: v('dxClear'), base: v('dxBase'), nameplate: v('dxNp'), holes: v('dxHoles') }; S.app.dxf = o; PL.saveApp();
       const ids = S.proj.surfaces.filter(s => v('dxS_' + s.id)).map(s => s.id);
-      const dw = PL.buildDrawing(S.proj, { surfaces: ids, autoDims: o.autoDims, clear: o.clear, base: o.base, nameplate: o.nameplate });
+      const dw = PL.buildDrawing(S.proj, { surfaces: ids, autoDims: o.autoDims, clear: o.clear, base: o.base, nameplate: o.nameplate, holes: o.holes });
       const r = await PL.api('export_dxf', dw, o, S.proj.name); if (!r) return;
       S.lastExport = r; PL.toast('DXF 完成：' + r.files.length + ' 個檔　' + r.files[0], 6000);
     } }], 520);
@@ -286,7 +295,7 @@
   PL.openBackups = async function () {
     const list = await PL.api('list_backups');
     PL.modal('自動備份還原', list.length ? '<div class="small muted">每 5 分鐘自動備份一次，保留最近 10 份</div><table class="t"><tbody>' + list.map((b, i) => '<tr><td>' + esc(b.time) + '</td><td>' + esc(b.name) + '</td><td><a href="#" data-bk="' + i + '">開啟</a></td></tr>').join('') + '</tbody></table>' : '還沒有備份', [{ label: '關閉' }], 640);
-    document.querySelectorAll('[data-bk]').forEach(a => a.onclick = async e => { e.preventDefault(); const r = await PL.api('open_project', list[+a.dataset.bk].path); PL.closeModal(); PL.loadProject(r.data, null); PL.toast('已開啟備份；要保留請「另存新檔」'); });
+    document.querySelectorAll('[data-bk]').forEach(a => a.onclick = async e => { e.preventDefault(); const path = list[+a.dataset.bk].path; PL.closeModal(); if (!(await PL.okToDiscard())) return; const r = await PL.api('open_project', path); PL.loadProject(r.data, null); PL.toast('已開啟備份；要保留請「另存新檔」'); });
   };
   PL.openKeys = function () {
     PL.modal('快捷鍵', '<table class="t"><tbody>' + [['V', '選取'], ['H 或按住空白鍵', '平移'], ['滑鼠滾輪', '縮放'], ['F', '全圖'], ['M', '量測'], ['D', '標註尺寸'], ['R', '旋轉 90°'], ['方向鍵', '移動 1 mm（Shift 10 mm）'], ['Delete', '刪除'], ['Ctrl+C / Ctrl+V / Ctrl+D', '複製／貼上／原地複製'], ['Ctrl+Z / Ctrl+Y', '復原／重做'], ['Ctrl+S', '儲存'], ['拖曳時按住 Alt', '暫時不吸附'], ['由左往右框選', '框住才選；由右往左碰到就選']].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('') + '</tbody></table>', [{ label: '關閉' }], 520);

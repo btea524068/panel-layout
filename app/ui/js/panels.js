@@ -109,7 +109,7 @@
       if (s.mapX != null && s.kind !== 'plate') o.push('<div class="small muted">對到主盤的位置（檢查門後底座用）</div>', f('X 位移', '<input type="number" data-sk="mapX" value="' + PL.r1(s.mapX) + '">'), f('Y 位移', '<input type="number" data-sk="mapY" value="' + PL.r1(s.mapY) + '">'));
       o.push('<div class="sec">使用狀況</div><div class="small">零件（含散熱區）佔可用面積 <b>' + u.pct + '%</b></div>');
       o.push('<div class="sec">箱體</div><div class="small">' + S.proj.enclosure.W + ' × ' + S.proj.enclosure.H + ' × ' + S.proj.enclosure.D + '（' + (S.proj.enclosure.doors === 'double' ? '雙門' : '單門') + '）</div>', f('背板到門', '<input type="number" data-ek="room" value="' + (S.proj.enclosure.D - (S.proj.enclosure.setback || 30)) + '"> mm'));
-      o.push('<div class="row" style="margin-top:8px"><button data-act="surfaceEdit">改這個面</button><button data-act="newProject">箱體與安裝面…</button></div>');
+      o.push('<div class="row" style="margin-top:8px"><button data-act="surfaceEdit">改這個面</button><button data-act="enclosure">箱體設定…</button></div>');
     } else if (items.length > 1) {
       o.push('<div class="sec">選取 ' + items.length + ' 個</div><div class="row"><button data-al="left">靠左</button><button data-al="right">靠右</button><button data-al="top">靠上</button><button data-al="bottom">靠下</button><button data-al="hcenter">水平置中</button><button data-al="vcenter">垂直置中</button></div>',
         '<div class="row" style="margin-top:6px"><button data-al="dh">水平均分</button><button data-al="dv">垂直均分</button><button data-act="pack">排緊</button><button data-act="array">陣列複製</button></div>',

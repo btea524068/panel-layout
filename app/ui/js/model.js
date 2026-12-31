@@ -29,7 +29,7 @@
       settings: {
         scheme: o.scheme || 'iec2019', dash: true, startNo: 1, perSurface: false, customCodes: {},
         checks: JSON.parse(JSON.stringify(o.checks || PL.DEFAULT_CHECKS)),
-        snap: Object.assign({}, PL.DEFAULT_SNAP), show: Object.assign({}, PL.DEFAULT_SHOW),
+        snap: Object.assign({}, PL.DEFAULT_SNAP, o.snap || {}), show: Object.assign({}, PL.DEFAULT_SHOW, o.show || {}),
         duct: o.duct || '4565', rail: '35x7.5', heat: { ambient: 35, inside: 40, install: 'free_standing_single', altitude: 0 }
       },
       bom: [], macros: []

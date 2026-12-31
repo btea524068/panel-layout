@@ -19,14 +19,26 @@
       if (!r) return; S.path = r.path; S.dirty = false; PL.updateStatus(); PL.toast('已儲存 ' + r.path);
     } catch (e) { PL.toast('儲存失敗：' + e.message, 5000); }
   }
+  // 有還沒存的變更時先問（新建、開啟、從舊案、還原備份）
+  PL.okToDiscard = function () {
+    if (!S.dirty) return Promise.resolve(true);
+    return new Promise(res => {
+      PL.modal('還沒儲存', '<div>「' + (S.proj.name || '') + '」有還沒儲存的變更，要怎麼處理？</div>', [
+        { label: '取消', act: () => { res(false); } },
+        { label: '不儲存', id: 'dsNo', act: () => { res(true); } },
+        { label: '先儲存', primary: true, id: 'dsSave', act: async () => { await save(false); res(!S.dirty); } }], 460);
+      const x = document.getElementById('modalX'); const old = x.onclick; x.onclick = () => { res(false); PL.closeModal(); x.onclick = old; };
+    });
+  };
   PL.action = async function (a) {
     try {
       if (a.indexOf('tool:') === 0) return PL.setTool(a.slice(5));
       if (a.indexOf('al:') === 0) { const items = PL.selItems(); if (items.length < 2) { PL.toast('先選兩個以上'); return; } PL.commit(); const k = a.slice(3); if (k === 'dh') PL.distribute(items, 'h'); else if (k === 'dv') PL.distribute(items, 'v'); else PL.align(items, k); PL.refresh(); return; }
       switch (a) {
-        case 'new': case 'newProject': PL.openNewProject(); break;
-        case 'open': { const r = await PL.api('open_project'); if (r) PL.loadProject(r.data, r.path); break; }
-        case 'fromOld': { const r = await PL.api('open_project'); if (r) { r.data.name = r.data.name + '（新案）'; PL.loadProject(r.data, null); S.dirty = true; PL.updateStatus(); PL.toast('已從舊案建立；改完按「儲存」會另存新檔'); } break; }
+        case 'new': if (await PL.okToDiscard()) PL.openNewProject(); break;
+        case 'enclosure': PL.openEnclosure(); break;
+        case 'open': { if (!(await PL.okToDiscard())) break; const r = await PL.api('open_project'); if (r) PL.loadProject(r.data, r.path); break; }
+        case 'fromOld': { if (!(await PL.okToDiscard())) break; const r = await PL.api('open_project'); if (r) { r.data.name = r.data.name + '（新案）'; PL.loadProject(r.data, null); S.dirty = true; PL.updateStatus(); PL.toast('已從舊案建立；改完按「儲存」會另存新檔'); } break; }
         case 'save': await save(false); break;
         case 'saveAs': await save(true); break;
         case 'backups': PL.openBackups(); break;
@@ -70,15 +82,22 @@
       const b = ev.target.closest('button'); if (!b) return;
       if (b.dataset.tool) PL.setTool(b.dataset.tool);
       else if (b.dataset.act) PL.action(b.dataset.act);
-      else if (b.dataset.snap) { S.proj.settings.snap[b.dataset.snap] = !S.proj.settings.snap[b.dataset.snap]; PL.updateStatus(); }
-      else if (b.dataset.show) { S.proj.settings.show[b.dataset.show] = !S.proj.settings.show[b.dataset.show]; PL.refresh(); }
+      // 吸附、顯示的開關也記成預設，下次開程式、新專案都照這樣
+      else if (b.dataset.snap) { S.proj.settings.snap[b.dataset.snap] = !S.proj.settings.snap[b.dataset.snap]; S.app.snap = Object.assign({}, S.proj.settings.snap); PL.saveApp(); PL.updateStatus(); }
+      else if (b.dataset.show) { S.proj.settings.show[b.dataset.show] = !S.proj.settings.show[b.dataset.show]; S.app.show = Object.assign({}, S.proj.settings.show); PL.saveApp(); PL.refresh(); }
     });
     $('modalX').onclick = PL.closeModal;
+    // Esc：先收選單，再關對話框（等於按取消）
+    document.addEventListener('keydown', ev => {
+      if (ev.key !== 'Escape') return;
+      const pop = $('menuPop'); if (!pop.classList.contains('hidden')) { pop.classList.add('hidden'); return; }
+      if (!$('modalBack').classList.contains('hidden')) { ev.stopImmediatePropagation(); $('modalX').click(); }
+    }, true);
     document.querySelectorAll('[data-act]').forEach(b => { if (!b.closest('#toolbar') && b.tagName === 'BUTTON' && !b.closest('#props') && !b.closest('#bottom')) b.addEventListener('click', () => PL.action(b.dataset.act)); });
     let info;
     try { info = await PL.api('init'); } catch (e) { info = { library: [], settings: {}, version: PL.VERSION }; PL.toast('讀不到零件庫：' + e.message, 6000); }
     S.lib = info.library || []; S.macros = info.macros || []; S.app = info.settings || {}; S.libPath = info.libPath; S.dataDir = info.dataDir; S.font = info.font; S.version = info.version || PL.VERSION;
-    const p = PL.newProject({ checks: S.app.checks, drafter: S.app.drafter }); PL.starterLayout(p);
+    const p = PL.newProject({ checks: S.app.checks, drafter: S.app.drafter, snap: S.app.snap, show: S.app.show }); PL.starterLayout(p);
     PL.loadProject(p, null);
     setInterval(() => { if (S.dirty && S.proj) PL.api('autosave', S.proj, S.proj.name).catch(() => {}); }, 5 * 60 * 1000);
     G.PL_READY = true;

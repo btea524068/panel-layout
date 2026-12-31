@@ -32,6 +32,7 @@
             if (it.rot === 90 || it.rot === 270) L('line', { x1: r.x, y1: r.y + i * it.p.W, x2: r.x + r.w, y2: r.y + i * it.p.W, layer: '零件' });
             else L('line', { x1: r.x + i * it.p.W, y1: r.y, x2: r.x + i * it.p.W, y2: r.y + r.h, layer: '零件' });
           }
+          if (!isDoor && opt.holes) PL.holes(it).forEach(h => L('circle', { cx: h.cx, cy: h.cy, r: h.d / 2, layer: '安裝孔' }));
           if (isDoor) {
             const k = PL.cutout(it);
             if (k && k.shape === 'circle') L('circle', { cx: k.cx, cy: k.cy, r: k.d / 2, layer: '開孔' });

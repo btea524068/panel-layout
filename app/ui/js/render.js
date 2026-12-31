@@ -82,6 +82,7 @@
           else o.push('<line x1="' + n(r.x + i * it.p.W) + '" y1="' + r.y + '" x2="' + n(r.x + i * it.p.W) + '" y2="' + (r.y + r.h) + '" stroke="' + col[1] + '" stroke-width="' + px(0.6) + '"/>');
         }
       }
+      if (!isDoor && show.holes) PL.holes(it).forEach(h => o.push('<circle cx="' + n(h.cx) + '" cy="' + n(h.cy) + '" r="' + n(h.d / 2) + '" fill="#fff" stroke="#1d2633" stroke-width="' + px(1) + '" pointer-events="none"/>'));
       if (isDoor && show.cutout) {
         const k = PL.cutout(it);
         if (k && k.shape === 'circle') o.push('<circle cx="' + n(k.cx) + '" cy="' + n(k.cy) + '" r="' + n(k.d / 2) + '" fill="none" stroke="#d4572a" stroke-dasharray="' + px(4) + ' ' + px(2) + '" stroke-width="' + px(1.2) + '" pointer-events="none"/>');

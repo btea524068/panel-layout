@@ -23,9 +23,12 @@ jobs:
         with:
           node-version: "20"
       - name: 安裝套件
-        run: python -m pip install -r requirements.txt pyinstaller playwright pypdfium2 pillow
+        run: python -m pip install -r requirements.txt pyinstaller playwright pypdfium2 pillow pywinauto pdfplumber matplotlib
       - name: 邏輯測試
         run: node tests/test_logic.js
+      - name: 螢幕解析度 1920×1080
+        continue-on-error: true
+        run: Set-DisplayResolution -Width 1920 -Height 1080 -Force
       - name: 做 EXE
         run: python build.py
       - name: 測試 build_exe.bat（照使用者的方式點開）
@@ -49,8 +52,16 @@ jobs:
         run: |
           $env:PYTHONIOENCODING = "utf-8"
           python tests/window_test.py "dist\盤面配置軟體.exe" e2e_out
+      - name: 完整功能測試（199 項，真的 EXE 視窗）
+        id: full
+        continue-on-error: true
+        timeout-minutes: 90
+        run: |
+          $env:PYTHONIOENCODING = "utf-8"
+          $env:BAT_LOG = (Resolve-Path bat_log.txt).Path
+          python tests/full_test.py "dist\盤面配置軟體.exe" full_out
       - name: 打包並發佈到 Releases
-        if: steps.e2e.outcome == 'success' && steps.win.outcome == 'success'
+        if: steps.e2e.outcome == 'success' && steps.win.outcome == 'success' && steps.full.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -73,12 +84,18 @@ jobs:
           Copy-Item -Force e2e_out\results.json $r -ErrorAction SilentlyContinue
           $o = Join-Path $r "outputs"; New-Item -ItemType Directory -Force $o | Out-Null
           Get-ChildItem e2e_out\appdata\匯出 -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 3MB } | ForEach-Object { Copy-Item $_.FullName $o }
-          "$sha e2e=${{ steps.e2e.outcome }} win=${{ steps.win.outcome }}" | Out-File -Encoding utf8 (Join-Path $r "STATUS.txt")
+          $f = Join-Path $r "full"; New-Item -ItemType Directory -Force $f | Out-Null
+          Copy-Item -Recurse -Force full_out\shots (Join-Path $f "shots") -ErrorAction SilentlyContinue
+          Copy-Item -Force full_out\*.md,full_out\*.html,full_out\*.json,full_out\*.log,full_out\*.txt $f -ErrorAction SilentlyContinue
+          $ft = Join-Path $f "測試檔"; New-Item -ItemType Directory -Force $ft | Out-Null
+          Get-ChildItem full_out\測試檔 -File -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 5MB } | ForEach-Object { Copy-Item $_.FullName $ft }
+          Get-ChildItem full_out\程式資料夾 -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object { Copy-Item $_.FullName $f }
+          "$sha e2e=${{ steps.e2e.outcome }} win=${{ steps.win.outcome }} full=${{ steps.full.outcome }}" | Out-File -Encoding utf8 (Join-Path $r "STATUS.txt")
           Set-Location $r
           git init -q; git checkout -q -b test-results
           git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
           git add -A; git commit -qm "測試結果 $sha"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" test-results
       - name: 測試沒過就標失敗
-        if: steps.e2e.outcome != 'success' || steps.win.outcome != 'success'
+        if: steps.e2e.outcome != 'success' || steps.win.outcome != 'success' || steps.full.outcome != 'success'
         run: exit 1
