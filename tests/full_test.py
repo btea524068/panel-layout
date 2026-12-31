@@ -166,14 +166,19 @@ def app_pids():
     return out
 
 
+DONE_DLG = {}  # 剛按完、正在關的視窗（關閉動畫中還看得到），幾秒內不要再拿來用
+
+
 def wait_dialog(timeout=20, cls="#32770"):
-    """只找本程式跳出來的 Windows 視窗（測試電腦上別的程式留下的視窗不算）"""
+    """只找本程式跳出來的 Windows 視窗（測試電腦上別的程式留下的視窗、剛按完正在關的視窗都不算）"""
     from pywinauto import Desktop
     end = time.time() + timeout
     while True:
         pids = app_pids()
         for w in Desktop(backend="win32").windows(class_name=cls, visible_only=True):
             try:
+                if time.time() - DONE_DLG.get(w.handle, 0) < 6:
+                    continue
                 if w.process_id() in pids:
                     return w
             except Exception:  # noqa
@@ -252,6 +257,7 @@ def file_dialog(path, timeout=25, shot=None):
             log("存檔視窗還開著，換方法再按一次（第 %d 次）；檔名欄是：%s" % (k + 1, fn_ed[0].window_text()))
             continue
         break
+    DONE_DLG[d.handle] = time.time()
     time.sleep(1.0)
     # 已存在要取代？
     d2 = wait_dialog(3)
