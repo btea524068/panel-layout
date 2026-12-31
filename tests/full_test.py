@@ -469,7 +469,16 @@ def run(name, iids, fn):
         closed = APP["page"] is None or APP["page"].is_closed()
     except Exception:  # noqa
         closed = True
-    if closed and APP["proc"] and APP["proc"].poll() is None:
+    if closed and APP["proc"] and APP["proc"].poll() is not None:
+        # 程式整個結束了：記下結束碼和 Windows 錯誤紀錄，再像使用者一樣重開程式繼續測
+        fn_ = desk_shot("程式結束後_" + name)
+        log("！！程式自己結束了，結束碼：", APP["proc"].returncode, hex(APP["proc"].returncode & 0xFFFFFFFF))
+        crash_evidence(name)
+        for i in iids:
+            RES[i]["shots"].append(fn_)
+            check(i, False, "程式在這一步自己結束了（結束碼 %s，已重開程式繼續測）" % APP["proc"].returncode)
+        relaunch()
+    elif closed and APP["proc"] and APP["proc"].poll() is None:
         fn_ = desk_shot("畫面關掉後_" + name)
         for i in iids:
             RES[i]["shots"].append(fn_)
