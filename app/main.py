@@ -322,6 +322,25 @@ def make_handler(api, ui_dir):
     return H
 
 
+def _log_errors(fn, name):
+    """本機功能出錯時寫進 logger.log（含完整錯誤），再照樣回報給畫面"""
+    import functools
+    import traceback
+
+    @functools.wraps(fn)
+    def wrap(*a, **k):
+        try:
+            return fn(*a, **k)
+        except Exception:
+            log("執行 %s 失敗：\n%s" % (name, traceback.format_exc()))
+            raise
+    return wrap
+
+
+for _n in [n for n in dir(Api) if not n.startswith("_") and callable(getattr(Api, n))]:
+    setattr(Api, _n, _log_errors(getattr(Api, _n), _n))
+
+
 def serve(port=0, open_browser=True, root=None):
     store = Store(root)
     api = Api(store, serve=True)

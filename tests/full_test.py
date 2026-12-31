@@ -1890,6 +1890,19 @@ def t_U():
 PT = 72 / 25.4
 
 
+def wait_export(cond, ms):
+    """等輸出完成；沒完成就把畫面上的提示、對話框、程式的錯誤紀錄留下來"""
+    try:
+        P().wait_for_function(cond, timeout=ms)
+    except Exception:
+        info = {"提示": toast(), "對話框": modal_title(), "本程式視窗": app_top_windows()}
+        lg = os.path.join(WORK, "logger.log")
+        info["logger.log"] = open(lg, encoding="utf-8", errors="replace").read()[-1500:] if os.path.exists(lg) else "（沒有）"
+        log("輸出沒完成：", json.dumps(info, ensure_ascii=False, default=str))
+        desk_shot("輸出沒完成")
+        raise
+
+
 def export_pdf(path, paper=None, land=None, scale=None, margins=None, ratio=None, paging=None, pages=None, surfaces=None, pw=None, ph=None, shot_tag=None, keep=False):
     ev("()=>{PL.S.lastExport=null}")
     P().click("#toolbar [data-act=exportPdf]"); wait(300)
@@ -1919,7 +1932,7 @@ def export_pdf(path, paper=None, land=None, scale=None, margins=None, ratio=None
         shot("PDF設定_" + shot_tag)
     P().click("#pxGo")
     t = file_dialog(path)
-    P().wait_for_function("PL.S.lastExport&&PL.S.lastExport.pages", timeout=90000)
+    wait_export("PL.S.lastExport&&PL.S.lastExport.pages", 90000)
     if not keep:
         time.sleep(0.5); kill_viewers()
     return ev("()=>PL.S.lastExport"), t
@@ -2072,7 +2085,7 @@ def export_dxf(path, ver=None, split=None, dims=None, clear=None, base=None, np_
         for sid in ev("()=>PL.S.proj.surfaces.map(s=>s.id)"):
             loc = P().locator("#dxS_" + sid); loc.check() if sid in surfaces else loc.uncheck()
     P().click("#dxGo"); t = file_dialog(path)
-    P().wait_for_function("PL.S.lastExport&&PL.S.lastExport.files", timeout=60000)
+    wait_export("PL.S.lastExport&&PL.S.lastExport.files", 60000)
     return ev("()=>PL.S.lastExport"), t
 
 

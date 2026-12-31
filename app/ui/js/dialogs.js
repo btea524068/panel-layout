@@ -16,7 +16,7 @@
       const el = document.createElement('button'); el.textContent = b.label; if (b.primary) el.className = 'primary'; if (b.danger) el.className = 'danger';
       if (b.id) el.id = b.id;
       // 按鈕做的事如果又開了別的對話框（例如「不儲存」接著開新建專案），就不要把新的那個關掉
-      el.onclick = async () => { let keep = false; if (b.act) { try { keep = (await b.act()) === false; } catch (e) { PL.toast('失敗：' + (e.message || e), 5000); keep = true; } } if (!keep && modalGen === my) PL.closeModal(); };
+      el.onclick = async () => { let keep = false; if (b.act) { try { keep = (await b.act()) === false; } catch (e) { console.error('對話框「' + title + '」執行失敗：', e && e.message || e); PL.toast('失敗：' + (e.message || e), 5000); keep = true; } } if (!keep && modalGen === my) PL.closeModal(); };
       foot.appendChild(el);
     });
     $('modalBack').classList.remove('hidden');
