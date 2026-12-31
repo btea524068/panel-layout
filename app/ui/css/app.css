@@ -55,7 +55,7 @@ table.t th{background:#f0f3f7;position:sticky;top:0}
 #modalHead button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
 #modalBody{padding:14px;overflow:auto;flex:1;min-height:0}#modalFoot{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #dde2ea;background:#f7f8fa;border-radius:0 0 6px 6px}
 #modalBody .cols{display:grid;gap:18px}#modalBody .sec{font-size:12px;font-weight:700;padding:8px 0 4px;border-bottom:1px solid #dde2ea;margin-bottom:6px}
-#toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#1d2633;color:#fff;padding:8px 16px;border-radius:4px;z-index:80;font-size:13px;max-width:70vw}
+#toast{pointer-events:none;position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#1d2633;color:#fff;padding:8px 16px;border-radius:4px;z-index:80;font-size:13px;max-width:70vw}
 #dragGhost{position:fixed;pointer-events:none;z-index:70;background:rgba(31,95,191,.15);border:1px dashed #1f5fbf;font-size:11px;color:#163f80;padding:2px 4px}
 #measureBox{position:absolute;right:12px;top:12px;background:#fff;border:1px solid #c3cad6;border-radius:4px;padding:8px 12px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12);min-width:200px}
 #measureBox table td{padding:2px 6px}

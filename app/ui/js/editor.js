@@ -170,7 +170,8 @@
       const q = [Math.round(p[0] / 5) * 5, Math.round(p[1] / 5) * 5];
       drag = { mode: 'draw', x0: q[0], y0: q[1] }; S.draft = { x0: q[0], y0: q[1], x1: q[0], y1: q[1] }; return;
     }
-    if (S.tool === 'note') { PL.askText('文字', '', t => { if (!t) return; PL.commit(); s.items.push({ id: PL.uid(), kind: 'note', x: PL.r1(p[0]), y: PL.r1(p[1]), text: t, h: 10 }); PL.refresh(); }); return; }
+    // 放一段文字後回到選取工具（像其他繪圖軟體），之後雙擊文字就是改字，不會又新增一段
+    if (S.tool === 'note') { PL.setTool('select'); PL.askText('文字', '', t => { if (!t) return; PL.commit(); const n = { id: PL.uid(), kind: 'note', x: PL.r1(p[0]), y: PL.r1(p[1]), text: t, h: 10 }; s.items.push(n); S.sel = new Set([n.id]); PL.refresh(); }); return; }
     // 選取工具
     if (it) {
       // 雙擊：按下時畫面會重畫，瀏覽器的 dblclick 收不到，所以自己算兩下的間隔
@@ -294,8 +295,9 @@
       if (tag === 'input' || tag === 'textarea' || tag === 'select' || !document.getElementById('modalBack').classList.contains('hidden')) return;
       if (ev.code === 'Space') { spaceDown = true; document.getElementById('svg').classList.add('pan'); ev.preventDefault(); return; }
       const k = ev.key.toLowerCase(), c = ev.ctrlKey || ev.metaKey;
-      if (c && k === 'z') { ev.preventDefault(); PL.undo(); }
-      else if (c && (k === 'y' || (ev.shiftKey && k === 'z'))) { ev.preventDefault(); PL.redo(); }
+      // Ctrl+Shift+Z 是重做，要先判斷，不然會被當成 Ctrl+Z 復原
+      if (c && (k === 'y' || (ev.shiftKey && k === 'z'))) { ev.preventDefault(); PL.redo(); }
+      else if (c && k === 'z') { ev.preventDefault(); PL.undo(); }
       else if (c && k === 'c') { PL.copySel(); }
       else if (c && k === 'v') { PL.paste(); }
       else if (c && k === 'd') { ev.preventDefault(); PL.copySel(); PL.paste(); }

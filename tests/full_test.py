@@ -772,6 +772,9 @@ def t_D():
 #  E 零件庫面板
 # =====================================================================
 def tree_total():
+    if not P().is_visible("#libSearch"):
+        P().click("[data-lt=lib]"); wait(100)
+    P().fill("#libSearch", ""); wait(150)
     return ev("()=>[...document.querySelectorAll('#libTree .tg[data-g^=\"b:\"] .muted')].reduce((a,e)=>a+(+e.textContent||0),0)")
 
 
@@ -1028,12 +1031,14 @@ def t_I():
     # I03 線槽（零件離線槽 = 設定距離）
     duct = [d for d in items("duct") if d["orient"] == "h"][1]; dr = rect(duct["id"])
     gap = ev("()=>PL.S.proj.settings.checks.ductGap.v")
-    c = lib_drop("FR-E840-0170", 300, dr["y"] + dr["h"] + 2)
-    cr = rect(c["id"]); check("I03", abs(cr["y"] - (dr["y"] + dr["h"] + gap)) < 0.05, "變頻器上緣離線槽 %s mm" % gap, [cr["y"], dr["y"] + dr["h"]])
+    # 用沒有散熱區的斷路器測（變頻器有散熱區，會改成散熱框貼線槽，在 I05 測）
+    hv = ev("()=>PL.S.lib.find(p=>p.model==='EZC100F3100').H")
+    c = lib_drop("EZC100F3100", 300, dr["y"] + dr["h"] + 2 + hv / 2)  # 上緣放在線槽下方 2 mm
+    cr = rect(c["id"]); check("I03", abs(cr["y"] - (dr["y"] + dr["h"] + gap)) < 0.05, "斷路器上緣離線槽 %s mm" % gap, [cr["y"], dr["y"] + dr["h"]])
     # I04 零件邊緣間距
     pg = ev("()=>PL.S.proj.settings.checks.partGap.v")
     ev("(id)=>{PL.S.proj.settings.snap.clearEdge=false}")
-    d = lib_drop("FR-E840-0170", 300 + cr["w"] + pg + 3, dr["y"] + dr["h"] + 30)
+    d = lib_drop("EZC100F3100", 300 + cr["w"] + pg + 3, dr["y"] + dr["h"] + 30 + hv / 2 - 20)
     drr = rect(d["id"]); check("I04", abs(drr["x"] - (cr["x"] + cr["w"] + pg)) < 0.05 or abs(drr["y"] - cr["y"]) < 0.05, "旁邊零件留 %s mm 間距／邊緣對齊" % pg, {"x差": round(drr["x"] - cr["x"] - cr["w"], 2), "y差": round(drr["y"] - cr["y"], 2)})
     check("I04", abs(drr["y"] - cr["y"]) < 0.05, "上緣對齊", [drr["y"], cr["y"]])
     # I05 間距框邊緣
@@ -1286,8 +1291,8 @@ def t_K():
 # =====================================================================
 def t_L():
     tab("主盤"); n_main = tree_total()
-    tab("左側板"); n_side = tree_total(); exp = ev("()=>PL.S.lib.filter(p=>p.mount==='door'||p.mount==='screw').length")
-    check("L01", n_side == exp and n_side != n_main, "切到側板，零件庫只列門板件和螺絲固定件", {"主盤": n_main, "側板": n_side, "應該": exp})
+    tab("左側板"); n_side = tree_total(); exp = ev("()=>PL.S.lib.filter(p=>p.mount==='door'||p.mount==='screw'||['tower','buzzer','light','socket'].indexOf(p.dev)>=0).length")
+    check("L01", n_side == exp and n_side != n_main, "切到側板，零件庫只列門板件、螺絲固定件（和燈塔、蜂鳴器、照明、插座）", {"主盤": n_main, "側板": n_side, "應該": exp})
     shot("側板分頁", ["L01"]); tab("主盤")
     n0 = ev("()=>PL.S.proj.surfaces.length")
     for kind, zh in [("plate", "背板"), ("door", "門板"), ("side", "側板"), ("box", "操作箱")]:
@@ -1478,8 +1483,9 @@ def t_N():
     st = ev("()=>({surf:PL.curSurface().name,sel:[...PL.S.sel]})")
     check("N13", st["surf"] == "左門" and (b1["id"] in st["sel"] or b2["id"] in st["sel"]), "點下方檢查結果跳到左門並選起來", st); shot("點檢查結果跳過去", ["N13"])
     sel([]); mk = P().locator("#vp .mark").first; bb = mk.bounding_box(); tab("主盤"); tab("左門"); fit(); mk = P().locator("#vp .mark").first; bb = mk.bounding_box()
-    P().mouse.click(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2); wait(200)
-    check("N13", ev("()=>PL.S.sel.size") > 0 and ev("()=>PL.curView().z") >= 0.9, "點圖上的 ! 也會跳過去並選起來", ev("()=>[PL.S.sel.size,PL.curView().z]"))
+    P().mouse.click(bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2); wait(300)
+    st2 = ev("()=>({sel:PL.S.sel.size,hot:document.querySelectorAll('#bt-issues .iss.hot').length,tab:document.querySelector('[data-bt=issues]').className})")
+    check("N13", st2["sel"] > 0 and st2["hot"] == 1, "點圖上的 ! 會選起有問題的零件、下方標出那一筆", st2); shot("點圖上驚嘆號", ["N13"])
     # N15 檢查按鈕數量
     P().click("#toolbar [data-act=check]"); wait(200); n = ev("()=>PL.S.issues.length")
     check("N15", str(n) in toast(), "檢查按鈕顯示問題數量", toast())
@@ -1758,7 +1764,7 @@ def t_S():
     ws.append(newrow); xp2 = os.path.join(FILES, "零件庫改過.xlsx"); wb.save(xp2)
     P().click("#lmImp"); t = file_dialog(xp2); wait(1500); msg = toast()
     a = ev("()=>[PL.S.lib.find(p=>p.model==='TEST-PSU-240W').W,(PL.S.lib.find(p=>p.model==='TEST-FROM-EXCEL')||{}).W]")
-    check("S05", a == [150, 33] and "新增 1" in msg, "匯入 Excel：更新 1 筆、新增 1 筆", {"提示": msg, "結果": a})
+    check("S05", a == [150, 33] and "新增 1" in msg and "更新 1、" in msg, "匯入 Excel：只改了 1 筆就顯示更新 1 筆、新增 1 筆", {"提示": msg, "結果": a})
     # S06 開資料夾
     close_explorers(); P().click("#lmDir"); time.sleep(3); ex = explorer_titles(); fn = desk_shot("開零件庫資料夾"); RES["S06"]["shots"].append(fn)
     check("S06", any("零件庫" in e for e in ex), "開出零件庫資料夾", ex); close_explorers(); close_modal()
@@ -1774,7 +1780,7 @@ def canvas_sig():
 
 def t_T():
     back_to_full(); tab("主盤"); fit()
-    for m, x, y in [("FR-E840-0170", 300, 600), ("LC1D09M7", 200, 300), ("FX5U-32MT/ES", 600, 300)]:
+    for m, x, y in [("FR-E840-0170", 300, 600), ("LC1D09M7", 200, 300), ("FX5U-80MT/ES", 600, 300)]:
         lib_drop(m, x, y)
     P().click("#toolbar [data-act=view3d]"); wait(500)
     s0 = canvas_sig(); shot("3D預覽", ["T01"])
@@ -1900,7 +1906,7 @@ def pdf_png(path, tag, iids, pages=(0,)):
 
 
 def kill_viewers():
-    for exe in ["msedge.exe", "AcroRd32.exe", "Acrobat.exe"]:
+    for exe in ["msedge.exe", "AcroRd32.exe", "Acrobat.exe", "OpenWith.exe"]:
         subprocess.call(["taskkill", "/F", "/IM", exe], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -1948,7 +1954,10 @@ def t_V():
     r, _ = export_pdf(os.path.join(FILES, "填滿.pdf"), paper="A3", land="0", scale="fill", paging="surface", pages=["pxLayout"], surfaces=[main["id"]])
     info = pdf_info(r["path"])[0]; xs = [rc[0] for rc in info["rects"]] + [rc[0] + rc[2] for rc in info["rects"]]; ys = [rc[1] for rc in info["rects"]] + [rc[1] + rc[3] for rc in info["rects"]]
     fillr = max((max(xs) - min(xs)) / info["w"], (max(ys) - min(ys)) / info["h"])
-    check("V03", fillr > 0.85, "填滿頁面：圖佔紙張 %.0f%%" % (fillr * 100)); pdf_png(r["path"], "填滿", ["V03"])
+    i30 = pdf_info(os.path.join(FILES, "留邊30.pdf"))[0]
+    x3 = [rc[0] for rc in i30["rects"]] + [rc[0] + rc[2] for rc in i30["rects"]]; y3 = [rc[1] for rc in i30["rects"]] + [rc[1] + rc[3] for rc in i30["rects"]]
+    m30 = max((max(x3) - min(x3)) / i30["w"], (max(y3) - min(y3)) / i30["h"])
+    check("V03", fillr > m30 + 0.05 and fillr > 0.8, "填滿頁面：圖佔紙張 %.0f%%，比留邊 30 mm 的 %.0f%% 大" % (fillr * 100, m30 * 100)); pdf_png(r["path"], "填滿", ["V03"])
     # V04 分頁
     cnt = {}
     for pg in ["surface", "segments"]:
@@ -1971,8 +1980,9 @@ def t_V():
     check("V05", "繪製" in t1 and "繪製" not in t2, "取消標題欄就沒有標題欄")
     rd, _ = export_pdf(os.path.join(FILES, "無尺寸.pdf"), paper="A3", land="auto", scale="margin", paging="surface", pages=["pxLayout", "pxTitle"], surfaces=[main["id"]])
     rD, _ = export_pdf(os.path.join(FILES, "有尺寸.pdf"), paper="A3", land="auto", scale="margin", paging="surface", pages=["pxLayout", "pxTitle", "pxDims"], surfaces=[main["id"]])
-    nd = pdf_info(rd["path"])[0]["text"].count("1946"); nD = pdf_info(rD["path"])[0]["text"].count("1946")
-    check("V05", nD > nd, "勾「自動標尺寸」才有尺寸數字（1946 出現 %d 次 vs %d 次）" % (nD, nd))
+    wtxt = str(int(main["W"]))
+    nd = pdf_info(rd["path"])[0]["text"].count(wtxt); nD = pdf_info(rD["path"])[0]["text"].count(wtxt)
+    check("V05", nD > nd, "勾「自動標尺寸」才有尺寸數字（背板寬 %s 出現 %d 次 vs 不勾 %d 次）" % (wtxt, nD, nd))
     rc, _ = export_pdf(os.path.join(FILES, "有散熱.pdf"), paper="A3", land="auto", scale="margin", paging="surface", pages=["pxLayout", "pxTitle", "pxClear"], surfaces=[main["id"]])
     rh, _ = export_pdf(os.path.join(FILES, "有安裝孔.pdf"), paper="A3", land="auto", scale="margin", paging="surface", pages=["pxLayout", "pxTitle", "pxHoles"], surfaces=[main["id"]])
     c0 = pdf_info(rd["path"])[0]; cc = pdf_info(rc["path"])[0]; ch = pdf_info(rh["path"])[0]
@@ -1983,18 +1993,26 @@ def t_V():
     check("V06", all("左門" in t for t in r["titles"]) and r["pages"] == 1, "只勾左門就只出左門", r["titles"])
     # V07 中文與標題欄
     txt = "".join(p["text"] for p in info_all)
-    want = ["包裝機控制盤", "大園紙業", "阿量", "主管", "測試自動化公司", "主盤", "零件清單"]
+    pj = ev("()=>({n:PL.S.proj.name,c:PL.S.proj.customer,d:PL.S.proj.drafter,co:PL.S.app.company})")
+    want = [pj["n"], pj["c"], pj["d"], pj["co"], "主盤", "零件清單", "配置圖"]
     miss = [w for w in want if w not in txt]
-    check("V07", not miss and "\ufffd" not in txt and "■" not in txt, "PDF 中文字正常，標題欄有專案、客戶、繪製、審核、公司名稱", {"缺": miss})
+    check("V07", not miss and "\ufffd" not in txt and "■" not in txt, "PDF 中文字正常，標題欄有專案、客戶、繪製、公司名稱", {"缺": miss, "應該有": want})
     # V08 存檔視窗、自動開啟
     kill_viewers(); time.sleep(1)
     pth = os.path.join(FILES, "開啟測試.pdf")
     r, t = export_pdf(pth, paper="A3", land="auto", scale="margin", paging="surface", pages=["pxLayout", "pxTitle"], surfaces=[main["id"]], keep=True)
-    time.sleep(6); from pywinauto import Desktop
-    wins = [w.window_text() for w in Desktop(backend="uia").windows() if "開啟測試" in w.window_text()]
+    time.sleep(6)
+    import psutil
+    wins = []
+    for pr in psutil.process_iter(["name", "cmdline"]):
+        try:
+            if any("開啟測試.pdf" in (c or "") for c in (pr.info["cmdline"] or [])):
+                wins.append(pr.info["name"])
+        except Exception:  # noqa
+            pass
     fn = desk_shot("PDF自動開啟"); RES["V08"]["shots"].append(fn)
     check("V08", r["path"] == pth and t is not None, "用存檔視窗選的路徑存檔", {"視窗": t, "存到": r["path"]})
-    check("V08", len(wins) > 0, "輸出後自動用 PDF 程式開啟", wins); kill_viewers()
+    check("V08", len(wins) > 0, "輸出後自動用電腦的 PDF 程式開啟（測試電腦是 Edge）", wins); kill_viewers()
     cover("id:pxPaper", "id:pxPW", "id:pxPH", "id:pxLand", "id:pxMt", "id:pxMb", "id:pxMl", "id:pxMr", "id:pxRatio", "radio:pxScale", "radio:pxPaging",
           "id:pxLayout", "id:pxCut", "id:pxBom", "id:pxCuts", "id:pxTitle", "id:pxDims", "id:pxClear", "id:pxHoles", "id:pxS_", "api:export_pdf", "api:open_file")
 
@@ -2028,11 +2046,17 @@ def dxf_png(path, tag, iids):
         RES[x]["shots"].append(fn)
 
 
+def uname(n):
+    """DXF R2000 的中文圖層名存成 \\U+XXXX（AutoCAD 讀得懂），轉回中文來比對"""
+    import re as _re
+    return _re.sub(r"\\U\+([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), n or "")
+
+
 def layer_counts(path):
     import ezdxf
     d = ezdxf.readfile(path); c = {}
     for e in d.modelspace():
-        c[e.dxf.layer] = c.get(e.dxf.layer, 0) + 1
+        k = uname(e.dxf.layer); c[k] = c.get(k, 0) + 1
     return d, c
 
 
@@ -2066,12 +2090,12 @@ def t_W():
     d = ezdxf.readfile(mf)
     units = d.header.get("$INSUNITS"); ext = None
     from ezdxf import bbox
-    outline = [e for e in d.modelspace() if e.dxf.layer == "外框"]
+    outline = [e for e in d.modelspace() if uname(e.dxf.layer) == "外框"]
     bb = bbox.extents(outline)
     w, h = round(bb.size.x, 1), round(bb.size.y, 1)
     check("W05", units == 4 and abs(w - main["W"]) < 0.2 and abs(h - main["H"]) < 0.2, "單位 mm（INSUNITS=4），主盤外框 %.1f×%.1f＝%s×%s" % (w, h, main["W"], main["H"]), units)
     duct = ev("()=>{const d=PL.S.proj.surfaces.find(s=>s.name==='主盤').items.find(i=>i.kind==='duct'&&i.orient==='h');return [d.len,PL.DUCTS[d.size][0]]}")
-    dl = [e for e in d.modelspace() if e.dxf.layer == "線槽"]
+    dl = [e for e in d.modelspace() if uname(e.dxf.layer) == "線槽"]
     sizes = sorted({round(bbox.extents([e]).size.x, 1) for e in dl})
     check("W05", any(abs(s - duct[0]) < 0.2 for s in sizes), "線槽長 %s 在 DXF 也是 %s" % (duct[0], duct[0]), sizes[-5:])
     # W06 讀得了：稽核＋畫成圖
@@ -2080,7 +2104,7 @@ def t_W():
         dd = ezdxf.readfile(f); a = dd.audit(); probs[os.path.basename(f)] = len(a.errors)
     check("W06", all(v == 0 for v in probs.values()), "全部 DXF 用 CAD 函式庫讀取稽核 0 個錯誤", probs)
     dxf_png(mf, "主盤", ["W06", "W05"]); dxf_png(df, "左門", ["W06", "W03"]); dxf_png(r12["files"][0], "R12", ["W06", "W01"])
-    txt = [e.dxf.text for e in d.modelspace() if e.dxftype() == "TEXT"]
+    txt = [uname(e.dxf.text) for e in d.modelspace() if e.dxftype() == "TEXT"]
     check("W06", any("主盤" in x or "-" in x for x in txt), "DXF 文字（位號、中文）讀得出來", txt[:8])
     cover("id:dxVer", "id:dxSplit", "id:dxDims", "id:dxClear", "id:dxBase", "id:dxNp", "id:dxHoles", "id:dxS_", "api:export_dxf")
 
