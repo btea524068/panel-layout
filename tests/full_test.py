@@ -46,7 +46,7 @@ APP = {"proc": None, "browser": None, "page": None}
 
 def launch():
     env = dict(os.environ)
-    env["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = "--remote-debugging-port=%d" % PORT
+    env["PANEL_TEST_DEBUG_PORT"] = str(PORT)
     APP["proc"] = subprocess.Popen([EXE], cwd=WORK, env=env)
     t = time.time()
     while time.time() - t < 90:
@@ -2219,6 +2219,8 @@ def main():
                 # 期間讓專案保持有變更
                 ev("()=>{PL.S.dirty=true}"); time.sleep(left)
         run(fn.__name__, iids, fn)
+        if fn is t_A1 and not APP.get("page"):
+            log("程式畫面接不上，停止測試"); report(); return
         if fn is t_A1:
             APP["t0"] = time.time() - 3
     run("t_Z5", ["Z05"], t_Z5)

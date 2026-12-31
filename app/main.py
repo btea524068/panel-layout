@@ -368,6 +368,12 @@ def main():
                 win = webview.create_window("%s v%s" % (APP_NAME, APP_VERSION), resource_path("ui", "index.html"), **kw)
             api._window = win
             start_kw = {"gui": "edgechromium"} if sys.platform == "win32" else {}
+            # 自動化測試用：設了 PANEL_TEST_DEBUG_PORT 才開除錯埠，一般使用不會開
+            if os.environ.get("PANEL_TEST_DEBUG_PORT", "").isdigit():
+                try:
+                    webview.settings["REMOTE_DEBUGGING_PORT"] = int(os.environ["PANEL_TEST_DEBUG_PORT"])
+                except Exception as ex:  # noqa
+                    log("除錯埠設定失敗：%s" % ex)
             try:
                 webview.start(icon=resource_path("app.ico"), localization={"global.quitConfirmation": "確定要結束嗎？還沒儲存的內容會不見（每 5 分鐘有自動備份）"}, **start_kw)
             except TypeError:

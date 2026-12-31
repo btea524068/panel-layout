@@ -518,7 +518,9 @@ def _():
     n = page.locator("[data-bk]").count(); shot("自動備份")
     close_modal()
     api_path("open_project", path)
-    page.click("[data-menu=file]"); page.locator("#menuPop div", has_text="舊案").first.click(); page.wait_for_timeout(500)
+    page.click("[data-menu=file]"); page.locator("#menuPop div", has_text="舊案").first.click(); page.wait_for_timeout(400)
+    if page.is_visible("#modalBack") and "還沒儲存" in page.inner_text("#modalTitle"):
+        page.locator("#modalFoot button", has_text="不儲存").first.click(); page.wait_for_timeout(500)
     nm = ev("()=>PL.S.proj.name")
     assert n >= 1 and "新案" in nm, (n, nm)
     return "存檔 %s；備份 %d 份；另存新案名稱 %s" % (os.path.basename(path), n, nm)
@@ -528,9 +530,13 @@ def _():
 def _():
     p = [f for f in os.listdir(os.path.join(ROOT, "專案"))][0]
     api_path("open_project", os.path.join(ROOT, "專案", p))
-    page.click("[data-act=open]"); page.wait_for_timeout(500)
+    page.click("[data-act=open]"); page.wait_for_timeout(400)
+    asked = page.is_visible("#modalBack") and "還沒儲存" in page.inner_text("#modalTitle")
+    if asked:
+        shot("還沒儲存提醒")
+        page.locator("#modalFoot button", has_text="不儲存").first.click(); page.wait_for_timeout(500)
     nm = ev("()=>PL.S.proj.name")
-    assert nm == "E2E測試案", nm
+    assert asked and nm == "E2E測試案", (asked, nm)
     return nm
 
 
