@@ -462,6 +462,21 @@ def crash_evidence(name):
     except Exception as ex:  # noqa
         log("讀不到 Windows 錯誤紀錄：", ex)
     try:
+        log("程式資料夾：", sorted(os.listdir(WORK)))
+        tmpd = os.path.join(WORK, "更新暫存")
+        if os.path.isdir(tmpd):
+            log("更新暫存：", sorted(os.listdir(tmpd)))
+            for f in glob.glob(os.path.join(tmpd, "*.log")):
+                log(os.path.basename(f), open(f, encoding="utf-8", errors="replace").read()[-1500:])
+        uf = os.path.join(WORK, "更新紀錄.log")
+        if os.path.exists(uf):
+            log("更新紀錄.log：", open(uf, encoding="utf-8", errors="replace").read()[-1500:])
+        rf = os.path.join(WORK, "更新結果.json")
+        if os.path.exists(rf):
+            log("更新結果.json：", open(rf, encoding="utf-8", errors="replace").read())
+    except Exception as ex:  # noqa
+        log("讀不到程式資料夾：", ex)
+    try:
         lg = os.path.join(WORK, "logger.log")
         log("logger.log：", open(lg, encoding="utf-8", errors="replace").read()[-2000:] if os.path.exists(lg) else "（沒有）")
     except Exception as ex:  # noqa
@@ -2624,16 +2639,26 @@ def wait_restarted(old_proc, timeout=120):
     while time.time() - t < timeout:
         for pr in psutil.process_iter(["pid", "exe", "create_time", "ppid"]):
             try:
-                if (pr.info["exe"] or "").lower() == EXE.lower():
-                    par = psutil.Process(pr.info["ppid"]) if pr.info["ppid"] else None
-                    if not par or (par.exe() or "").lower() != EXE.lower():  # 最外層的那個（單一 EXE 有兩層）
-                        newp = pr.info["pid"]
+                if (pr.info["exe"] or "").lower() != EXE.lower():
+                    continue
             except Exception:  # noqa
-                pass
+                continue
+            # 最外層的那個（單一 EXE 有兩層）；開它的換檔小幫手可能已經結束了，找不到父程序也算最外層
+            try:
+                par_exe = (psutil.Process(pr.info["ppid"]).exe() or "").lower() if pr.info["ppid"] else ""
+            except Exception:  # noqa
+                par_exe = ""
+            if par_exe != EXE.lower():
+                newp = pr.info["pid"]
         if newp:
             break
         time.sleep(0.5)
     if not newp:
+        crash_evidence("等新程式")
+        try:
+            log("現在的程序：", [(p.info["pid"], p.info["name"]) for p in psutil.process_iter(["pid", "name"]) if "盤面" in (p.info["name"] or "") or "小幫手" in (p.info["name"] or "")])
+        except Exception:  # noqa
+            pass
         raise RuntimeError("%d 秒內沒看到新程式開起來" % timeout)
     log("新程式開起來了 pid=%s，用了 %.1f 秒" % (newp, time.time() - t))
     APP["proc"] = PsProc(newp)

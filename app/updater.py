@@ -170,11 +170,20 @@ def run_swap(argv):
     exe_dir = os.path.dirname(target)
     prev = os.path.join(exe_dir, PREV_NAME)
     res = {"mode": mode, "from": a.get("--from", ""), "to": a.get("--to", ""), "ok": False, "time": time.strftime("%Y-%m-%d %H:%M:%S")}
+
+    def note(msg):  # 每一步都記在 EXE 旁邊的 更新紀錄.log，出問題時查得到
+        try:
+            with open(os.path.join(exe_dir, "更新紀錄.log"), "a", encoding="utf-8") as f:
+                f.write("%s [%s %s→%s] %s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), mode, res["from"], res["to"], msg))
+        except OSError:
+            pass
+    note("換檔小幫手開始")
     try:
         for k in ("--pid", "--ppid"):
             pid = int(a.get(k, "0") or 0)
             if pid and not _wait_pid(pid):
                 raise RuntimeError("舊的程式 60 秒還沒關掉")
+        note("舊程式已關掉")
         if mode == "update":
             if os.path.exists(prev):
                 _retry(lambda: os.remove(prev))
@@ -194,8 +203,10 @@ def run_swap(argv):
                 raise
             _retry(lambda: os.replace(swap, prev))
         res["ok"] = True
+        note("換檔完成")
     except Exception as ex:  # noqa
         res["error"] = str(ex)
+        note("換檔失敗：%s" % ex)
     try:
         with open(os.path.join(exe_dir, RESULT), "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False)
@@ -204,8 +215,9 @@ def run_swap(argv):
     flags = 0x00000008 | 0x00000200 if os.name == "nt" else 0
     try:
         subprocess.Popen([target], cwd=exe_dir, close_fds=True, creationflags=flags)
-    except Exception:  # noqa
-        pass
+        note("已重開 %s" % os.path.basename(target))
+    except Exception as ex:  # noqa
+        note("重開失敗：%s" % ex)
     return 0
 
 
