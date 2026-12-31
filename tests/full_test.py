@@ -228,8 +228,30 @@ def file_dialog(path, timeout=25, shot=None):
         desk_shot("找不到存檔視窗")
         return None
     title = d.window_text()
+    time.sleep(0.6)  # 視窗剛跳出來時檔名欄還沒準備好
     if shot:
         desk_shot(shot)
+    DONE_DLG[d.handle] = 0
+    for rnd in range(3):
+        _fill_and_ok(d, path)
+        time.sleep(1.0)
+        # 已存在要取代？（另一個小視窗）
+        DONE_DLG[d.handle] = time.time()
+        d2 = wait_dialog(1.5)
+        if d2 and d2.handle != d.handle:
+            click_btn(d2, ["Yes", "是", "是(Y)"]); time.sleep(1.0)
+        try:
+            still = d.exists() and d.is_visible()
+        except Exception:  # noqa
+            still = False
+        if not still:
+            break
+        log("開檔／存檔視窗按了還在，重新填一次（第 %d 次）" % (rnd + 1))
+    DONE_DLG[d.handle] = time.time()
+    return title
+
+
+def _fill_and_ok(d, path):
     # 檔名欄：Windows 開檔／存檔視窗的檔名框是控制項 1148（找不到再用第一個可輸入的欄位）
     eds = [e for e in d.descendants(class_name="Edit") if e.is_visible() and e.is_enabled()]
     fn_ed = [e for e in eds if e.control_id() == 1148] or eds
@@ -261,13 +283,6 @@ def file_dialog(path, timeout=25, shot=None):
             log("存檔視窗還開著，換方法再按一次（第 %d 次）；檔名欄是：%s" % (k + 1, fn_ed[0].window_text()))
             continue
         break
-    DONE_DLG[d.handle] = time.time()
-    time.sleep(1.0)
-    # 已存在要取代？
-    d2 = wait_dialog(3)
-    if d2:
-        click_btn(d2, ["Yes", "是", "是(Y)"])
-    return title
 
 
 def cancel_dialog(timeout=20, shot=None):

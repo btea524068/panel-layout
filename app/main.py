@@ -328,7 +328,7 @@ class Api:
             if self.serve or not self._window:
                 return None
             start = self.store.settings.get("updateDir") or next((d for d in updater.default_folders() if os.path.isdir(d)), "")
-            path = self._dialog("open", directory=start, file_types=("最新版 (最新版.json)", "全部 (*.*)"))
+            path = self._dialog("open", directory=start, file_types=("最新版 (*.json)",))
         if not path:
             return None
         d = path if os.path.isdir(path) else os.path.dirname(path)
