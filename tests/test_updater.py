@@ -72,6 +72,14 @@ try:
     r = updater.after_start(exe_dir)
     T("重開後讀到更新結果並刪掉", r is not None and not os.path.exists(os.path.join(exe_dir, updater.RESULT)))
     T("預設資料夾含 X: 工作\\AI做軟體用\\盤面配置軟體\\更新", any(d.endswith(os.path.join("工作", "AI做軟體用", "盤面配置軟體", "更新")) for d in updater.default_folders()))
+    # 所有開檔／存檔視窗的檔案類型都要符合 pywebview 的格式（「說明 (*.副檔名)」），不然視窗開不出來
+    import re
+    pat = r'^([\w ]+)\((\*(?:\.(?:\w+|\*))*(?:;\*(?:\.(?:\w+|\*))*)*)\)$'
+    src = open(os.path.join(os.path.dirname(updater.__file__), "main.py"), encoding="utf-8").read()
+    fts = re.findall(r'_ask_open\(path, \("([^"]+)"', src) + [f for t in re.findall(r'file_types=\("([^"]+)"(?:, "([^"]+)")?', src) for f in t if f]
+    T("找到檔案類型字串", len(fts) >= 7, fts)
+    badft = [f for f in fts if "%s" not in f and not re.search(pat, f)]
+    T("檔案類型格式都對", not badft, badft)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 print("通過", ok, "失敗", bad)
