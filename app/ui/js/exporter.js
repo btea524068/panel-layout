@@ -1,5 +1,7 @@
 /* 盤面配置軟體：把安裝面轉成繪圖指令（給 PDF、DXF 共用） */
 (function (G) {
+  // 估計文字長度（mm）：英數字約 0.6 字高、中文約 1 字高
+  function textLen(t, h) { let n = 0; for (const c of String(t || '')) n += c.charCodeAt(0) < 0x2E80 ? 0.6 : 1; return n * h; }
   const PL = G.PL = G.PL || {};
   const r1 = PL.r1;
   // opt: { surfaces:[id], clear, base, nameplate, autoDims, holes }
@@ -44,10 +46,17 @@
           // 文字：位號＋型號（字高依零件大小）
           const th = Math.max(2.5, Math.min(12, Math.min(r.w / Math.max(4, (it.tag || '').length) * 1.4, r.h * 0.25)));
           const vert = r.h > r.w * 2.2 && r.w < 40;
-          if (vert) L('text', { x: r.x + r.w / 2 + th * 0.35, y: r.y + r.h - 3, s: it.tag + ' ' + it.p.model, h: Math.min(th, r.w * 0.6), anchor: 'start', rot: 90, layer: '文字' });
-          else {
-            L('text', { x: r.x + r.w / 2, y: r.y + Math.min(r.h / 2, th * 1.3), s: it.tag, h: th, anchor: 'middle', layer: '文字', bold: true });
-            if (r.h > th * 3) L('text', { x: r.x + r.w / 2, y: r.y + th * 2.5, s: it.p.model, h: Math.max(2, th * 0.6), anchor: 'middle', layer: '文字' });
+          // 字不能超出零件框：放不下就縮小字，再放不下就只寫位號
+          if (vert) {
+            const room = r.h - 6; let vh = Math.min(th, r.w * 0.6), vs = it.tag + ' ' + it.p.model;
+            if (textLen(vs, vh) > room) vs = it.tag;
+            if (textLen(vs, vh) > room) vh = Math.max(1.5, room / Math.max(1, textLen(vs, 1)));
+            L('text', { x: r.x + r.w / 2 + vh * 0.35, y: r.y + r.h - 3, s: vs, h: vh, anchor: 'start', rot: 90, layer: '文字' });
+          } else {
+            const room = r.w - 2, th2 = Math.min(th, room / Math.max(1, textLen(it.tag, 1)));
+            L('text', { x: r.x + r.w / 2, y: r.y + Math.min(r.h / 2, th2 * 1.3), s: it.tag, h: th2, anchor: 'middle', layer: '文字', bold: true });
+            const mh = Math.min(Math.max(2, th2 * 0.6), room / Math.max(1, textLen(it.p.model, 1)));
+            if (r.h > th2 * 3 && mh >= 1.2) L('text', { x: r.x + r.w / 2, y: r.y + th2 * 2.5, s: it.p.model, h: mh, anchor: 'middle', layer: '文字' });
           }
         } else if (it.kind === 'dim') {
           L('dim', { x1: it.x1, y1: it.y1, x2: it.x2, y2: it.y2, orient: it.orient || 'a', off: it.off || 0, layer: '尺寸' });

@@ -86,4 +86,13 @@ if (PL.buildDrawing) {
   T('畫面版本＝程式版本', PL.VERSION === mp, [PL.VERSION, mp]); }
 lib.forEach(p => { if (!p.W || !p.H) T('沒有尺寸的要標缺尺寸 ' + p.model, p.status === 'missing'); });
 { const ids = lib.map(p => p.id); T('零件編號都有值而且不重複', ids.every(i => i && /^[A-Za-z0-9]/.test(i)) && new Set(ids).size === ids.length, ids.filter((i, k) => !i || ids.indexOf(i) !== k)); }
+{ // 窄零件的字不能超出零件框
+  const pj = PL.newProject({}), sf = pj.surfaces[0];
+  ['G2R-2-SN DC24(S)＋P2RFZ-08-E', 'K8AK-PH1', 'A9F74216', 'UT 4-HESI (5×20)', 'LC1D09M7'].forEach((m, k) => { const it = PL.makePart(pj, sf, P(m), 100 + k * 60, 300); sf.items.push(it); });
+  const dw = PL.buildDrawing(pj, { surfaces: [sf.id] });
+  const L = (t, h) => { let n = 0; for (const c of String(t || '')) n += c.charCodeAt(0) < 0x2E80 ? 0.6 : 1; return n * h; };
+  const bad = [];
+  sf.items.filter(i => i.kind === 'part').forEach(it => { const r = PL.rect(it); dw.surfaces[0].prims.filter(p => p.k === 'text' && p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h).forEach(p => { const len = L(p.s, p.h); if (p.rot === 90 ? len > r.h + 0.1 : len > r.w + 0.1) bad.push([it.p.model, p.s, Math.round(len), r.w, r.h]); }); });
+  T('窄零件的字都在零件框內', !bad.length, bad);
+}
 console.log('通過', pass, '失敗', fail); process.exit(fail ? 1 : 0);

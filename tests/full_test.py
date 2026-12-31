@@ -31,6 +31,17 @@ def log(*a):
 def check(iid, ok, what, data=None):
     RES[iid]["checks"].append({"ok": bool(ok), "what": what, "data": data, "t": round(time.time() - T0, 1)})
     log(("  ✓ " if ok else "  ✗ ") + iid + " " + what + ("  " + json.dumps(data, ensure_ascii=False, default=str)[:300] if data is not None else ""))
+    # 每一項都要有畫面證據：這項還沒有截圖時，在第一次檢查的當下拍一張
+    if not RES[iid]["shots"] and threading.current_thread() is threading.main_thread():
+        try:
+            pg = APP.get("page")
+            if pg is not None and not pg.is_closed():
+                N[0] += 1
+                fn = "%03d_證據_%s.png" % (N[0], iid)
+                pg.screenshot(path=os.path.join(SHOTS, fn), timeout=5000)
+                RES[iid]["shots"].append(fn)
+        except Exception as ex:  # noqa
+            log("證據截圖失敗", iid, ex)
     return ok
 
 
@@ -2516,7 +2527,10 @@ def report():
         r["狀態"] = st; rows.append(r)
     if gaps:
         ok_all = False
-    json.dump({"全部通過": ok_all, "項目": rows, "沒操作到的按鈕或功能": gaps, "畫面錯誤": CONSOLE, "用時秒": round(time.time() - T0)},
+    noshot = [r["id"] for r in rows if not r["shots"]]
+    if noshot:
+        ok_all = False
+    json.dump({"全部通過": ok_all, "項目": rows, "沒操作到的按鈕或功能": gaps, "沒有截圖的項目": noshot, "畫面錯誤": CONSOLE, "用時秒": round(time.time() - T0)},
               open(os.path.join(OUT, "results.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     cnt = {k: sum(1 for r in rows if r["狀態"] == k) for k in ["通過", "失敗", "未測"]}
     md = ["# 盤面配置軟體 完整功能測試結果", "",
