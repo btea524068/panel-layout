@@ -2704,7 +2704,7 @@ def t_UPD():
     check("V13", "內容不對" in tmsg and APP["proc"].poll() is None and sha(EXE) == h0, "分割檔壞掉：擋下來、程式還在、EXE 沒變", {"提示": tmsg, "還在跑": APP["proc"].poll() is None})
     close_modal()
     # V14 開程式自動檢查：選正常的資料夾後重開
-    msg, dis = upd_pick(good); shot("檢查更新_有新版", ["V16"])
+    upd_open(); msg, dis = upd_pick(good); shot("檢查更新_有新版", ["V16"])
     check("V16", ("有新版 v" + newv) in msg and "測試用的新版" in msg and not dis, "有新版：顯示版本和更新內容，更新鈕可以按", {"訊息": msg[:200]})
     close_modal()
     close_app(answer_ok=True); launch(); time.sleep(3)
