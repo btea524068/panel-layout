@@ -65,7 +65,19 @@ def launch():
         if page:
             break
         if k % 10 == 0:
-            log("等畫面載入，目前頁面：", urls, "程式還在跑：", APP["proc"].poll() is None)
+            try:
+                tl = json.loads(urllib.request.urlopen("http://127.0.0.1:%d/json/list" % PORT, timeout=3).read().decode("utf-8"))
+                turls = [t.get("url") for t in tl]
+            except Exception as ex:  # noqa
+                turls = ["讀不到：%s" % ex]
+            log("等畫面載入，Playwright 看到：", urls, "除錯埠列出：", turls, "程式還在跑：", APP["proc"].poll() is None)
+            # 除錯埠已經有程式畫面、Playwright 還沒看到：重新連一次
+            if any("index.html" in (u or "") for u in turls) and not any("index.html" in u for u in urls):
+                try:
+                    APP["browser"].close()
+                except Exception:  # noqa
+                    pass
+                APP["browser"] = PW.chromium.connect_over_cdp("http://127.0.0.1:%d" % PORT)
         time.sleep(0.5)
     APP["page"] = page
     if not page:
