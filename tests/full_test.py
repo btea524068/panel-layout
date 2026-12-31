@@ -188,10 +188,24 @@ def click_btn(d, names):
     return None
 
 
+def app_top_windows():
+    from pywinauto import Desktop
+    pids = app_pids(); out = []
+    for w in Desktop(backend="win32").windows(visible_only=False):
+        try:
+            if w.process_id() in pids and w.window_text():
+                out.append((w.class_name(), w.window_text(), w.is_visible()))
+        except Exception:  # noqa
+            pass
+    return out
+
+
 def file_dialog(path, timeout=25, shot=None):
-    """在開檔／存檔視窗輸入完整路徑按 Enter；回傳視窗標題"""
+    """在開檔／存檔視窗輸入完整路徑按「存檔／開啟」；回傳視窗標題"""
     d = wait_dialog(timeout)
     if not d:
+        log("找不到開檔／存檔視窗；本程式的視窗：", app_top_windows())
+        desk_shot("找不到存檔視窗")
         return None
     title = d.window_text()
     if shot:
@@ -1001,7 +1015,9 @@ def t_H():
     # H09 狀態列
     P().mouse.move(*mm(123.4, 567.8)); wait(100)
     st = ev("()=>[...document.querySelectorAll('#status span')].map(e=>e.textContent)")
-    cur = st[0]; ok = "123" in cur and "567" in cur and any("縮放" in x for x in st) and any("位號" in x for x in st) and any("已用" in x for x in st)
+    import re as _re
+    cur = st[0]; nums = [float(x) for x in _re.findall(r"-?\d+\.\d", cur)]; tol = 1.5 / ev("()=>PL.curView().z")  # 滑鼠位置以螢幕像素為單位，容許 1.5 個像素
+    ok = len(nums) >= 2 and abs(nums[0] - 123.4) <= tol and abs(nums[1] - 567.8) <= tol and any("縮放" in x for x in st) and any("位號" in x for x in st) and any("已用" in x for x in st)
     sel([a["id"], b["id"]]); st2 = ev("()=>document.getElementById('stSel').textContent")
     check("H09", ok and "2" in st2, "狀態列：游標座標、縮放、位號方式、使用率、選取數、存檔狀態", st + [st2])
     # H10 右鍵
@@ -1044,7 +1060,9 @@ def t_I():
     # I05 間距框邊緣
     ev("()=>{PL.S.proj.settings.snap.clearEdge=true;PL.S.proj.settings.snap.edge=false}")
     ca = ev("(id)=>PL.clearOf(PL.byId(id))", c["id"])
-    e = lib_drop("FR-E840-0170", 300, cr["y"] + cr["h"] + ca["b"] + 90)
+    he = ev("()=>PL.S.lib.find(p=>p.model.indexOf('FR-E840-0170')===0)").get("H")
+    tgt = cr["y"] + cr["h"] + max(ca["b"], 100) + 4  # 拖到散熱框邊附近 4 mm
+    e = lib_drop("FR-E840-0170", 300, tgt + he / 2)
     er = rect(e["id"]); ce = ev("(id)=>PL.clearOf(PL.byId(id))", e["id"])
     check("I05", abs(er["y"] - (cr["y"] + cr["h"] + ca["b"] + ce["t"])) < 0.6 or abs(er["y"] - (cr["y"] + cr["h"] + max(ca["b"], ce["t"]))) < 0.6, "吸到上一顆的散熱框邊", {"間距": round(er["y"] - cr["y"] - cr["h"], 1), "散熱": [ca["b"], ce["t"]]})
     # I06 格點
@@ -2280,49 +2298,93 @@ def t_Z2():
     check("Z02", all(k in COVER for k in keys), "其他快捷鍵在各項測試都實際按過", [k for k in keys if k not in COVER])
 
 
+def click_item(iid, shift=False):
+    c = ev("(id)=>PL.center(PL.byId(id))", iid)
+    if shift:
+        P().keyboard.down("Shift")
+    P().mouse.click(*mm(*c))
+    if shift:
+        P().keyboard.up("Shift")
+    wait(120)
+
+
 def t_Z4():
-    """從頭排一面實際的盤：全程用滑鼠"""
+    """從頭排一面實際的盤（紙箱堆疊機）：全程用滑鼠和鍵盤，照一般人排盤的做法"""
     open_new()
     P().check("#npStd"); P().select_option("#npBoxSel", index=0); P().select_option("#npDoors", "double")
     for c in ["npMain", "npLdoor", "npRdoor", "npRpanel"]:
         P().check("#" + c)
     for c in ["npLside", "npRside", "npLpanel", "npBoxOn"]:
         P().uncheck("#" + c)
-    P().select_option("#npDuct", "4565"); P().check("#npStarter"); P().fill("#npName", "實際排盤：紙箱堆疊機"); P().click("#npOk"); wait(400)
+    P().select_option("#npDuct", "4565"); P().check("#npStarter"); P().fill("#npName", "實際排盤：紙箱堆疊機"); P().fill("#npCust", "大園紙業"); P().click("#npOk"); wait(400)
     tab("主盤"); fit()
     rails = sorted(items("rail"), key=lambda r: r["y"])
-    r0, r1, r2, r3 = [rect(r["id"]) for r in rails[:4]]
-    row = lambda r, x: (r["x"] + x, r["y"] + 17.5)
-    plan = [(r0, ["A9F74363", "A9F74316", "A9F74316", "A9F74316", "A9F74316", "A9F74216", "A9F74216"]),
-            (r1, ["LC1D09M7+LR3D", "LC1D09M7+LR3D", "LC1D09M7+LR3D", "LC1D32M7", "G2R-2-SN", "G2R-2-SN", "G2R-2-SN", "G2R-2-SN"]),
-            (r2, ["FX5U-80MT/ES", "FX5-16EX/ES", "K8AK-PH1", "777301 PNOZ"]),
-            (r3, ["UT 4-HESI", "UT 4-HESI", "DK2.5N", "DK2.5N", "DK2.5N", "DK2.5N"])]
+    ducts = sorted([d for d in items("duct") if d["orient"] == "h"], key=lambda d: d["y"])
     placed = []
-    for r, models in plan:
-        x = 40
+
+    def row(rail, models):
+        r = rect(rail["id"]); x = r["x"] + 15; ids = []
         for m in models:
-            it = lib_drop(m, *row(r, x))
+            w = ev("(m)=>{const p=PL.S.lib.find(q=>q.model.indexOf(m)===0);return p.W*(p.per?10:1)+((p.clear||{}).l||0)+((p.clear||{}).r||0)}", m)
+            it = lib_drop(m, x + w / 2, r["y"] + 17.5)
             if it:
-                placed.append(it["id"]); x = rect(it["id"])["x"] + rect(it["id"])["w"] - r["x"] + 2 + 20
-    for k, m in enumerate(["FR-E840-0170", "FR-E840-0170", "MR-J4-200A"]):
-        it = lib_drop(m, 200 + k * 300, rails[4]["y"] + 120 if len(rails) > 4 else 1500)
+                ids.append(it["id"]); rr = rect(it["id"]); cl = ev("(id)=>PL.clearOf(PL.byId(id))", it["id"])
+                x = rr["x"] + rr["w"] + max(cl["r"], 5) + 8
+        # 選起這一排按「排緊」
+        click_item(ids[0])
+        for k in ids[1:]:
+            click_item(k, shift=True)
+        P().click("#toolbar [data-act=pack]"); wait(200)
+        return ids
+
+    placed += row(rails[0], ["A9F74363", "A9F74316", "A9F74316", "A9F74316", "A9F74316", "A9F74216", "A9F74216"])
+    placed += row(rails[1], ["LC1D09M7+LR3D", "LC1D09M7+LR3D", "LC1D09M7+LR3D", "LC1D32M7", "G2R-2-SN", "G2R-2-SN", "G2R-2-SN", "G2R-2-SN"])
+    placed += row(rails[2], ["FX5U-80MT/ES", "K8AK-PH1", "777301 PNOZ"])
+    placed += row(rails[3], ["UT 4-HESI", "UT 4-HESI", "DK2.5N", "DK2.5N"])
+    # 變頻器、伺服要比較高的空間：把第 6、7 排中間的線槽和兩條 DIN 軌刪掉，併成一大格
+    fit()
+    for iid in [ducts[6]["id"], rails[5]["id"], rails[6]["id"]]:
+        click_item(iid); kb("Delete")
+    top = ducts[5]["y"] + 45; bot = ducts[7]["y"]; cy = (top + bot) / 2
+    x = rect(rails[0]["id"])["x"] + 20
+    for m in ["FR-E840-0170", "FR-E840-0170", "MR-J4-200A"]:
+        w = ev("(m)=>PL.S.lib.find(q=>q.model.indexOf(m)===0).W", m)
+        it = lib_drop(m, x + 10 + w / 2, cy, mods=("Alt",))
+        if it:
+            placed.append(it["id"]); rr = rect(it["id"]); x = rr["x"] + rr["w"] + 10 + 15
+    ev("()=>PL.action('check')"); wait(300)
+    bad_types = ["重疊", "超出", "間距", "離線槽", "散熱", "線槽間距", "深度"]
+    iss_main = ev("()=>PL.S.issues.filter(i=>PL.S.proj.surfaces.find(s=>s.id===i.s).name==='主盤').map(i=>i.type+'：'+i.msg)")
+    shot("實際排盤_主盤", ["Z04"])
+    tab("左門"); fit()
+    for m, x0, y0 in [("GS2110", 330, 450), ("YW1B-M1E10B", 200, 1000), ("YW1B-M1E10B", 280, 1000), ("YW1B-M1E10B", 360, 1000), ("YW1B-V4E02R", 480, 1000)]:
+        it = lib_drop(m, x0, y0)
         if it:
             placed.append(it["id"])
-    ev("()=>PL.action('check')"); wait(200); shot("實際排盤_主盤", ["Z04"])
-    tab("左門"); fit()
-    for m, x, y in [("GS2110", 330, 450), ("YW1B-M1E10B", 200, 1000), ("YW1B-M1E10B", 280, 1000), ("YW1B-M1E10B", 360, 1000), ("YW1B-V4E02R", 480, 1000)]:
-        it = lib_drop(m, x, y); placed.append(it["id"]) if it else None
+    ev("()=>PL.action('check')"); wait(300)
+    iss_door = ev("()=>PL.S.issues.filter(i=>PL.S.proj.surfaces.find(s=>s.id===i.s).name==='左門').map(i=>i.type+'：'+i.msg)")
     shot("實際排盤_左門", ["Z04"])
-    tab("右側板"); fit(); it = lib_drop("KA1238", 200, 300); placed.append(it["id"]) if it else None; shot("實際排盤_右側板", ["Z04"]); tab("主盤")
-    iss = ev("()=>PL.S.issues.map(i=>i.type+'：'+i.msg)")
+    tab("右側板"); fit(); it = lib_drop("KA1238", 200, 300)
+    if it:
+        placed.append(it["id"])
+    shot("實際排盤_右側板", ["Z04"]); tab("主盤"); fit()
+    bad = [x for x in iss_main + iss_door if any(x.startswith(t + "：") for t in bad_types)]
+    check("Z04", len(placed) == 31 and not bad, "照一般做法排一面盤：拖 %d 顆零件、每排用「排緊」、刪線槽併出變頻器的空間；主盤和左門沒有重疊、超出、間距、散熱、深度問題" % len(placed), {"主盤檢查": iss_main, "左門檢查": iss_door})
+    menu("file", "另存新檔"); file_dialog(os.path.join(FILES, "實際排盤.panel.json")); wait(500)
     pdf, _ = export_pdf(os.path.join(FILES, "實際排盤.pdf"), paper="A3", land="auto", scale="margin", paging="segments", pages=["pxLayout", "pxCut", "pxBom", "pxCuts", "pxTitle", "pxDims", "pxHoles"], surfaces=None)
-    dxf, _ = export_dxf(os.path.join(FILES, "實際排盤.dxf"), ver="R2000", split=True, dims=True, clear=False, base=True, np_=True, holes=True)
     pdf_png(pdf["path"], "實際排盤", ["Z04"], tuple(range(pdf["pages"])))
+    txt = "".join(p["text"] for p in pdf_info(pdf["path"]))
+    dxf, _ = export_dxf(os.path.join(FILES, "實際排盤.dxf"), ver="R2000", split=True, dims=True, clear=False, base=True, np_=True, holes=True)
     for f in dxf["files"]:
         if "主盤" in f or "左門" in f:
             dxf_png(f, "實際排盤_" + ("主盤" if "主盤" in f else "左門"), ["Z04"])
-    check("Z04", len(placed) >= 25 and pdf["pages"] >= 5 and len(dxf["files"]) == 4, "用滑鼠排了 %d 顆零件（主盤、雙門、側板），輸出 PDF %d 頁、DXF %d 檔" % (len(placed), pdf["pages"], len(dxf["files"])), {"檢查結果": iss})
-    menu("file", "另存新檔"); file_dialog(os.path.join(FILES, "實際排盤.panel.json")); wait(500)
+    import openpyxl
+    bx = os.path.join(FILES, "實際排盤_零件清單.xlsx"); P().click("[data-bt=parts]"); P().click("#bt-parts [data-act=exportBom]"); file_dialog(bx); time.sleep(2); kill_viewers()
+    rows = list(openpyxl.load_workbook(bx).active.iter_rows(values_only=True))
+    q = sum(int(r[4]) for r in rows[1:] if r and r[3] and r[4])
+    check("Z04", pdf["pages"] >= 5 and len(dxf["files"]) == 4 and "紙箱堆疊機" in txt and "FR-E840" in txt and q == ev("()=>PL.bomRows(PL.S.proj).reduce((a,b)=>a+b.qty,0)"),
+          "這面盤輸出 PDF %d 頁（有配置圖、開孔、零件清單、裁切長度）、DXF %d 檔、零件清單 Excel 數量 %d 都對得上" % (pdf["pages"], len(dxf["files"]), q), pdf["titles"])
+    P().click("[data-bt=issues]")
 
 
 def t_Z5():

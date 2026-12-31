@@ -136,9 +136,10 @@
     if (mark) {
       // 問題標記蓋在零件上時，照樣可以拖這顆零件；沒拖動只是點一下，就選取並顯示這個問題
       const iss = S.issues[+mark.dataset.issue];
-      const under = S.tool === 'select' ? document.elementsFromPoint(ev.clientX, ev.clientY).map(e => e.closest && e.closest('[data-id]')).find(Boolean) : null;
+      // 量測、標註等工具點到標記時，也當成點到下面的零件
+      const under = document.elementsFromPoint(ev.clientX, ev.clientY).map(e => e.closest && e.closest('[data-id]')).find(Boolean);
       if (!under) { PL.gotoIssue(iss); return; }
-      g = under; markIssue = iss;
+      g = under; markIssue = S.tool === 'select' ? iss : null;
     }
     const handle = ev.target.getAttribute && ev.target.getAttribute('data-handle');
     if (handle) { const it = PL.byId(ev.target.getAttribute('data-hid')); PL.commit(); drag = { mode: 'handle', it: it, end: handle, r0: PL.rect(it), p0: p }; return; }
