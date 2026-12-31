@@ -76,5 +76,5 @@
   PL.DEFAULT_SNAP = { rail: true, duct: true, edge: true, clearEdge: true, grid: false, gridSize: 5 };
   PL.DEFAULT_SHOW = { clear: true, gaps: true, issues: true, base: true, nameplate: true, cutout: true, ghost: false, holes: false };
   PL.SURFACE_KINDS = { plate: '背板', door: '門板', side: '側板', box: '操作箱' };
-  PL.VERSION = '1.0.1';
+  PL.VERSION = '1.0.2';
 })(typeof window !== 'undefined' ? window : globalThis);

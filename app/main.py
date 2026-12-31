@@ -10,10 +10,12 @@ import sys
 import threading
 import traceback
 import webbrowser
+
+import updater
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
 APP_NAME = "盤面配置軟體"
-APP_VERSION = "1.0.1"
+APP_VERSION = "1.0.2"
 
 
 def app_dir():
@@ -129,10 +131,16 @@ class Api:
         return True
 
     def init(self):
+        upd = None
+        if self._exe() and not self.serve:
+            upd = updater.after_start(os.path.dirname(self._exe()))
+            if upd and upd.get("ok"):
+                self.store.settings["prevVersion"] = upd.get("from", "")
+                self.store._save_json(self.store.settings_path, self.store.settings)
         lib = self.store.library()
         from pdfout import register_font
         return {"version": APP_VERSION, "library": lib["parts"], "macros": lib.get("macros", []), "settings": self.store.settings,
-                "libPath": self.store.lib_path, "dataDir": self.store.root, "font": register_font() or "", "serve": self.serve}
+                "libPath": self.store.lib_path, "dataDir": self.store.root, "font": register_font() or "", "serve": self.serve, "updated": upd}
 
     def save_library(self, parts, macros=None, deleted=None):
         d = self.store._load_json(self.store.lib_path, {"parts": []})
@@ -148,8 +156,9 @@ class Api:
     def save_settings(self, settings):
         new = dict(settings or {})
         # 零件庫位置是 Python 這邊管的，畫面送來的設定沒有就保留原本的
-        if "libDir" not in new and self.store.settings.get("libDir"):
-            new["libDir"] = self.store.settings["libDir"]
+        for k in ("libDir", "updateDir", "prevVersion"):
+            if k not in new and self.store.settings.get(k):
+                new[k] = self.store.settings[k]
         self.store.settings = new
         self.store._save_json(self.store.settings_path, self.store.settings)
         return {"ok": True}
@@ -289,6 +298,82 @@ class Api:
         return d
 
 
+    # ---------- 檢查更新（從雲端 X: 槽的「更新」資料夾） ----------
+    def _exe(self):
+        return sys.executable if getattr(sys, "frozen", False) else None
+
+    def _prev_exe(self):
+        exe = self._exe()
+        p = os.path.join(os.path.dirname(exe), updater.PREV_NAME) if exe else None
+        return p if p and os.path.isfile(p) else None
+
+    def update_info(self):
+        st = self.store.settings
+        folder = updater.find_folder(st.get("updateDir"))
+        return {"current": APP_VERSION, "folder": folder, "auto": st.get("updateAuto", True), "canUpdate": bool(self._exe()) and not self.serve,
+                "prev": st.get("prevVersion") if self._prev_exe() else None, "defaults": updater.default_folders()}
+
+    def check_update(self, folder=None):
+        st = self.store.settings
+        folder = folder or updater.find_folder(st.get("updateDir"))
+        r = updater.check(folder, APP_VERSION)
+        if r["state"] in ("newer", "latest", "syncing") and folder != st.get("updateDir"):
+            st["updateDir"] = folder
+            self.store._save_json(self.store.settings_path, st)
+        return r
+
+    def pick_update_folder(self, path=None):
+        """選雲端「更新」資料夾：在開檔視窗選裡面的 最新版.json"""
+        if path is None:
+            if self.serve or not self._window:
+                return None
+            start = self.store.settings.get("updateDir") or next((d for d in updater.default_folders() if os.path.isdir(d)), "")
+            path = self._dialog("open", directory=start, file_types=("最新版 (最新版.json)", "全部 (*.*)"))
+        if not path:
+            return None
+        d = path if os.path.isdir(path) else os.path.dirname(path)
+        self.store.settings["updateDir"] = d
+        self.store._save_json(self.store.settings_path, self.store.settings)
+        return {"folder": d, "check": updater.check(d, APP_VERSION)}
+
+    def set_update_auto(self, on):
+        self.store.settings["updateAuto"] = bool(on)
+        self.store._save_json(self.store.settings_path, self.store.settings)
+        return True
+
+    def _quit_soon(self):
+        def go():
+            import time
+            time.sleep(0.8)
+            os._exit(0)
+        threading.Thread(target=go, daemon=True).start()
+
+    def apply_update(self):
+        exe = self._exe()
+        if not exe or self.serve:
+            return {"ok": False, "error": "只有直接點開的 EXE 才能更新"}
+        folder = updater.find_folder(self.store.settings.get("updateDir"))
+        r = updater.check(folder, APP_VERSION)
+        if r["state"] != "newer":
+            return {"ok": False, "error": "現在不能更新", "check": r}
+        new_exe, ver = updater.prepare(folder, os.path.dirname(exe))
+        updater.start_swap(exe, new_exe, "update", os.getpid(), APP_VERSION, ver, os.getppid())
+        log("開始更新 v%s → v%s" % (APP_VERSION, ver))
+        self._quit_soon()
+        return {"ok": True, "version": ver}
+
+    def rollback(self):
+        exe = self._exe()
+        prev = self._prev_exe()
+        if not exe or self.serve or not prev:
+            return {"ok": False, "error": "沒有上一版可以回去"}
+        to = self.store.settings.get("prevVersion", "")
+        updater.start_swap(exe, prev, "rollback", os.getpid(), APP_VERSION, to, os.getppid())
+        log("回到上一版 v%s → v%s" % (APP_VERSION, to))
+        self._quit_soon()
+        return {"ok": True, "version": to}
+
+
 # ---------- 瀏覽器模式（沒有 WebView2 或測試用） ----------
 def make_handler(api, ui_dir):
     class H(SimpleHTTPRequestHandler):
@@ -410,6 +495,12 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--swap" in sys.argv:  # 換檔小幫手：等舊程式關掉後換 EXE、重開
+        try:
+            updater.run_swap(sys.argv)
+        except Exception:  # noqa
+            log("換檔失敗：\n" + traceback.format_exc())
+        os._exit(0)
     try:
         code = main()
     except Exception:  # noqa

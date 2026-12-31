@@ -62,3 +62,9 @@ table.t th{background:#f0f3f7;position:sticky;top:0}
 .lib-table-wrap{max-height:60vh;overflow:auto;border:1px solid #e3e7ee}
 .prev{background:#f7f8fa;border:1px solid #e3e7ee;display:flex;align-items:center;justify-content:center}
 canvas{display:block}
+
+#stUpd{margin-left:auto;color:#fff;background:#1f6feb;padding:0 8px;border-radius:3px;text-decoration:none;cursor:pointer}
+#stUpd.hidden{display:none}
+.updBox{border:1px solid #d5dbe3;border-radius:4px;padding:8px 10px;margin:8px 0;background:#f7f9fb}
+.updBox ul{margin:4px 0 0 18px;padding:0}
+.updOk{color:#1a7f37}.updWarn{color:#b35900}.updErr{color:#c62828}

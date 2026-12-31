@@ -65,6 +65,10 @@ def launch():
             urllib.request.urlopen("http://127.0.0.1:%d/json/version" % PORT, timeout=2).read(); break
         except Exception:  # noqa
             time.sleep(1)
+    return attach()
+
+
+def attach():
     APP["browser"] = PW.chromium.connect_over_cdp("http://127.0.0.1:%d" % PORT)
     page = None; urls = []
     for k in range(180):
@@ -705,6 +709,8 @@ def t_B():
     check("X03", any("匯出" in e for e in ex), "檔案總管開出「匯出」資料夾", ex); close_explorers()
     cover("act:exportPdf", "act:exportDxf", "act:exportBom", "act:exportTags", "act:openExport", "api:open_folder")
     # ---- 說明 ----
+    menu("help", "檢查更新"); wait(600); tt = modal_title()
+    check("B08", tt == "檢查更新", "說明 ▸ 檢查更新", tt); close_modal()
     menu("help", "快捷鍵"); t = P().inner_text("#modalBody") if modal_open() else ""
     check("B08", "Ctrl+Z" in t and "Delete" in t, "說明 ▸ 快捷鍵", t[:120]); check("Z01", "Ctrl+Z" in t, "快捷鍵視窗內容", t[:200]); shot("快捷鍵視窗", ["Z01"]); close_modal()
     menu("help", "關於"); t = P().inner_text("#modalBody") if modal_open() else ""
@@ -2538,8 +2544,194 @@ def ids_of(fn):
     return out
 
 
+# =====================================================================
+#  V09～V18 檢查更新：真的換一支新版 EXE 再回到上一版
+# =====================================================================
+UPD_EXE = os.environ.get("UPD_EXE", "")  # CI 另外做的「新版」EXE（版本號較新）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app"))
+
+
+class PsProc:
+    """更新後的新程式不是測試開的，用 psutil 包成跟 subprocess 一樣的用法"""
+    def __init__(self, pid):
+        import psutil
+        self.pid = pid; self._p = psutil.Process(pid); self.returncode = None
+
+    def poll(self):
+        import psutil
+        try:
+            if self._p.is_running() and self._p.status() != psutil.STATUS_ZOMBIE:
+                return None
+        except psutil.NoSuchProcess:
+            pass
+        self.returncode = 0
+        return 0
+
+
+def sha(p):
+    import hashlib
+    return hashlib.sha256(open(p, "rb").read()).hexdigest() if os.path.exists(p) else None
+
+
+def wait_restarted(old_proc, timeout=120):
+    """等舊程式結束、換檔小幫手把新的 EXE 開起來，再接上新的畫面"""
+    import psutil
+    t = time.time()
+    while time.time() - t < 40 and old_proc.poll() is None:
+        time.sleep(0.5)
+    log("舊程式結束了：", old_proc.poll() is not None, "用了 %.1f 秒" % (time.time() - t))
+    try:
+        APP["browser"].close()
+    except Exception:  # noqa
+        pass
+    APP["page"] = None
+    newp = None
+    while time.time() - t < timeout:
+        for pr in psutil.process_iter(["pid", "exe", "create_time", "ppid"]):
+            try:
+                if (pr.info["exe"] or "").lower() == EXE.lower():
+                    par = psutil.Process(pr.info["ppid"]) if pr.info["ppid"] else None
+                    if not par or (par.exe() or "").lower() != EXE.lower():  # 最外層的那個（單一 EXE 有兩層）
+                        newp = pr.info["pid"]
+            except Exception:  # noqa
+                pass
+        if newp:
+            break
+        time.sleep(0.5)
+    if not newp:
+        raise RuntimeError("%d 秒內沒看到新程式開起來" % timeout)
+    log("新程式開起來了 pid=%s，用了 %.1f 秒" % (newp, time.time() - t))
+    APP["proc"] = PsProc(newp)
+    for _ in range(120):
+        try:
+            urllib.request.urlopen("http://127.0.0.1:%d/json/version" % PORT, timeout=2).read(); break
+        except Exception:  # noqa
+            time.sleep(1)
+    attach()
+    return time.time() - t
+
+
+def upd_folder(name, version, exe, notes, mutate=None):
+    import updater
+    d = os.path.join(OUT, "更新測試", name)
+    shutil.rmtree(d, ignore_errors=True)
+    updater.make_package(exe, version, d, notes)
+    if mutate:
+        mutate(d)
+    return d
+
+
+def upd_open():
+    menu("help", "檢查更新"); P().wait_for_function("()=>{const m=document.getElementById('updMsg');return m&&!/檢查中/.test(m.textContent)}", timeout=15000); wait(200)
+    return P().inner_text("#updBody")
+
+
+def upd_pick(folder, shot_name=None):
+    P().click("#updPick"); file_dialog(os.path.join(folder, "最新版.json"), shot=shot_name); wait(800)
+    P().wait_for_function("()=>{const m=document.getElementById('updMsg');return m&&!/檢查中/.test(m.textContent)}", timeout=15000)
+    return P().inner_text("#updMsg"), P().is_disabled("#updGo")
+
+
+def t_UPD():
+    import updater
+    cur = ev("()=>PL.S.version")
+    if not UPD_EXE or not os.path.exists(UPD_EXE):
+        for i in ["V09", "V10", "V11", "V12", "V13", "V14", "V15", "V16", "V17", "V18"]:
+            check(i, False, "沒有新版 EXE 可以測更新（UPD_EXE）")
+        return
+    newv = os.environ.get("UPD_VERSION", "9.9.9")
+    # V09 打開檢查更新（測試電腦沒有 X: 槽）
+    body = upd_open(); shot("檢查更新_找不到資料夾", ["V09"])
+    check("V09", ("v" + cur) in body and "選更新資料夾" in body, "顯示目前版本 v%s，找不到資料夾時說明要選哪裡" % cur, body[:200])
+    # 準備 4 種更新資料夾
+    same = upd_folder("同版本", cur, EXE, ["同版本"])
+    sync = upd_folder("同步中", newv, UPD_EXE, ["新功能"], lambda d: os.remove(os.path.join(d, sorted(f for f in os.listdir(d) if ".part" in f)[1])))
+
+    def corrupt(d):
+        f = os.path.join(d, sorted(x for x in os.listdir(d) if ".part" in x)[0]); b = bytearray(open(f, "rb").read()); b[5000] ^= 0xFF; open(f, "wb").write(bytes(b))
+    broken = upd_folder("壞掉", newv, UPD_EXE, ["新功能"], corrupt)
+    good = upd_folder("正常", newv, UPD_EXE, ["測試用的新版", "這版改了檢查更新"])
+    # V11 同版本
+    msg, dis = upd_pick(same, "選更新資料夾開檔視窗"); shot("檢查更新_已是最新", ["V11"])
+    check("V11", "已經是最新版" in msg and dis, "同版本：已是最新版、更新鈕不能按", {"訊息": msg, "更新鈕停用": dis})
+    st = json.load(open(os.path.join(WORK, "設定.json"), encoding="utf-8"))
+    check("V10", st.get("updateDir") == same, "用開檔視窗選 最新版.json，資料夾記進設定", st.get("updateDir"))
+    # V12 同步中
+    msg, dis = upd_pick(sync); shot("檢查更新_還在同步", ["V12"])
+    check("V12", "還在同步" in msg and dis, "少一個分割檔：顯示還在同步、更新鈕不能按", {"訊息": msg, "更新鈕停用": dis})
+    # V13 壞掉
+    h0 = sha(EXE)
+    msg, dis = upd_pick(broken)
+    P().click("#updGo"); wait(400)
+    if modal_title() == "還沒儲存":
+        foot("不儲存")
+    P().wait_for_function("()=>!document.getElementById('toast').classList.contains('hidden')", timeout=30000); tmsg = toast(); shot("檢查更新_檔案壞掉", ["V13"]); time.sleep(3)
+    check("V13", "內容不對" in tmsg and APP["proc"].poll() is None and sha(EXE) == h0, "分割檔壞掉：擋下來、程式還在、EXE 沒變", {"提示": tmsg, "還在跑": APP["proc"].poll() is None})
+    close_modal()
+    # V14 開程式自動檢查：選正常的資料夾後重開
+    msg, dis = upd_pick(good); shot("檢查更新_有新版", ["V16"])
+    check("V16", ("有新版 v" + newv) in msg and "測試用的新版" in msg and not dis, "有新版：顯示版本和更新內容，更新鈕可以按", {"訊息": msg[:200]})
+    close_modal()
+    close_app(answer_ok=True); launch(); time.sleep(3)
+    vis = P().is_visible("#stUpd"); bt = P().inner_text("#stUpd") if vis else ""; shot("狀態列有新版提示", ["V14"])
+    st = json.load(open(os.path.join(WORK, "設定.json"), encoding="utf-8"))
+    check("V10", st.get("updateDir") == good, "重開程式後還記得更新資料夾", st.get("updateDir"))
+    P().click("#stUpd"); wait(1500); t1 = modal_title()
+    check("V14", vis and newv in bt and t1 == "檢查更新", "開程式自動檢查：狀態列提示有新版，點了開更新視窗", {"狀態列": bt, "點了": t1})
+    P().uncheck("#updAuto"); wait(300); close_modal()
+    close_app(answer_ok=True); launch(); time.sleep(3)
+    vis2 = P().is_visible("#stUpd")
+    check("V14", not vis2, "關掉自動檢查後重開就不提示", vis2)
+    upd_open(); P().check("#updAuto"); wait(300)
+    # V15 有沒存的變更
+    close_modal(); lib_drop("LC1D09M7", 500, 400); wait(200)
+    upd_open(); P().wait_for_function("()=>!document.getElementById('updGo').disabled", timeout=15000)
+    P().click("#updGo"); wait(500); t2 = modal_title(); shot("更新前問要不要存", ["V15"])
+    foot("取消"); wait(800); t3 = modal_title()
+    check("V15", t2 == "還沒儲存" and t3 == "檢查更新" and APP["proc"].poll() is None, "有沒存的變更先問，按取消就不更新", {"先問": t2, "取消後": t3})
+    # V16 真的更新
+    lib0, prj0 = sha(os.path.join(WORK, "零件庫", "零件庫.json")), sorted(os.listdir(os.path.join(WORK, "專案")))
+    bk0 = len(glob.glob(os.path.join(WORK, "備份", "*")))
+    old_h, new_h = sha(EXE), sha(UPD_EXE); oldp = APP["proc"]; t_click = time.time()
+    P().wait_for_function("()=>!document.getElementById('updGo').disabled", timeout=15000)
+    P().click("#updGo"); wait(500)
+    if modal_title() == "還沒儲存":
+        foot("不儲存")
+    desk_shot("更新中")
+    secs = wait_restarted(oldp)
+    time.sleep(2)
+    title = app_windows()[0].window_text() if app_windows() else ""
+    t4 = modal_title(); body4 = P().inner_text("#modalBody") if modal_open() else ""
+    fn = desk_shot("更新後重開"); RES["V16"]["shots"].append(fn); shot("更新後的說明", ["V16"])
+    check("V16", ("v" + newv) in title and ev("()=>PL.S.version") == newv and ("已更新到 v" + newv) in (t4 or ""), "更新並重開：%.0f 秒後新版開起來，標題是 v%s，跳出已更新說明" % (secs, newv), {"標題": title, "說明": body4[:120]})
+    for _ in range(30):
+        if not os.path.exists(os.path.join(WORK, "更新暫存")):
+            break
+        time.sleep(1)
+    st = json.load(open(os.path.join(WORK, "設定.json"), encoding="utf-8"))
+    res = {"EXE 是新版": sha(EXE) == new_h, "上一版是舊的": sha(os.path.join(WORK, updater.PREV_NAME)) == old_h, "零件庫沒變": sha(os.path.join(WORK, "零件庫", "零件庫.json")) == lib0,
+           "專案檔沒變": sorted(os.listdir(os.path.join(WORK, "專案"))) == prj0, "更新前有自動備份": any(os.path.getmtime(f) >= t_click - 2 for f in glob.glob(os.path.join(WORK, "備份", "*"))),
+           "設定還在": st.get("updateDir") == good and st.get("prevVersion") == cur, "暫存清掉": not os.path.exists(os.path.join(WORK, "更新暫存"))}
+    check("V17", all(res.values()), "更新後資料都在、舊版留成上一版、暫存清掉", res)
+    close_modal()
+    # V18 回到上一版
+    upd_open(); body = P().inner_text("#updBody"); shot("檢查更新_有上一版", ["V18"])
+    has_back = P().is_visible("#updBack")
+    oldp = APP["proc"]
+    P().click("#updBack"); wait(400); P().click("#rbOk"); desk_shot("回上一版中")
+    secs = wait_restarted(oldp); time.sleep(2)
+    title = app_windows()[0].window_text() if app_windows() else ""; t5 = modal_title()
+    shot("回到上一版後", ["V18"])
+    check("V18", has_back and ("上一版：v" + cur) in body and ("v" + cur) in title and ev("()=>PL.S.version") == cur and ("已回到 v" + cur) in (t5 or "") and sha(EXE) == old_h and sha(os.path.join(WORK, updater.PREV_NAME)) == new_h,
+          "回到上一版：%.0f 秒後換回 v%s" % (secs, cur), {"標題": title, "說明": t5})
+    close_modal()
+    r = ev("()=>PL.api('check_update')")
+    check("V18", r.get("state") == "newer" and r.get("version") == newv, "回上一版後還檢查得到新版，可以再更新", r.get("state"))
+    cover("api:update_info", "api:check_update", "api:pick_update_folder", "api:set_update_auto", "api:apply_update", "api:rollback", "act:update")
+
+
 ORDER = [t_A1, t_A4, t_B, t_C, t_D, t_E, t_E05, t_F, t_G, t_H, t_I, t_J, t_K, t_L, t_M, t_N, t_O, t_P, t_Q, t_R, t_S, t_T, t_U,
-         t_V, t_W, t_X, t_Y6, t_Y, t_Y7, t_Z2, t_Z4, t_restart, t_A9, t_A6, t_Z3]
+         t_V, t_W, t_X, t_Y6, t_Y, t_Y7, t_Z2, t_Z4, t_restart, t_A9, t_UPD, t_A6, t_Z3]
 
 
 def main():

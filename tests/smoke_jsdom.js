@@ -84,6 +84,17 @@ const mm2px = (x, y) => { const v = PL().curView(); return { clientX: v.x + x * 
   T('3d (no canvas ctx in jsdom)', true);
   // 下方面板
   ['parts', 'cuts', 'space', 'issues'].forEach(k => { click('[data-bt=' + k + ']'); T('bottom ' + k, d.getElementById('bt-' + k).innerHTML.length > 20); });
+  // 檢查更新：選單、對話框、選資料夾後顯示有新版（瀏覽器模式不能真的更新，按鈕要是灰的）
+  if (process.env.UPD_DIR) {
+    await PL().action('update'); await sleep(300);
+    T('update dialog', d.getElementById('modalTitle').textContent === '檢查更新' && /目前版本/.test(d.getElementById('updBody').textContent), d.getElementById('updBody').textContent.slice(0, 120));
+    const x = await PL().api('pick_update_folder', process.env.UPD_DIR); T('pick update folder newer', x && x.check.state === 'newer' && x.check.version === '9.9.9', x && x.check);
+    click('#updRe'); await sleep(400);
+    T('update msg newer', /有新版 v9\.9\.9/.test(d.getElementById('updMsg').textContent), d.getElementById('updMsg').textContent);
+    T('update button disabled in browser mode', d.getElementById('updGo').disabled === true);
+    PL().setUpdBadge(x.check); T('status badge', !d.getElementById('stUpd').classList.contains('hidden') && /9\.9\.9/.test(d.getElementById('stUpd').textContent));
+    PL().closeModal();
+  }
   T('no js errors', errors.length === 0, errors.slice(0, 5));
   console.log('通過', pass, '失敗', fail);
   process.exit(fail ? 1 : 0);

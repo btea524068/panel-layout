@@ -234,7 +234,7 @@
     lib: [['新建零件…', 'partNew'], ['零件庫管理…', 'libManage'], ['匯入料單（待放零件）…', 'bomImport'], ['把選取的存成組合…', 'macroSave']],
     check: [['立即檢查', 'check'], ['檢查設定…', 'checkSettings'], ['量測工具', 'tool:measure']],
     out: [['輸出 PDF…', 'exportPdf'], ['輸出 DXF…', 'exportDxf'], ['零件清單 Excel…', 'exportBom'], ['位號標籤 CSV…', 'exportTags'], ['-'], ['開啟匯出資料夾', 'openExport']],
-    help: [['快捷鍵', 'keys'], ['關於', 'about']]
+    help: [['檢查更新', 'update'], ['快捷鍵', 'keys'], ['關於', 'about']]
   };
   PL.bindMenus = function () {
     const pop = $('menuPop');

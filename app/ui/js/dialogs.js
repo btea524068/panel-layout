@@ -310,6 +310,73 @@
     PL.modal('快捷鍵', '<table class="t"><tbody>' + [['V', '選取'], ['H 或按住空白鍵', '平移'], ['滑鼠滾輪', '縮放'], ['F', '全圖'], ['M', '量測'], ['D', '標註尺寸'], ['R', '旋轉 90°'], ['方向鍵', '移動 1 mm（Shift 10 mm）'], ['Delete', '刪除'], ['Ctrl+C / Ctrl+V / Ctrl+D', '複製／貼上／原地複製'], ['Ctrl+Z / Ctrl+Y', '復原／重做'], ['Ctrl+S', '儲存'], ['拖曳時按住 Alt', '暫時不吸附'], ['由左往右框選', '框住才選；由右往左碰到就選']].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('') + '</tbody></table>', [{ label: '關閉' }], 520);
   };
   PL.openAbout = function () { PL.modal('關於', '<div>盤面配置軟體 v' + esc(S.version) + '</div><div class="small muted">資料夾：' + esc(S.dataDir || '') + '</div><div class="small muted">PDF 字型：' + esc(S.font || '找不到中文字型') + '</div>', [{ label: '關閉' }], 460); };
+
+  // ---------- 檢查更新（雲端 X: 槽的「更新」資料夾） ----------
+  function updMsg(r) {
+    if (!r) return '';
+    const notes = (r.notes || []).length ? '<ul>' + r.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '';
+    switch (r.state) {
+      case 'no_folder': return '<div class="updErr">找不到更新資料夾。請按「選更新資料夾」，選雲端「盤面配置軟體\\更新」裡的 最新版.json。</div>';
+      case 'no_manifest': return '<div class="updErr">這個資料夾裡沒有 最新版.json，請確認選的是雲端「盤面配置軟體\\更新」資料夾。</div>';
+      case 'bad': return '<div class="updErr">' + esc(r.reason || '更新檔讀不了') + '</div>';
+      case 'latest': return '<div class="updOk">已經是最新版 v' + esc(r.current) + '（雲端上是 v' + esc(r.version) + '）。</div>';
+      case 'syncing': return '<div class="updWarn">雲端有新版 v' + esc(r.version) + '，但 X: 槽還在同步（' + r.ready + '／' + r.total + ' 個檔好了）。等同步完再按「重新檢查」。</div>' + notes;
+      case 'newer': return '<div class="updOk"><b>有新版 v' + esc(r.version) + '</b>（' + esc(r.date || '') + '，' + (r.size / 1048576).toFixed(1) + ' MB）</div>' + notes + '<div class="small muted">按「更新並重開」會先處理還沒儲存的專案，再關掉程式換成新版、自動重開。零件庫、專案、匯出、備份、設定都不會動到。</div>';
+    }
+    return '';
+  }
+  PL.setUpdBadge = function (r) {
+    const b = $('stUpd'); if (!b) return;
+    if (r && r.state === 'newer') { b.textContent = '有新版 v' + r.version + '，按這裡更新'; b.classList.remove('hidden'); b.onclick = e => { e.preventDefault(); PL.openUpdate(); }; }
+    else b.classList.add('hidden');
+  };
+  PL.checkUpdateQuiet = async function () {
+    try { const r = await PL.api('check_update'); S.updCheck = r; PL.setUpdBadge(r); } catch (e) { /* 沒有 X: 槽就算了 */ }
+  };
+  PL.openUpdate = async function () {
+    let info = {}; try { info = await PL.api('update_info'); } catch (e) { info = { current: S.version }; }
+    let r = null;
+    const draw = () => {
+      const body = $('updBody'); if (!body) return;
+      body.innerHTML = '<div>目前版本：<b>v' + esc(info.current || S.version) + '</b>' + (info.prev ? '　上一版：v' + esc(info.prev) : '') + '</div>' +
+        '<div class="small" style="margin-top:4px">更新資料夾：<span id="updFolder">' + esc((r && r.folder) || info.folder || '（還沒設定）') + '</span></div>' +
+        '<div class="updBox" id="updMsg">' + (r ? updMsg(r) : '檢查中…') + '</div>' +
+        '<label class="ck"><input type="checkbox" id="updAuto"' + (info.auto !== false ? ' checked' : '') + '>開程式時自動檢查（有新版會在下面狀態列提示）</label>' +
+        (info.canUpdate === false ? '<div class="small updWarn">現在不是用 EXE 開的，只能檢查，不能更新。</div>' : '');
+      $('updAuto').onchange = e => { PL.api('set_update_auto', e.target.checked); S.app.updateAuto = e.target.checked; };
+      const go = $('updGo'); if (go) go.disabled = !(r && r.state === 'newer') || info.canUpdate === false;
+    };
+    const recheck = async () => { r = null; draw(); try { r = await PL.api('check_update'); } catch (e) { r = { state: 'bad', reason: e.message || String(e) }; } S.updCheck = r; PL.setUpdBadge(r); draw(); return false; };
+    const pick = async () => { const x = await PL.api('pick_update_folder'); if (x) { info.folder = x.folder; r = x.check; PL.setUpdBadge(r); draw(); } return false; };
+    const apply = async () => {
+      if (!(await PL.okToDiscard())) { PL.openUpdate(); return; }
+      if (S.proj) { try { await PL.api('autosave', S.proj, S.proj.name); } catch (e) { /* 備份失敗也繼續 */ } }
+      PL.modal('更新中', '<div>正在把新版接好、比對檔案…完成後程式會自己關掉，換成新版再開起來（大約 10 秒）。</div>', [], 460);
+      try {
+        const res = await PL.api('apply_update');
+        if (!res || !res.ok) { PL.closeModal(); PL.toast('沒有更新：' + ((res && res.error) || '不明原因'), 6000); return; }
+        S.dirty = false;
+      } catch (e) { PL.closeModal(); PL.toast('更新失敗：' + (e.message || e), 6000); }
+    };
+    const back = async () => {
+      if (!(await PL.okToDiscard())) { PL.openUpdate(); return; }
+      PL.modal('回到上一版', '<div>要換回 v' + esc(info.prev) + ' 嗎？程式會關掉再開起來；之後還能用「檢查更新」再換回新版。</div>', [{ label: '取消' }, { label: '換回上一版', primary: true, id: 'rbOk', act: async () => {
+        const res = await PL.api('rollback'); if (!res || !res.ok) { PL.toast((res && res.error) || '沒辦法回上一版', 5000); return; } S.dirty = false;
+        PL.modal('回到上一版', '<div>程式會自己關掉，換回 v' + esc(info.prev) + ' 再開起來。</div>', [], 420); return false; } }], 460);
+      return false;
+    };
+    const btns = [{ label: '選更新資料夾', id: 'updPick', act: pick }, { label: '重新檢查', id: 'updRe', act: recheck }];
+    if (info.prev && info.canUpdate !== false) btns.push({ label: '回到上一版 v' + info.prev, id: 'updBack', act: back });
+    btns.push({ label: '關閉' }, { label: '更新並重開', primary: true, id: 'updGo', act: () => { apply(); return false; } });
+    PL.modal('檢查更新', '<div id="updBody"></div>', btns, 620);
+    draw(); recheck();
+  };
+  PL.showUpdated = function (u) {
+    if (!u.ok) { PL.modal('更新沒有完成', '<div class="updErr">' + esc(u.error || '換檔失敗') + '</div><div class="small muted">程式還是原本的 v' + esc(S.version) + '，可以再按「說明 → 檢查更新」重試。</div>', [{ label: '關閉' }], 460); return; }
+    const what = u.mode === 'rollback' ? '已回到 v' + S.version : '已更新到 v' + S.version;
+    PL.toast(what + '（從 v' + (u.from || '?') + '）', 5000);
+    PL.modal(what, '<div>' + esc(what) + '，原本的 v' + esc(u.from || '') + ' 留成上一版，要換回去可以按「說明 → 檢查更新 → 回到上一版」。</div><div class="small muted">零件庫、專案、備份、設定都沒有動。</div>', [{ label: '好' }], 480);
+  };
   PL.openView3D = function () {
     PL.modal('3D 預覽（' + PL.curSurface().name + '）', '<div class="row" style="margin-bottom:6px"><span class="small muted">拖曳轉角度、滾輪縮放；只看不改</span><label class="ck"><input type="checkbox" id="v3Duct" checked>線槽、DIN 軌</label><label class="ck"><input type="checkbox" id="v3Door">盤門（半透明）</label></div><canvas id="v3c" width="1000" height="640" style="width:1000px;height:640px;background:#e4e8ee"></canvas>', [{ label: '關閉' }], 1040);
     PL.view3d($('v3c'));

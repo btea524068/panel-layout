@@ -72,7 +72,7 @@
           if (it.orient === 'h') { const l = vd.filter(r => r.x + r.w <= it.x + 1).reduce((m, r) => Math.max(m, r.x + r.w), 0), rr = vd.filter(r => r.x >= it.x + it.len - 1).reduce((m, r) => Math.min(m, r.x), s.W); it.x = PL.r1(l); it.len = PL.r1(rr - l); }
           else { const t = vd.filter(r => r.y + r.h <= it.y + 1).reduce((m, r) => Math.max(m, r.y + r.h), 0), b = vd.filter(r => r.y >= it.y + it.len - 1).reduce((m, r) => Math.min(m, r.y), s.H); it.y = PL.r1(t); it.len = PL.r1(b - t); }
           PL.refresh(); break; }
-        case 'keys': PL.openKeys(); break; case 'about': PL.openAbout(); break;
+        case 'keys': PL.openKeys(); break; case 'about': PL.openAbout(); break; case 'update': PL.openUpdate(); break;
       }
     } catch (e) { PL.toast('失敗：' + (e.message || e), 5000); console.error(e); }
   };
@@ -101,6 +101,10 @@
     PL.loadProject(p, null);
     setInterval(() => { if (S.dirty && S.proj) PL.api('autosave', S.proj, S.proj.name).catch(() => {}); }, 5 * 60 * 1000);
     G.PL_READY = true;
+    // 更新完重開：說更新好了，列出這版改了什麼
+    if (info.updated) PL.showUpdated(info.updated);
+    // 開程式時自動看雲端有沒有新版（不跳視窗，只在下面狀態列提示）
+    else if (!info.serve && S.app.updateAuto !== false) setTimeout(() => PL.checkUpdateQuiet(), 1500);
   }
   G.addEventListener('beforeunload', e => { if (S.dirty && !G.pywebview) { e.preventDefault(); e.returnValue = ''; } });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

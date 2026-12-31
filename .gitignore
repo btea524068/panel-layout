@@ -2,3 +2,6 @@ tests/__pycache__/
 build/
 dist/
 *.spec
+dist_new/
+build_ver/
+build_ver_work/
