@@ -404,6 +404,49 @@ def _hang(name, iids):
         LOG.flush(); os._exit(1)
 
 
+def crash_evidence(name):
+    """程式視窗不見時記下：程式的子程序、Windows 應用程式錯誤紀錄、logger.log"""
+    try:
+        import psutil
+        pr = psutil.Process(APP["proc"].pid)
+        log("程式子程序：", [(c.pid, c.name()) for c in pr.children(recursive=True)])
+    except Exception as ex:  # noqa
+        log("讀不到子程序：", ex)
+    try:
+        log("程式視窗：", app_top_windows())
+    except Exception as ex:  # noqa
+        log("讀不到程式視窗：", ex)
+    try:
+        ps = ("Get-WinEvent -FilterHashtable @{LogName='Application'; StartTime=(Get-Date).AddMinutes(-5)} -ErrorAction SilentlyContinue | "
+              "Where-Object { $_.Level -le 2 } | Select-Object -First 8 | ForEach-Object { $_.TimeCreated.ToString('HH:mm:ss') + ' ' + $_.ProviderName + ' ' + ($_.Message -replace '\\s+',' ').Substring(0, [Math]::Min(600, $_.Message.Length)) }")
+        out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60, encoding="utf-8", errors="replace").stdout
+        log("Windows 應用程式錯誤紀錄：\n" + (out.strip() or "（沒有）"))
+    except Exception as ex:  # noqa
+        log("讀不到 Windows 錯誤紀錄：", ex)
+    try:
+        lg = os.path.join(WORK, "logger.log")
+        log("logger.log：", open(lg, encoding="utf-8", errors="replace").read()[-2000:] if os.path.exists(lg) else "（沒有）")
+    except Exception as ex:  # noqa
+        log("讀不到 logger.log：", ex)
+
+
+def relaunch():
+    try:
+        import psutil
+        pr = psutil.Process(APP["proc"].pid)
+        for c in pr.children(recursive=True):
+            c.kill()
+        pr.kill()
+    except Exception as ex:  # noqa
+        log("結束程式失敗：", ex)
+    time.sleep(2)
+    try:
+        launch(); APP["t0"] = APP.get("t0") or time.time()
+        log("已重開程式：", bool(APP["page"]))
+    except Exception as ex:  # noqa
+        log("重開程式失敗：", ex)
+
+
 def run(name, iids, fn):
     CUR["step"] = name
     e0 = len(CONSOLE)
@@ -448,9 +491,22 @@ def run(name, iids, fn):
                 APP["page"].set_default_timeout(8000); APP["page"].set_viewport_size({"width": 1600, "height": 900})
         except Exception as ex:  # noqa
             log("重新接上失敗：", ex)
+        if not APP["page"]:
+            # 視窗不見了：留下 Windows 的錯誤紀錄當證據，再像使用者一樣重開程式繼續測
+            crash_evidence(name)
+            for i in iids:
+                check(i, False, "程式視窗在這一步不見了（已重開程式繼續測）")
+            relaunch()
     if len(CONSOLE) > e0:
         for i in iids:
             check(i, False, "畫面出現程式錯誤", CONSOLE[e0:])
+    try:  # 測試機沒有 Excel，開 .xlsx 會跳「選擇開啟的應用程式」，關掉免得擋住桌面截圖
+        import psutil
+        for pr in psutil.process_iter(["name"]):
+            if (pr.info["name"] or "").lower() == "openwith.exe":
+                pr.kill(); log("收掉「選擇開啟的應用程式」視窗")
+    except Exception:  # noqa
+        pass
     try:
         for _ in range(3):  # 留下來的 Windows 視窗（開檔、存檔、訊息）先關掉
             d = wait_dialog(0.5)
