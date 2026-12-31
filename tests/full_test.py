@@ -85,6 +85,9 @@ def launch():
         raise RuntimeError("90 秒內找不到程式畫面，頁面：%s" % urls)
     page.on("console", lambda m: m.type == "error" and CONSOLE.append("[%s] %s" % (CUR["step"], m.text)))
     page.on("pageerror", lambda e: CONSOLE.append("[%s] %s" % (CUR["step"], e)))
+    page.on("crash", lambda *_: log("！！程式畫面當掉（renderer crash）", CUR["step"]))
+    page.on("close", lambda *_: log("！！程式畫面被關閉", CUR["step"], "程式還在跑：", APP["proc"].poll() is None))
+    page.on("framenavigated", lambda f: f == page.main_frame and log("畫面換頁：", f.url))
     page.wait_for_function("window.PL_READY===true", timeout=60000)
     page.set_default_timeout(8000)
     page.set_viewport_size({"width": 1600, "height": 900})
@@ -371,6 +374,33 @@ def run(name, iids, fn):
         except Exception:  # noqa
             pass
     dog.cancel()
+    # 畫面被關掉（或當掉）就留證據，然後重新接上，繼續測下一項
+    try:
+        closed = APP["page"] is None or APP["page"].is_closed()
+    except Exception:  # noqa
+        closed = True
+    if closed and APP["proc"] and APP["proc"].poll() is None:
+        fn_ = desk_shot("畫面關掉後_" + name)
+        for i in iids:
+            RES[i]["shots"].append(fn_)
+        try:
+            tl = json.loads(urllib.request.urlopen("http://127.0.0.1:%d/json/list" % PORT, timeout=3).read().decode("utf-8"))
+            log("畫面關掉後除錯埠列出：", [(t.get("type"), t.get("url")) for t in tl])
+        except Exception as ex:  # noqa
+            log("讀不到除錯埠：", ex)
+        try:
+            APP["browser"].close()
+        except Exception:  # noqa
+            pass
+        try:
+            APP["browser"] = PW.chromium.connect_over_cdp("http://127.0.0.1:%d" % PORT)
+            pg = [p for c in APP["browser"].contexts for p in c.pages if "index.html" in p.url]
+            APP["page"] = pg[0] if pg else None
+            log("重新接上程式畫面：", bool(APP["page"]))
+            if APP["page"]:
+                APP["page"].set_default_timeout(8000); APP["page"].set_viewport_size({"width": 1600, "height": 900})
+        except Exception as ex:  # noqa
+            log("重新接上失敗：", ex)
     if len(CONSOLE) > e0:
         for i in iids:
             check(i, False, "畫面出現程式錯誤", CONSOLE[e0:])

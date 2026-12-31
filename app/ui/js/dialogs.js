@@ -34,7 +34,7 @@
     setTimeout(() => { const t = $('askTxt'); if (t) { t.focus(); t.select(); t.onkeydown = e => { if (e.key === 'Enter') { cb(t.value); PL.closeModal(); } }; } }, 30);
   };
   PL.confirm = function (msg, cb) { PL.modal('確認', '<div>' + esc(msg) + '</div>', [{ label: '取消' }, { label: '確定', primary: true, act: cb }], 420); };
-  const v = id => { const e = $(id); return e ? (e.type === 'checkbox' ? e.checked : e.value) : null; };
+  const v = id => { const e = $(id); return e ? ((e.type === 'checkbox' || e.type === 'radio') ? e.checked : e.value) : null; };
   const nv = id => +v(id);
   function fld(label, html) { return '<label class="f"><span>' + label + '</span>' + html + '</label>'; }
   function inp(id, val, w, type) { return '<input type="' + (type || 'text') + '" id="' + id + '" value="' + esc(val == null ? '' : val) + '" style="width:' + (w || 160) + 'px">'; }
