@@ -13,7 +13,8 @@ _font_ok = None
 
 FONT_CANDIDATES = [
     (r"C:\Windows\Fonts\msjh.ttc", 0), (r"C:\Windows\Fonts\msjh.ttf", None), (r"C:\Windows\Fonts\mingliu.ttc", 0),
-    (r"C:\Windows\Fonts\kaiu.ttf", None), (r"C:\Windows\Fonts\msyh.ttc", 0),
+    (r"C:\Windows\Fonts\kaiu.ttf", None), (r"C:\Windows\Fonts\msyh.ttc", 0), (r"C:\Windows\Fonts\simsun.ttc", 0),
+    (r"C:\Windows\Fonts\simhei.ttf", None), (r"C:\Windows\Fonts\mingliub.ttc", 0), (r"C:\Windows\Fonts\NotoSansTC-Regular.ttf", None),
     ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0), ("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc", 0),
     ("/System/Library/Fonts/PingFang.ttc", 0),
 ]
@@ -34,12 +35,23 @@ def register_font():
                 return path
             except Exception:  # noqa
                 continue
+    # 電腦上找不到中文字型：用 PDF 內建的繁中字型（不內嵌，看 PDF 的程式會用自己的中文字型顯示）
+    try:
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        pdfmetrics.registerFont(UnicodeCIDFont("MSung-Light"))
+        _font_ok = "PDF 內建繁中字型 MSung-Light"
+        return _font_ok
+    except Exception:  # noqa
+        pass
     _font_ok = False
     return False
 
 
 def font_name():
-    return FONT if register_font() else "Helvetica"
+    f = register_font()
+    if not f:
+        return "Helvetica"
+    return "MSung-Light" if f.startswith("PDF 內建") else FONT
 
 
 LAYER_STYLE = {  # 線色, 線寬 mm

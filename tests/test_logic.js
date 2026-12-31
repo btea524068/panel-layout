@@ -82,4 +82,7 @@ if (PL.buildDrawing) {
   T('segments by ducts', dw.surfaces[0].segments.length >= 1, dw.surfaces[0].segments);
   T('door cutouts', dw.surfaces[1].cutouts.length === 2, dw.surfaces[1].cutouts);
 }
+{ const mp = require('fs').readFileSync(require('path').join(__dirname, '..', 'app', 'main.py'), 'utf8').match(/APP_VERSION = "([^"]+)"/)[1];
+  T('畫面版本＝程式版本', PL.VERSION === mp, [PL.VERSION, mp]); }
+lib.forEach(p => { if (!p.W || !p.H) T('沒有尺寸的要標缺尺寸 ' + p.model, p.status === 'missing'); });
 console.log('通過', pass, '失敗', fail); process.exit(fail ? 1 : 0);

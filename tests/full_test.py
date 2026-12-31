@@ -159,7 +159,12 @@ def file_dialog(path, timeout=25, shot=None):
     eds = [e for e in d.descendants(class_name="Edit") if e.is_visible() and e.is_enabled()]
     eds[0].set_edit_text(path)
     time.sleep(0.3)
-    eds[0].type_keys("{ENTER}")
+    # 按「存檔／開啟」鈕（控制項編號 1）；不用鍵盤，避免要搶前景視窗
+    ok = [b for b in d.descendants(class_name="Button") if b.control_id() == 1]
+    if ok:
+        ok[0].click()
+    else:
+        d.send_message(0x0111, 1, 0)  # WM_COMMAND IDOK
     time.sleep(1.5)
     # 已存在要取代？
     d2 = wait_dialog(3)
@@ -277,6 +282,8 @@ def tab(name):
 def lib_find(model_or_id, by_id=False):
     """搜尋零件庫，回傳清單上那一列"""
     q = model_or_id if not by_id else ev("(id)=>PL.S.lib.find(p=>p.id===id).model", model_or_id)
+    if not P().is_visible("#libSearch"):
+        P().click("[data-lt=lib]"); wait(100)
     P().fill("#libSearch", q); wait(150)
     if by_id:
         return P().locator('.li[data-pid="%s"]' % model_or_id).first
@@ -330,6 +337,19 @@ def run(name, iids, fn):
         for i in iids:
             check(i, False, "畫面出現程式錯誤", CONSOLE[e0:])
     try:
+        for _ in range(3):  # 留下來的 Windows 視窗（開檔、存檔、訊息）先關掉
+            d = wait_dialog(0.5)
+            if not d:
+                break
+            log("收掉留下的視窗：" + d.window_text())
+            if not click_btn(d, ["Cancel", "取消", "No", "否", "OK", "確定"]):
+                d.close()
+            time.sleep(0.8)
+    except Exception:  # noqa
+        pass
+    try:
+        if not P().is_visible("#libSearch"):
+            P().click("[data-lt=lib]")
         P().keyboard.press("Escape"); P().keyboard.press("Escape")
         ev("()=>{PL.closeModal();document.getElementById('menuPop').classList.add('hidden');if(PL.S.tool!=='select')PL.setTool('select')}")
     except Exception:  # noqa
@@ -415,7 +435,10 @@ def t_B():
     b = lib_drop("LC1D09M7", rail["x"] + 200, rail["y"] + 10)
     ids = [a["id"], b["id"]]
     # ---- 檔案 ----
-    menu("file", "新建專案"); check("B01", "新建專案" in (modal_title() or ""), "檔案 ▸ 新建專案 開出對話框", modal_title()); shot("選單_新建專案", ["B01"]); close_modal()
+    menu("file", "新建專案")
+    if "還沒儲存" in (modal_title() or ""):
+        foot("不儲存")
+    check("B01", "新建專案" in (modal_title() or ""), "檔案 ▸ 新建專案 開出對話框", modal_title()); shot("選單_新建專案", ["B01"]); close_modal()
     menu("file", "開啟")
     if modal_open():
         check("Y10", "還沒儲存" in modal_title(), "有變更時按開啟，先問要不要存", modal_title()); shot("還沒儲存詢問", ["Y10"]); foot("不儲存")
@@ -699,8 +722,8 @@ def t_E():
     P().uncheck("#libFit"); wait(100); fit_off = tree_total()
     exp = ev("()=>[PL.S.lib.filter(p=>p.mount!=='door').length,PL.S.lib.length]")
     check("E02", fit_on == exp[0] and fit_off == exp[1], "主盤：勾選只列非門板件 %d 筆，不勾列全部 %d 筆" % (fit_on, fit_off), exp)
-    P().check("#libFit"); tab("左門"); door_on = tree_total(); exp_d = ev("()=>PL.S.lib.filter(p=>p.mount==='door').length")
-    check("E02", door_on == exp_d, "左門：只列門板件 %d 筆" % door_on, exp_d); tab("主盤")
+    P().check("#libFit"); tab("左門"); door_on = tree_total(); exp_d = ev("()=>PL.S.lib.filter(p=>p.mount==='door'||['tower','buzzer','light','socket'].indexOf(p.dev)>=0).length")
+    check("E02", door_on == exp_d, "左門：只列門板件＋燈塔、蜂鳴器、照明、插座（門上也能裝）%d 筆" % door_on, exp_d); tab("主盤")
     cover("id:libFit", "id:libSearch")
     # E03 展開收合
     g = P().locator('#libTree .tg[data-g="b:三菱"]').first
@@ -726,7 +749,9 @@ def t_E():
     # E07 缺尺寸標示
     P().uncheck("#libFit"); P().fill("#libSearch", "TBR"); wait(150)
     miss = ev("()=>[...document.querySelectorAll('#libTree .li[data-pid]')].map(e=>[e.querySelector('.dot').className,e.querySelector('.sz').textContent])")
-    check("E07", miss and all("d-missing" in m[0] and "缺尺寸" in m[1] for m in miss), "缺尺寸的料有標示", miss[:3]); shot("缺尺寸標示", ["E07"])
+    want = ev("()=>PL.S.lib.filter(p=>(p.model+' '+(p.name||'')+' '+p.brand+' '+p.cat).toLowerCase().indexOf('tbr')>=0).map(p=>p.status==='missing')")
+    got = [("d-missing" in m[0] and "缺尺寸" in m[1]) for m in miss]
+    check("E07", miss and got == want and any(want), "缺尺寸的料有紅點和「缺尺寸」，有尺寸的沒有（TBR 共 %d 筆，缺 %d 筆）" % (len(miss), sum(want)), miss); shot("缺尺寸標示", ["E07"])
     P().fill("#libSearch", ""); P().check("#libFit")
 
 
@@ -737,7 +762,7 @@ def t_E05():
         P().click('#surfTabs [data-sf="__add"]'); wait(200)
         P().fill("#sfName", nm); P().select_option("#sfKind", kind); P().fill("#sfW", "9000"); P().fill("#sfH", "9000"); foot("新增")
     lib = ev("()=>PL.S.lib.map(p=>({id:p.id,model:p.model,W:p.W,H:p.H,mount:p.mount,per:!!p.per,status:p.status}))")
-    bad = []; done = 0
+    bad = []; done = 0; miss_ok = []
     P().uncheck("#libFit")
     for surf, want in [("測試大背板", lambda p: p["mount"] != "door"), ("測試大門板", lambda p: p["mount"] == "door")]:
         tab(surf); fit()
@@ -745,15 +770,30 @@ def t_E05():
         for k, p in enumerate(todo):
             x, y = 250 + (k % 18) * 480, 250 + (k // 18) * 600
             it = lib_drop(p["id"], x, y, by_id=True, mods=("Alt",))
+            if p["status"] == "missing":
+                # 缺尺寸：不放上去，直接開零件編輯器讓人補尺寸
+                t = modal_title() or ""
+                if it or "零件編輯器" not in t:
+                    bad.append([p["model"], "缺尺寸卻沒開零件編輯器", t])
+                else:
+                    miss_ok.append(p["model"])
+                close_modal(); done += 1; continue
             if not it:
                 bad.append([p["model"], "沒放上去"]); continue
             r = rect(it["id"])
-            ew = (p["W"] or 50); eh = (p["H"] or 50)
+            ew = (p["W"] or 50) * (max(1, it.get("count") or 1) if p["per"] else 1); eh = (p["H"] or 50)
             if abs(r["w"] - ew) > 0.05 or abs(r["h"] - eh) > 0.05 or it["pid"] != p["id"]:
                 bad.append([p["model"], r["w"], r["h"], ew, eh])
             done += 1
         shot("全部零件_" + surf, ["E05"])
-    check("E05", done == len(lib) and not bad, "零件庫 %d 筆全部放上盤面，尺寸都和零件庫一樣" % done, {"總數": len(lib), "有問題": bad})
+    check("E05", done == len(lib) and not bad, "零件庫 %d 筆每一筆都拖過：%d 筆放上去尺寸都對；缺尺寸的 %d 筆會直接開零件編輯器補尺寸" % (done, done - len(miss_ok), len(miss_ok)), {"總數": len(lib), "有問題": bad, "缺尺寸": miss_ok})
+    # 缺尺寸的補好尺寸就放到剛剛的位置
+    tab("測試大背板"); fit(); n0 = len(items("part"))
+    mp = [p for p in lib if p["status"] == "missing" and p["mount"] != "door"][0]
+    lib_drop(mp["id"], 4000, 8000, by_id=True, mods=("Alt",)); fill("peW", 120); fill("peH", 80); foot("儲存到零件庫"); wait(500)
+    it = last(); r = rect(it["id"]) if it else None
+    check("E05", len(items("part")) == n0 + 1 and it["pid"] == mp["id"] and abs(r["w"] - 120) < 0.05 and abs(r["h"] - 80) < 0.05, "缺尺寸的 %s 在零件編輯器填 120×80 存好，就放到拖的位置" % mp["model"], r)
+    ev("(id)=>{const p=PL.S.lib.find(x=>x.id===id);p.W=null;p.H=null;p.status='missing';PL.saveLibrary()}", mp["id"])
     P().check("#libFit")
     for nm in ["測試大背板", "測試大門板"]:
         P().locator("#surfTabs [data-sf]", has_text=nm).first.dblclick(); wait(200); foot("刪除這個面"); foot("確定")
@@ -1681,9 +1721,9 @@ def t_U():
     n = ev("()=>PL.S.issues.length"); rows = P().locator("#bt-issues .iss").count(); lab = P().inner_text("[data-bt=issues]")
     check("U01", rows == n and str(n) in lab, "檢查結果 %d 筆＝分頁標題的數字" % n, lab)
     P().click("[data-bt=parts]"); wait(150)
-    bom = ev("()=>PL.bomRows(PL.S.proj)"); tq = sum(b["qty"] for b in bom); np = ev("()=>PL.allParts(PL.S.proj).length")
+    bom = ev("()=>PL.bomRows(PL.S.proj)"); tq = sum(b["qty"] for b in bom); np = ev("()=>PL.allParts(PL.S.proj).reduce((a,[s,i])=>a+(i.p.per?Math.max(1,i.count||1):1),0)")
     trs = P().locator("#bt-parts tbody tr").count(); lab = P().inner_text("[data-bt=parts]")
-    check("U02", tq == np and trs == len(bom) and str(np) in lab, "零件清單數量合計 %d＝圖上零件 %d" % (tq, np), lab); shot("零件清單", ["U02"])
+    check("U02", tq == np and trs == len(bom) and str(np) in lab, "零件清單數量合計 %d＝圖上零件 %d（端子台按片數算）" % (tq, np), lab); shot("零件清單", ["U02"])
     btn = P().locator("#bt-parts button").all_inner_texts(); check("U02", "匯出 Excel" in btn and "位號標籤 CSV" in btn, "清單上方有匯出按鈕", btn)
     P().click("[data-bt=cuts]"); wait(150)
     cl = ev("()=>PL.cutList(PL.S.proj)")

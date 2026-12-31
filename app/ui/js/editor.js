@@ -36,7 +36,12 @@
   // ---------- 加入零件 ----------
   PL.addPartAt = function (part, mx, my, extra) {
     const s = PL.curSurface();
-    if (part.status === 'missing' || !part.W || !part.H) { PL.toast(part.model + ' 還沒有尺寸，請先在零件編輯器補上'); return null; }
+    if (part.status === 'missing' || !part.W || !part.H) {
+      // 缺尺寸：直接開零件編輯器補尺寸，存好就放到剛剛拖到的位置
+      PL.toast(part.model + ' 還沒有尺寸，填好外形尺寸按「儲存到零件庫」就會放上去', 6000);
+      PL.openPartEditor(part, false, q => { if (q.W && q.H) PL.addPartAt(q, mx, my, extra); });
+      return null;
+    }
     PL.commit();
     const it = PL.makePart(S.proj, s, part, 0, 0);
     if (extra) Object.assign(it, extra);

@@ -2,6 +2,8 @@
 (function (G) {
   const PL = G.PL = G.PL || {};
   let seq = 1;
+  // 在事件處理裡要重畫面板時用：等這次事件跑完再畫，避免正在移除的輸入框又觸發一次重畫
+  PL.later = function (fn) { setTimeout(fn, 0); };
   PL.uid = function () { return 'i' + Date.now().toString(36) + (seq++).toString(36); };
   const r1 = v => Math.round(v * 10) / 10;
   PL.r1 = r1;

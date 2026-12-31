@@ -134,7 +134,7 @@
       { label: '取消' }, { label: '確定', primary: true, act: () => { PL.commit(); S.proj.settings.checks = read(); PL.refresh(); } }], 640);
   };
   // ---------- 零件編輯器 ----------
-  PL.openPartEditor = function (part, fromCanvas) {
+  PL.openPartEditor = function (part, fromCanvas, onSaved) {
     const isNew = !part || part.__new; const p = JSON.parse(JSON.stringify(part || { brand: '', cat: '', dev: 'misc', model: '', name: '', W: 50, H: 50, D: 50, mount: 'din', status: 'ok', clear: { t: 0, b: 0, l: 0, r: 0 } }));
     const c = p.clear || { t: 0, b: 0, l: 0, r: 0 }, ho = p.holes || {}, cu = p.cutout || {}, ba = p.base || {}, npl = p.nameplate || {};
     const devOpts = Object.keys(PL.DEVICES).map(k => '<option value="' + k + '"' + (k === p.dev ? ' selected' : '') + '>' + PL.DEVICES[k].zh + '（' + PL.DEVICES[k].iec2019 + '）</option>').join('');
@@ -157,7 +157,7 @@
       '<div class="small muted" style="margin-top:6px">原廠 CAD 檔（DXF）匯入後，外形尺寸會自動帶入，可再修改。</div></div></div>';
     const btns = [{ label: '取消' }];
     if (!isNew) btns.unshift({ label: '複製成新零件', act: () => { const q = collect(); q.id = ''; q.model = q.model + '（複製）'; PL.openPartEditor(Object.assign(q, { __new: true })); return false; } });
-    btns.push({ label: '儲存到零件庫', primary: true, act: () => savePart(collect(), isNew, part) });
+    btns.push({ label: '儲存到零件庫', primary: true, act: () => savePart(collect(), isNew, part, onSaved) });
     PL.modal('零件編輯器 — ' + (isNew ? '新建零件' : '修改 ' + p.model), body, btns, 1120);
     function collect() {
       const q = Object.assign({}, p);
@@ -196,7 +196,7 @@
     $('peImg').onclick = async () => { try { const r = await PL.api('import_image'); if (!r) return; p.img = r; p.outline = null; preview(); } catch (e) { PL.toast('圖片讀取失敗：' + e.message, 5000); } };
     $('peClrG').onclick = () => { p.img = null; p.outline = null; preview(); };
   };
-  async function savePart(q, isNew, orig) {
+  async function savePart(q, isNew, orig, onSaved) {
     if (!q.model) { PL.toast('請填型號'); return false; }
     if (isNew || !q.id) {
       let id = (q.brand + '-' + q.model).replace(/[^A-Za-z0-9\u4e00-\u9fff]+/g, '-').toLowerCase(); const base = id; let i = 2;
@@ -209,6 +209,7 @@
       if (n) PL.toast('圖上 ' + n + ' 個同型號零件也一起更新了');
     }
     await PL.saveLibrary(); PL.refresh();
+    if (onSaved) onSaved(q);
   }
   PL.saveLibrary = async function () { try { await PL.api('save_library', S.lib, S.macros, S.deleted || []); } catch (e) { PL.toast('零件庫存檔失敗：' + e.message, 5000); } };
   PL.saveApp = async function () { try { await PL.api('save_settings', S.app); } catch (e) { PL.toast('設定存檔失敗：' + e.message, 5000); } };

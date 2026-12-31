@@ -52,6 +52,11 @@ jobs:
         run: |
           $env:PYTHONIOENCODING = "utf-8"
           python tests/window_test.py "dist\盤面配置軟體.exe" e2e_out
+      - name: 測試電腦補中文字型（Windows Server 沒有微軟正黑體；使用者的 Win11 繁中本來就有）
+        continue-on-error: true
+        run: |
+          Invoke-WebRequest "https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf" -OutFile "C:\Windows\Fonts\NotoSansTC-Regular.ttf"
+          Get-ChildItem C:\Windows\Fonts | Where-Object { $_.Name -match "msjh|mingliu|simsun|NotoSans" } | Select-Object Name, Length
       - name: 完整功能測試（199 項，真的 EXE 視窗）
         id: full
         continue-on-error: true

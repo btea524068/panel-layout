@@ -96,7 +96,7 @@
     document.querySelectorAll('[data-act]').forEach(b => { if (!b.closest('#toolbar') && b.tagName === 'BUTTON' && !b.closest('#props') && !b.closest('#bottom')) b.addEventListener('click', () => PL.action(b.dataset.act)); });
     let info;
     try { info = await PL.api('init'); } catch (e) { info = { library: [], settings: {}, version: PL.VERSION }; PL.toast('讀不到零件庫：' + e.message, 6000); }
-    S.lib = info.library || []; S.macros = info.macros || []; S.app = info.settings || {}; S.libPath = info.libPath; S.dataDir = info.dataDir; S.font = info.font; S.version = info.version || PL.VERSION;
+    S.lib = info.library || []; S.lib.forEach(q => { if (!q.W || !q.H) q.status = 'missing'; }); S.macros = info.macros || []; S.app = info.settings || {}; S.libPath = info.libPath; S.dataDir = info.dataDir; S.font = info.font; S.version = info.version || PL.VERSION;
     const p = PL.newProject({ checks: S.app.checks, drafter: S.app.drafter, snap: S.app.snap, show: S.app.show }); PL.starterLayout(p);
     PL.loadProject(p, null);
     setInterval(() => { if (S.dirty && S.proj) PL.api('autosave', S.proj, S.proj.name).catch(() => {}); }, 5 * 60 * 1000);

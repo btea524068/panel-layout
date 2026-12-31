@@ -90,12 +90,16 @@
     $('surfTabs').innerHTML = S.proj.surfaces.map(s => '<span data-sf="' + s.id + '" class="' + (s.id === S.surf ? 'on' : '') + '">' + esc(s.name) + '</span>').join('') + '<span class="add" data-sf="__add">＋ 新增安裝面</span>';
   };
   PL.bindTabs = function () {
+    // 雙擊分頁改安裝面：第一下切換分頁時分頁列會重畫，瀏覽器的 dblclick 會失效，所以自己算兩下的間隔
+    let lastSf = null, lastT = 0;
     $('surfTabs').addEventListener('click', ev => {
       const t = ev.target.closest('[data-sf]'); if (!t) return;
       if (t.dataset.sf === '__add') { PL.openSurfaceDialog(null); return; }
-      S.surf = t.dataset.sf; S.sel.clear(); S.measure = null; PL.refresh();
+      const now = Date.now(), sf = t.dataset.sf;
+      if (sf === lastSf && now - lastT < 450) { lastSf = null; PL.openSurfaceDialog(S.proj.surfaces.find(s => s.id === sf)); return; }
+      lastSf = sf; lastT = now;
+      if (S.surf !== sf) { S.surf = sf; S.sel.clear(); S.measure = null; PL.refresh(); }
     });
-    $('surfTabs').addEventListener('dblclick', ev => { const t = ev.target.closest('[data-sf]'); if (t && t.dataset.sf !== '__add') PL.openSurfaceDialog(S.proj.surfaces.find(s => s.id === t.dataset.sf)); });
   };
   // ---------- 屬性 ----------
   function f(label, html) { return '<label class="f"><span>' + label + '</span>' + html + '</label>'; }
@@ -160,8 +164,8 @@
     const box = $('props');
     box.addEventListener('change', ev => {
       const t = ev.target, s = PL.curSurface();
-      if (t.dataset.sk) { PL.commit(); s[t.dataset.sk] = t.type === 'number' ? +t.value : t.value; PL.refresh(); return; }
-      if (t.dataset.ek) { PL.commit(); S.proj.enclosure.setback = S.proj.enclosure.D - (+t.value); PL.refresh(); return; }
+      if (t.dataset.sk) { PL.commit(); s[t.dataset.sk] = t.type === 'number' ? +t.value : t.value; PL.later(PL.refresh); return; }
+      if (t.dataset.ek) { PL.commit(); S.proj.enclosure.setback = S.proj.enclosure.D - (+t.value); PL.later(PL.refresh); return; }
       const it = PL.selItems()[0]; if (!it) return;
       PL.commit();
       const k = t.dataset.k, v = t.type === 'checkbox' ? t.checked : (t.type === 'number' ? (t.value === '' ? null : +t.value) : t.value);
@@ -174,7 +178,7 @@
       else if (k === 'count') it.count = Math.max(1, Math.round(v || 1));
       else if (k === 'orient' && (it.kind === 'duct' || it.kind === 'rail')) it.orient = v;
       else it[k] = v;
-      PL.refresh();
+      PL.later(PL.refresh);
     });
     box.addEventListener('click', ev => {
       const b = ev.target.closest('button'); if (!b) return;
@@ -205,7 +209,7 @@
       (h.unknown.length ? '<div class="small sev-warn">這些沒有發熱資料，沒算進去：' + esc(h.unknown.slice(0, 12).join('、')) + (h.unknown.length > 12 ? ' 等 ' + h.unknown.length + ' 個' : '') + '（在屬性填「發熱量 W」）</div>' : '') + '</div></div>';
   };
   PL.bindBottom = function () {
-    $('bottom').addEventListener('change', ev => { const t = ev.target; if (!t.dataset.hk) return; PL.commit(); S.proj.settings.heat[t.dataset.hk] = t.type === 'number' ? +t.value : t.value; PL.renderBottom(); });
+    $('bottom').addEventListener('change', ev => { const t = ev.target; if (!t.dataset.hk) return; PL.commit(); S.proj.settings.heat[t.dataset.hk] = t.type === 'number' ? +t.value : t.value; PL.later(PL.renderBottom); });
     $('bottom').addEventListener('click', ev => { const b = ev.target.closest('button[data-act]'); if (b) PL.action(b.dataset.act); });
   };
   PL.updateStatus = function () {
