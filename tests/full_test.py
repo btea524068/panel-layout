@@ -55,16 +55,22 @@ def launch():
         except Exception:  # noqa
             time.sleep(1)
     APP["browser"] = PW.chromium.connect_over_cdp("http://127.0.0.1:%d" % PORT)
-    page = None
-    for _ in range(60):
+    page = None; urls = []
+    for k in range(180):
+        urls = [p.url for c in APP["browser"].contexts for p in c.pages]
         for c in APP["browser"].contexts:
             for p in c.pages:
                 if "index.html" in p.url:
                     page = p
         if page:
             break
+        if k % 10 == 0:
+            log("等畫面載入，目前頁面：", urls, "程式還在跑：", APP["proc"].poll() is None)
         time.sleep(0.5)
     APP["page"] = page
+    if not page:
+        desk_shot("接不上畫面")
+        raise RuntimeError("90 秒內找不到程式畫面，頁面：%s" % urls)
     page.on("console", lambda m: m.type == "error" and CONSOLE.append("[%s] %s" % (CUR["step"], m.text)))
     page.on("pageerror", lambda e: CONSOLE.append("[%s] %s" % (CUR["step"], e)))
     page.wait_for_function("window.PL_READY===true", timeout=60000)
@@ -122,14 +128,33 @@ def close_app(answer_ok=True, check_cancel_first=False):
 
 
 # ---------------- Windows 原生視窗 ----------------
+def app_pids():
+    """本程式（含 PyInstaller 子程序、WebView2）的所有程序編號"""
+    import psutil
+    out = set()
+    try:
+        pr = psutil.Process(APP["proc"].pid); out.add(pr.pid)
+        out.update(c.pid for c in pr.children(recursive=True))
+    except Exception:  # noqa
+        pass
+    return out
+
+
 def wait_dialog(timeout=20, cls="#32770"):
+    """只找本程式跳出來的 Windows 視窗（測試電腦上別的程式留下的視窗不算）"""
     from pywinauto import Desktop
     end = time.time() + timeout
-    while time.time() < end:
+    while True:
+        pids = app_pids()
         for w in Desktop(backend="win32").windows(class_name=cls, visible_only=True):
-            return w
+            try:
+                if w.process_id() in pids:
+                    return w
+            except Exception:  # noqa
+                pass
+        if time.time() >= end:
+            return None
         time.sleep(0.3)
-    return None
 
 
 def dlg_text(d):
