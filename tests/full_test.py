@@ -130,7 +130,7 @@ def close_app(answer_ok=True, check_cancel_first=False):
         dlg = wait_dialog(15)
         info["確認視窗文字"] = dlg_text(dlg) if dlg else None
         if dlg:
-            desk_shot("關閉確認視窗")
+            info["截圖"] = desk_shot("關閉確認視窗")
             click_btn(dlg, ["Cancel", "取消", "否", "No"])
         time.sleep(2)
         info["按取消後還在執行"] = APP["proc"].poll() is None and bool(app_windows())
@@ -2273,6 +2273,8 @@ def t_restart():
     P().click("[data-snap=grid]"); P().click("[data-show=holes]"); wait(200)
     before["snap"] = ev("()=>PL.S.proj.settings.snap"); before["show"] = ev("()=>PL.S.proj.settings.show")
     info = close_app(answer_ok=True, check_cancel_first=True)
+    if info.get("截圖"):
+        RES["A05"]["shots"].append(info["截圖"])
     check("A05", info.get("確認視窗文字") and info.get("按取消後還在執行") and info.get("關閉了"), "按 X 跳確認；取消不關、確定關掉", info)
     launch(); APP["t0"] = time.time()
     after = {"app": ev("()=>PL.S.app"), "lib": ev("()=>PL.S.lib.length"), "macros": ev("()=>PL.S.macros.map(m=>m.name)"), "libPath": ev("()=>PL.S.libPath"),
