@@ -95,6 +95,9 @@ const mm2px = (x, y) => { const v = PL().curView(); return { clientX: v.x + x * 
     PL().setUpdBadge(x.check); T('status badge', !d.getElementById('stUpd').classList.contains('hidden') && /9\.9\.9/.test(d.getElementById('stUpd').textContent));
     PL().closeModal();
   }
+  // 本機功能出錯時畫面要收到錯誤（不能一直等）
+  let gotErr = null; try { await PL().api('open_project', '/沒有這個檔.panel.json'); } catch (e) { gotErr = e.message; }
+  T('python error reaches screen', !!gotErr, gotErr);
   T('no js errors', errors.length === 0, errors.slice(0, 5));
   console.log('通過', pass, '失敗', fail);
   process.exit(fail ? 1 : 0);

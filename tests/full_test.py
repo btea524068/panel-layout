@@ -221,7 +221,8 @@ def app_top_windows():
 
 
 def file_dialog(path, timeout=25, shot=None):
-    """在開檔／存檔視窗輸入完整路徑按「存檔／開啟」；回傳視窗標題"""
+    """在開檔／存檔視窗輸入完整路徑按「存檔／開啟」；回傳視窗標題。
+    按完要確定同標題的視窗真的不見了（「要取代嗎」會按是）；還在就再填一次"""
     d = wait_dialog(timeout)
     if not d:
         log("找不到開檔／存檔視窗；本程式的視窗：", app_top_windows())
@@ -231,24 +232,36 @@ def file_dialog(path, timeout=25, shot=None):
     time.sleep(0.6)  # 視窗剛跳出來時檔名欄還沒準備好
     if shot:
         desk_shot(shot)
-    DONE_DLG[d.handle] = 0
-    for rnd in range(3):
+    for rnd in range(4):
         _fill_and_ok(d, path)
-        time.sleep(1.0)
-        # 已存在要取代？（另一個小視窗）
-        DONE_DLG[d.handle] = time.time()
-        d2 = wait_dialog(1.5)
-        if d2 and d2.handle != d.handle:
-            click_btn(d2, ["Yes", "是", "是(Y)"]); time.sleep(1.0)
-        try:
-            still = d.exists() and d.is_visible()
-        except Exception:  # noqa
-            still = False
-        if not still:
+        left = None
+        for _ in range(12):  # 最多等 3.6 秒
+            time.sleep(0.3)
+            ws = _app_dialogs()
+            conf = [w for w in ws if w.window_text() != title]
+            if conf:  # 「要取代嗎」之類的確認視窗
+                click_btn(conf[0], ["Yes", "是", "是(Y)"]); time.sleep(0.5); continue
+            left = [w for w in ws if w.window_text() == title]
+            if not left:
+                break
+        if not left:
             break
-        log("開檔／存檔視窗按了還在，重新填一次（第 %d 次）" % (rnd + 1))
+        log("「%s」視窗按了還在，重新填一次（第 %d 次）" % (title, rnd + 1))
+        d = left[0]
     DONE_DLG[d.handle] = time.time()
     return title
+
+
+def _app_dialogs():
+    from pywinauto import Desktop
+    pids = app_pids(); out = []
+    for w in Desktop(backend="win32").windows(class_name="#32770", visible_only=True):
+        try:
+            if w.process_id() in pids:
+                out.append(w)
+        except Exception:  # noqa
+            pass
+    return out
 
 
 def _fill_and_ok(d, path):
@@ -2528,8 +2541,14 @@ def t_Z4():
 
 
 def t_Z5():
+    import re as _re
     logs = "".join(open(f, encoding="utf-8", errors="replace").read() for f in glob.glob(os.path.join(WORK, "*.log")))
-    bad = [l for l in logs.splitlines() if "Traceback" in l or "錯誤" in l or "Error" in l]
+    # logger.log 一筆一筆分開（每筆開頭是時間）；測試故意弄壞更新檔造成的那筆不算
+    entries = _re.split(r"\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d )", logs)
+    expected = [e for e in entries if any(x in e for x in EXPECTED_ERR)]
+    bad = [l for e in entries if e not in expected for l in e.splitlines() if "Traceback" in l or "錯誤" in l or "Error" in l]
+    if expected:
+        log("測試故意造成、會記在 logger.log 的錯誤（不算）：", [e.strip().splitlines()[-1][:120] for e in expected])
     check("Z05", not CONSOLE and not bad, "整個測試畫面沒有程式錯誤、logger.log 沒有錯誤", {"畫面錯誤": CONSOLE[:10], "紀錄檔": bad[:10]})
 
 
@@ -2562,6 +2581,7 @@ def ids_of(fn):
 # =====================================================================
 #  V09～V18 檢查更新：真的換一支新版 EXE 再回到上一版
 # =====================================================================
+EXPECTED_ERR = ["內容不對（檔案壞了或還在同步）"]  # V13 故意改壞分割檔
 UPD_EXE = os.environ.get("UPD_EXE", "")  # CI 另外做的「新版」EXE（版本號較新）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app"))
 

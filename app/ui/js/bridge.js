@@ -27,12 +27,14 @@
   PL.api = async function (name) {
     const args = Array.prototype.slice.call(arguments, 1);
     const mode = await waitPy();
-    if (mode === 'py') return G.pywebview.api[name].apply(G.pywebview.api, args);
+    // 本機功能出錯時會傳回 {__error__: 訊息}，在這裡轉成錯誤，呼叫的地方照樣用 try/catch 接
+    const chk = r => { if (r && typeof r === 'object' && r.__error__) throw new Error(r.__error__); return r; };
+    if (mode === 'py') return chk(await G.pywebview.api[name].apply(G.pywebview.api, args));
     if (mode === 'http') {
       const r = await fetch('/api/' + name, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
       const j = await r.json();
       if (!j.ok) throw new Error(j.error || '失敗');
-      return j.result;
+      return chk(j.result);
     }
     throw new Error('找不到本機程式，請從 EXE 開啟');
   };

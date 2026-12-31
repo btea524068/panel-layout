@@ -408,7 +408,8 @@ def make_handler(api, ui_dir):
 
 
 def _log_errors(fn, name):
-    """本機功能出錯時寫進 logger.log（含完整錯誤），再照樣回報給畫面"""
+    """本機功能出錯時寫進 logger.log（含完整錯誤），再把錯誤訊息當成結果傳回畫面。
+    不直接丟例外給畫面：pywebview 傳例外回畫面有時候會不見，畫面就一直等（例如一直顯示「輸出中」）"""
     import functools
     import traceback
 
@@ -416,9 +417,9 @@ def _log_errors(fn, name):
     def wrap(*a, **k):
         try:
             return fn(*a, **k)
-        except Exception:
+        except Exception as ex:
             log("執行 %s 失敗：\n%s" % (name, traceback.format_exc()))
-            raise
+            return {"__error__": str(ex) or type(ex).__name__}
     return wrap
 
 
