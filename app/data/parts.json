@@ -3404,7 +3404,7 @@
    "group": "misc"
   },
   {
-   "id": "",
+   "id": "generic-panel-ac",
    "brand": "通用",
    "dev": "ac",
    "cat": "電控箱冷氣",
@@ -3425,7 +3425,7 @@
    "group": "misc"
   },
   {
-   "id": "-2",
+   "id": "generic-heat-exchanger",
    "brand": "通用",
    "dev": "hex",
    "cat": "熱交換器",

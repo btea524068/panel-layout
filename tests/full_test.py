@@ -297,7 +297,8 @@ def rect(i):
 
 
 def sel(ids):
-    ev("(ids)=>{PL.S.sel=new Set(ids);PL.refresh()}", ids); wait(100)
+    # 等同用滑鼠點選：輸入框失去焦點，快捷鍵才會作用在圖上
+    ev("(ids)=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();PL.S.sel=new Set(ids);PL.refresh()}", ids); wait(100)
 
 
 def tab(name):
@@ -936,7 +937,7 @@ def t_H():
     # H06 雙擊
     fit(); c = ev("(id)=>PL.center(PL.byId(id))", a["id"]); P().mouse.dblclick(*mm(*c)); wait(300)
     t = modal_title() or ""; check("H06", "LC1D09M7" in t, "雙擊零件開零件編輯器", t); close_modal()
-    P().click("[data-tool=note]"); P().mouse.click(*mm(300, 1500)); wait(200); P().fill("#askTxt", "電源區"); foot("確定")
+    fit(); P().click("[data-tool=note]"); P().mouse.click(*mm(300, 1500)); wait(200); P().fill("#askTxt", "電源區"); foot("確定")
     n = last(); fit(); cn = ev("(id)=>PL.center(PL.byId(id))", n["id"]); P().mouse.dblclick(*mm(*cn)); wait(300)
     P().fill("#askTxt", "電源區二"); foot("確定")
     check("H06", ev("(id)=>PL.byId(id).text", n["id"]) == "電源區二", "雙擊文字改字")
@@ -1280,7 +1281,9 @@ def t_M():
     sel([b1["id"]]); prop("cx", "200"); prop("cy", "950"); c = ev("(id)=>PL.center(PL.byId(id))", b1["id"])
     check("K05", c == [200, 950], "門板零件用中心 X／Y", c); cover("k:cx", "k:cy")
     # M03 / K09 銘牌
-    w0 = ev("(id)=>PL.nameplate(PL.byId(id))", b1["id"])
+    d0 = ev("(id)=>PL.nameplate(PL.byId(id))", b1["id"])  # 門板零件預設就勾銘牌
+    prop("npOn", False); w0 = ev("(id)=>PL.nameplate(PL.byId(id))", b1["id"])
+    check("M03", d0 is not None and w0 is None, "門板按鈕放上去預設有銘牌；取消勾選就沒有", [d0, w0])
     prop("npOn", True); prop("npText", "運轉"); n = ev("(id)=>PL.nameplate(PL.byId(id))", b1["id"])
     m = ev("(id)=>PL.byId(id).p.nameplate", b1["id"])
     check("M03", w0 is None and n and abs(n["w"] - m["W"]) < 0.01 and abs(n["h"] - m["H"]) < 0.01, "勾銘牌自動帶入 %s（%s×%s）" % (m.get("model"), m.get("W"), m.get("H")), n)
@@ -1376,6 +1379,7 @@ def t_N():
     place(v2["id"], 700, 1200 - H - 20); a = iss_of(v2["id"], "散熱")
     place(v2["id"], 700, 1200 - H - cl["b"] - 10); place(v1["id"], 100, 100); b = iss_of(v2["id"], "散熱")
     place(v2["id"], 700, 1200 - H - 20); setc("clear", False, via_ui=True); c = iss_of(v2["id"], "散熱"); setc("clear", True, via_ui=True)
+    a = [x for x in a if "下方" in x]; b = [x for x in b if "下方" in x]; c = [x for x in c if "下方" in x]
     check("N05", a and not b and not c, "散熱下方需 %s：靠底邊有、留夠沒有、關掉沒有" % cl["b"], [a, b, c])
     # N06 散熱壓線槽
     place(v2["id"], 700, dr["y"] - H - 40); a = iss_of(v2["id"], "散熱")
@@ -1419,7 +1423,7 @@ def t_N():
     # N10 開關與數值
     tab("主盤"); fit(); deep = lib_drop("FR-E840-0170", 500, 900, mods=("Alt",)); dr2 = rect(deep["id"]); tab("左門")
     ev("([b,x,y])=>{const s=PL.curSurface(),it=PL.byId(b);const r=PL.rect(it);it.x=x-s.mapX-r.w/2;it.y=y-s.mapY-r.h/2;PL.refresh()}", [b1["id"], dr2["x"] + dr2["w"] / 2, dr2["y"] + dr2["h"] / 2])
-    bd = ev("(id)=>PL.baseRect(PL.byId(id)).D", b1["id"]); dd = ev("(id)=>PL.depth(PL.byId(id))", deep["id"])
+    bd = ev("(id)=>PL.baseRect(PL.byId(id)).D", b1["id"]); dd = ev("(id)=>{let it=null;PL.S.proj.surfaces.forEach(s=>s.items.forEach(i=>{if(i.id===id)it=i}));return PL.depth(it)}", deep["id"])
     ev("(r)=>{PL.S.proj.enclosure.setback=PL.S.proj.enclosure.D-r}", bd + dd + 10); a = iss_of(b1["id"], "底座")
     ev("(r)=>{PL.S.proj.enclosure.setback=PL.S.proj.enclosure.D-r}", bd + dd + 30); b = iss_of(b1["id"], "底座")
     setc("baseHit", None, 40, via_ui=True); c = iss_of(b1["id"], "底座"); setc("baseHit", False); d = iss_of(b1["id"], "底座"); setc("baseHit", True, 20)
@@ -1537,8 +1541,10 @@ def t_P():
     check("P03", "變頻器" in table and "電磁接觸器" in table and "IEC 81346 2019" in table, "代碼表有中文名稱與各標準欄", table[:200])
     st = ev("()=>document.getElementById('stScheme').textContent")
     P().select_option("#psScheme", "iec2019"); P().uncheck("#psDash"); P().fill("#psStart", "11"); P().check("#psRenum"); foot("確定")
-    t1 = ev("(id)=>PL.byId(id).tag", ids["vfd"])
-    check("P04", not t1.startswith("-") and t1.endswith("11"), "不加 -、起始號 11", t1)
+    t1 = ev("()=>PL.S.proj.surfaces.flatMap(s=>s.items).filter(i=>i.kind==='part'&&i.p.dev==='vfd').map(i=>i.tag)")
+    import re as _re
+    nums = sorted(int(_re.sub(r"\D", "", t) or 0) for t in t1)
+    check("P04", t1 and all(not t.startswith("-") for t in t1) and nums[0] == 11 and nums == list(range(11, 11 + len(nums))), "不加 -、起始號 11：變頻器依序 %s" % "、".join(t1), t1)
     tab("左門"); d1 = lib_drop("YW1B-M1E10B", 200, 900); tab("主盤")
     ev("()=>PL.action('projectSettings')"); wait(250); P().check("#psDash"); P().fill("#psStart", "1"); P().check("#psPer"); P().check("#psRenum"); foot("確定")
     tab("左門"); td = ev("(id)=>PL.byId(id).tag", d1["id"]); tab("主盤")
@@ -1561,7 +1567,7 @@ def t_Q():
     check("Q01", p == ["包裝機控制盤", "大園紙業", "阿量", "主管", "B", "2026-12-31", "測試自動化公司"], "專案資料存進專案、公司名稱存進設定", p)
     cover("id:psName", "id:psCust", "id:psDraft", "id:psCheck", "id:psRev", "id:psDate", "id:psCompany")
     # Q02 改零件庫位置（存檔視窗）
-    newdir = os.path.join(OUT, "公司共用碟", "零件庫")
+    newdir = os.path.join(OUT, "公司共用碟", "零件庫"); os.makedirs(newdir, exist_ok=True)  # 實際上是選一個已經有的資料夾
     ev("()=>PL.action('projectSettings')"); wait(250)
     P().click("#psLibDir"); t = file_dialog(os.path.join(newdir, "零件庫.json"), shot="改零件庫位置視窗"); wait(800)
     msg = toast(); close_modal()

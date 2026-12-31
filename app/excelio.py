@@ -52,9 +52,12 @@ def _find_cols(ws, names):
         vals = [str(c.value or "").strip() for c in ws[r]]
         hit = {}
         for key, cands in names.items():
-            for i, v in enumerate(vals):
-                if any(c.lower() in v.lower() for c in cands):
-                    hit.setdefault(key, i)
+            # 依別名的先後順序找：例如「說明」和「品名」都有時用「說明」
+            for c in cands:
+                idx = [i for i, v in enumerate(vals) if c.lower() in v.lower()]
+                if idx:
+                    hit[key] = idx[0]
+                    break
         if "model" in hit:
             return r, hit
     return 0, {}

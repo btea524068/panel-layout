@@ -85,4 +85,5 @@ if (PL.buildDrawing) {
 { const mp = require('fs').readFileSync(require('path').join(__dirname, '..', 'app', 'main.py'), 'utf8').match(/APP_VERSION = "([^"]+)"/)[1];
   T('畫面版本＝程式版本', PL.VERSION === mp, [PL.VERSION, mp]); }
 lib.forEach(p => { if (!p.W || !p.H) T('沒有尺寸的要標缺尺寸 ' + p.model, p.status === 'missing'); });
+{ const ids = lib.map(p => p.id); T('零件編號都有值而且不重複', ids.every(i => i && /^[A-Za-z0-9]/.test(i)) && new Set(ids).size === ids.length, ids.filter((i, k) => !i || ids.indexOf(i) !== k)); }
 console.log('通過', pass, '失敗', fail); process.exit(fail ? 1 : 0);

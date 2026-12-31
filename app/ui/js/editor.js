@@ -74,6 +74,8 @@
       const r = document.getElementById('svg').getBoundingClientRect();
       if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
       const p = PL.toMM(e);
+      // 放到圖上後讓搜尋框失去焦點，接著按 Delete、R、方向鍵才會作用在零件上
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
       if (payload.macro) PL.addMacroAt(payload.macro, p[0], p[1]);
       else if (payload.part) PL.addPartAt(payload.part, p[0], p[1], payload.extra);
     };
@@ -118,16 +120,28 @@
     };
     const c = box.querySelector('#mClear'); if (c) c.onclick = () => { S.measure = null; PL.showMeasure(); PL.renderOverlay(); };
   };
+  let lastDown = { id: null, t: 0 }, markIssue = null;
+  function openItem(it) {
+    if (it.kind === 'part') PL.openPartEditor(it.p, true);
+    if (it.kind === 'note') PL.askText('文字', it.text, t => { PL.commit(); it.text = t; PL.refresh(); });
+  }
   function down(ev) {
     const svg = document.getElementById('svg');
     if (ev.button === 1 || S.tool === 'pan' || spaceDown) { startPan(ev); return; }
     if (ev.button !== 0) return;
     const p = PL.toMM(ev), s = PL.curSurface();
+    let g = ev.target.closest && ev.target.closest('[data-id]');
     const mark = ev.target.closest && ev.target.closest('[data-issue]');
-    if (mark) { PL.gotoIssue(S.issues[+mark.dataset.issue]); return; }
+    markIssue = null;
+    if (mark) {
+      // 問題標記蓋在零件上時，照樣可以拖這顆零件；沒拖動只是點一下，就選取並顯示這個問題
+      const iss = S.issues[+mark.dataset.issue];
+      const under = S.tool === 'select' ? document.elementsFromPoint(ev.clientX, ev.clientY).map(e => e.closest && e.closest('[data-id]')).find(Boolean) : null;
+      if (!under) { PL.gotoIssue(iss); return; }
+      g = under; markIssue = iss;
+    }
     const handle = ev.target.getAttribute && ev.target.getAttribute('data-handle');
     if (handle) { const it = PL.byId(ev.target.getAttribute('data-hid')); PL.commit(); drag = { mode: 'handle', it: it, end: handle, r0: PL.rect(it), p0: p }; return; }
-    const g = ev.target.closest && ev.target.closest('[data-id]');
     const it = g ? PL.byId(g.dataset.id) : null;
     if (S.tool === 'measure') {
       if (S.measureMode === 'point') {
@@ -159,6 +173,10 @@
     if (S.tool === 'note') { PL.askText('文字', '', t => { if (!t) return; PL.commit(); s.items.push({ id: PL.uid(), kind: 'note', x: PL.r1(p[0]), y: PL.r1(p[1]), text: t, h: 10 }); PL.refresh(); }); return; }
     // 選取工具
     if (it) {
+      // 雙擊：按下時畫面會重畫，瀏覽器的 dblclick 收不到，所以自己算兩下的間隔
+      const now = Date.now();
+      if (!ev.shiftKey && !ev.ctrlKey && lastDown.id === it.id && now - lastDown.t < 450) { lastDown = { id: null, t: 0 }; markIssue = null; openItem(it); return; }
+      lastDown = { id: it.id, t: now };
       if (ev.shiftKey || ev.ctrlKey) { if (S.sel.has(it.id)) S.sel.delete(it.id); else S.sel.add(it.id); PL.refresh(); return; }
       if (!S.sel.has(it.id)) S.sel = new Set([it.id]);
       const items = PL.selItems().filter(i => !i.locked && i.kind !== 'dim');
@@ -225,6 +243,7 @@
       S.sel = new Set([it.id]); PL.refresh(); return;
     }
     if (d.mode === 'move' || d.mode === 'handle') { S.guides = []; document.getElementById('stSnap').textContent = ''; PL.refresh(); }
+    if (d.mode === 'move' && !d.moved && markIssue) { const i = markIssue; markIssue = null; PL.showIssue(i); }
     if (d.mode === 'pan') PL.render();
   }
   function wheel(ev) {
@@ -237,6 +256,14 @@
   }
   PL.zoomBy = function (k) { const v = PL.curView(), w = document.getElementById('canvasWrap'); const mx = w.clientWidth / 2, my = w.clientHeight / 2, nz = Math.max(0.05, Math.min(20, v.z * k)); v.x = mx - (mx - v.x) * nz / v.z; v.y = my - (my - v.y) * nz / v.z; v.z = nz; PL.render(); PL.updateStatus(); };
   PL.fit = function () { const s = PL.curSurface(); S.views[s.id] = PL.fitView(s); PL.render(); PL.updateStatus(); };
+  // 點圖上的問題標記：選取相關零件、下方切到檢查結果並標出這一筆，畫面不跳
+  PL.showIssue = function (i) {
+    if (!i) return; S.sel = new Set(i.ids); PL.refresh();
+    const tab = document.querySelector('[data-bt=issues]'); if (tab) tab.click();
+    const k = S.issues.findIndex(x => x.msg === i.msg), row = document.querySelector('#bt-issues [data-i="' + k + '"]');
+    if (row) { row.classList.add('hot'); row.scrollIntoView({ block: 'nearest' }); }
+    PL.toast(i.msg, 5000);
+  };
   PL.gotoIssue = function (i) {
     if (!i) return; S.surf = i.s; S.sel = new Set(i.ids);
     const v = PL.curView(), w = document.getElementById('canvasWrap');
@@ -260,7 +287,7 @@
     document.addEventListener('mousemove', move);
     document.addEventListener('mouseup', up);
     svg.addEventListener('wheel', wheel, { passive: false });
-    svg.addEventListener('dblclick', ev => { const g = ev.target.closest && ev.target.closest('[data-id]'); if (g) { const it = PL.byId(g.dataset.id); if (it && it.kind === 'part') PL.openPartEditor(it.p, true); if (it && it.kind === 'note') PL.askText('文字', it.text, t => { PL.commit(); it.text = t; PL.refresh(); }); } });
+    // 雙擊在 down() 裡判斷（見 lastDown）
     svg.addEventListener('contextmenu', ev => ev.preventDefault());
     document.addEventListener('keydown', ev => {
       const tag = (ev.target.tagName || '').toLowerCase();

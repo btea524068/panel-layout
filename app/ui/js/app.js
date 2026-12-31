@@ -27,7 +27,7 @@
         { label: '取消', act: () => { res(false); } },
         { label: '不儲存', id: 'dsNo', act: () => { res(true); } },
         { label: '先儲存', primary: true, id: 'dsSave', act: async () => { await save(false); res(!S.dirty); } }], 460);
-      const x = document.getElementById('modalX'); const old = x.onclick; x.onclick = () => { res(false); PL.closeModal(); x.onclick = old; };
+      document.getElementById('modalX').onclick = () => { res(false); PL.closeModal(); };
     });
   };
   PL.action = async function (a) {

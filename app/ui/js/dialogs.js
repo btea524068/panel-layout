@@ -3,8 +3,11 @@
   const PL = G.PL, S = PL.S, esc = PL.esc;
   const $ = id => document.getElementById(id);
   let modalStack = null;
+  let modalGen = 0;
   PL.modal = function (title, body, buttons, width) {
     // 每次換新的內容區，前一個對話框掛的事件不會留下來
+    const my = ++modalGen;
+    $('modalX').onclick = () => PL.closeModal();
     const old = $('modalBody'), nb = old.cloneNode(false); old.parentNode.replaceChild(nb, old);
     $('modalTitle').textContent = title; nb.innerHTML = body;
     $('modal').style.width = width ? width + 'px' : '';
@@ -12,11 +15,18 @@
     (buttons || [{ label: '關閉' }]).forEach(b => {
       const el = document.createElement('button'); el.textContent = b.label; if (b.primary) el.className = 'primary'; if (b.danger) el.className = 'danger';
       if (b.id) el.id = b.id;
-      el.onclick = async () => { let keep = false; if (b.act) { try { keep = (await b.act()) === false; } catch (e) { PL.toast('失敗：' + (e.message || e), 5000); keep = true; } } if (!keep) PL.closeModal(); };
+      // 按鈕做的事如果又開了別的對話框（例如「不儲存」接著開新建專案），就不要把新的那個關掉
+      el.onclick = async () => { let keep = false; if (b.act) { try { keep = (await b.act()) === false; } catch (e) { PL.toast('失敗：' + (e.message || e), 5000); keep = true; } } if (!keep && modalGen === my) PL.closeModal(); };
       foot.appendChild(el);
     });
     $('modalBack').classList.remove('hidden');
     return $('modalBody');
+  };
+  // 新零件的編號：廠牌-型號，去掉符號，跟現有的重複就加 -2、-3
+  PL.newPartId = function (brand, model) {
+    const base = (String(brand || '') + '-' + String(model || '')).replace(/[^A-Za-z0-9\u4e00-\u9fff]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'part';
+    let id = base, i = 2; while (S.lib.some(x => x.id === id)) id = base + '-' + i++;
+    return id;
   };
   PL.closeModal = function () { $('modalBack').classList.add('hidden'); $('modalBody').innerHTML = ''; };
   PL.askText = function (title, value, cb) {
@@ -199,9 +209,7 @@
   async function savePart(q, isNew, orig, onSaved) {
     if (!q.model) { PL.toast('請填型號'); return false; }
     if (isNew || !q.id) {
-      let id = (q.brand + '-' + q.model).replace(/[^A-Za-z0-9\u4e00-\u9fff]+/g, '-').toLowerCase(); const base = id; let i = 2;
-      while (S.lib.some(x => x.id === id)) id = base + '-' + i++;
-      q.id = id; delete q.__new; S.lib.push(q);
+      q.id = PL.newPartId(q.brand, q.model); delete q.__new; S.lib.push(q);
     } else {
       const k = S.lib.findIndex(x => x.id === q.id); if (k >= 0) S.lib[k] = q; else S.lib.push(q);
       // 圖上已放的同一個零件一起更新外形
@@ -233,7 +241,7 @@
       if (e) PL.openPartEditor(S.lib.find(x => x.id === e.dataset.lme));
       if (d) { const p = S.lib.find(x => x.id === d.dataset.lmd); PL.confirm('從零件庫刪除 ' + p.model + '？（圖上已放的不受影響）', async () => { S.lib = S.lib.filter(x => x !== p); S.deleted = (S.deleted || []).concat([p.id]); await PL.saveLibrary(); PL.renderLib(); setTimeout(PL.openLibManager, 10); }); }
     };
-    $('lmImp').onclick = async () => { try { const r = await PL.api('import_library_excel'); if (!r) return; let add = 0, upd = 0; r.parts.forEach(n => { const k = S.lib.findIndex(x => PL.normModel(x.model) === PL.normModel(n.model) && x.brand === n.brand); n.status = n.W && n.H ? (n.status || 'ok') : 'missing'; n.group = n.group || 'misc'; if (k >= 0) { S.lib[k] = Object.assign({}, S.lib[k], n); upd++; } else { n.id = ('x-' + n.brand + '-' + n.model).replace(/[^A-Za-z0-9\u4e00-\u9fff]+/g, '-').toLowerCase(); n.clear = n.clear || { t: 0, b: 0, l: 0, r: 0 }; S.lib.push(n); add++; } }); await PL.saveLibrary(); draw(); PL.renderLib(); PL.toast('匯入完成：新增 ' + add + '、更新 ' + upd); } catch (e) { PL.toast('匯入失敗：' + e.message, 5000); } };
+    $('lmImp').onclick = async () => { try { const r = await PL.api('import_library_excel'); if (!r) return; let add = 0, upd = 0; r.parts.forEach(n => { const k = S.lib.findIndex(x => PL.normModel(x.model) === PL.normModel(n.model) && x.brand === n.brand); n.status = n.W && n.H ? (n.status || 'ok') : 'missing'; n.group = n.group || 'misc'; if (k >= 0) { S.lib[k] = Object.assign({}, S.lib[k], n); upd++; } else { n.id = PL.newPartId(n.brand, n.model); n.clear = n.clear || { t: 0, b: 0, l: 0, r: 0 }; S.lib.push(n); add++; } }); await PL.saveLibrary(); draw(); PL.renderLib(); PL.toast('匯入完成：新增 ' + add + '、更新 ' + upd); } catch (e) { PL.toast('匯入失敗：' + e.message, 5000); } };
     $('lmExp').onclick = async () => { try { const r = await PL.api('export_library_excel', S.lib); if (r) { PL.toast('已匯出 ' + r.path); PL.api('open_file', r.path); } } catch (e) { PL.toast('匯出失敗：' + e.message, 5000); } };
     $('lmDir').onclick = () => PL.api('open_folder', 'lib');
   };
