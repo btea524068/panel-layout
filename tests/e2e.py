@@ -22,7 +22,7 @@ def port():
 
 P = port()
 proc = subprocess.Popen(CMD + ["--serve", str(P), "--no-browser", "--root", ROOT], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-URL = "http://127.0.0.1:%d/index.html" % P
+URL = "http://127.0.0.1:%d/index.html?mode=http" % P
 for _ in range(120):
     try:
         socket.create_connection(("127.0.0.1", P), 0.5).close(); break

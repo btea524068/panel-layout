@@ -124,6 +124,10 @@ class Api:
         return self._dialog("open", directory=folder or self.store.project_dir, file_types=ext_desc)
 
     # ---------- 啟動 ----------
+    def ping(self):
+        """瀏覽器模式用：確認是本程式的伺服器"""
+        return True
+
     def init(self):
         lib = self.store.library()
         from pdfout import register_font
@@ -325,7 +329,7 @@ def serve(port=0, open_browser=True, root=None):
     data_dir = resource_path("data")
     # data 資料夾也要能讀（零件庫內建檔）
     httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(api, ui_dir))
-    url = "http://127.0.0.1:%d/index.html" % httpd.server_address[1]
+    url = "http://127.0.0.1:%d/index.html?mode=http" % httpd.server_address[1]
     print(url, flush=True)
     if open_browser:
         webbrowser.open(url)

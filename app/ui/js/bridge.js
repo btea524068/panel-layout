@@ -2,14 +2,25 @@
 (function (G) {
   const PL = G.PL = G.PL || {};
   let ready = null;
+  // 判斷用哪一種方式呼叫本機功能：
+  // EXE 視窗：pywebview 會用自己的本機網址載入畫面，api 晚一點才注入，所以要等 pywebviewready，不能看網址是 http 就當成瀏覽器模式
+  // 瀏覽器模式（--serve）：網址帶 ?mode=http
   function waitPy() {
     if (ready) return ready;
     ready = new Promise(res => {
       if (G.pywebview && G.pywebview.api) return res('py');
-      if (location.protocol.indexOf('http') === 0) return res('http');
+      if (/[?&]mode=http\b/.test(location.search)) return res('http');
       let done = false;
-      G.addEventListener('pywebviewready', () => { if (!done) { done = true; res('py'); } });
-      setTimeout(() => { if (!done) { done = true; res(G.pywebview && G.pywebview.api ? 'py' : 'none'); } }, 4000);
+      const fin = m => { if (!done) { done = true; res(m); } };
+      G.addEventListener('pywebviewready', () => fin('py'));
+      setTimeout(async () => {
+        if (done) return;
+        if (G.pywebview && G.pywebview.api) return fin('py');
+        if (location.protocol.indexOf('http') === 0) {
+          try { const r = await fetch('/api/ping', { method: 'POST', body: '[]' }); const j = await r.json(); if (j && j.ok) return fin('http'); } catch (e) { /* 不是本程式的伺服器 */ }
+        }
+        fin('none');
+      }, 15000);
     });
     return ready;
   }

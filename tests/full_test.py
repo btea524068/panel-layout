@@ -68,6 +68,7 @@ def launch():
     page.on("console", lambda m: m.type == "error" and CONSOLE.append("[%s] %s" % (CUR["step"], m.text)))
     page.on("pageerror", lambda e: CONSOLE.append("[%s] %s" % (CUR["step"], e)))
     page.wait_for_function("window.PL_READY===true", timeout=60000)
+    page.set_default_timeout(8000)
     page.set_viewport_size({"width": 1600, "height": 900})
     page.wait_for_timeout(500)
     return page
@@ -93,7 +94,7 @@ def close_app(answer_ok=True, check_cancel_first=False):
     w = wins[0]
     info = {}
     if check_cancel_first:
-        w.close() if False else w.send_message(0x0010, 0, 0)  # WM_CLOSE
+        w.post_message(0x0010, 0, 0)  # WM_CLOSE（用 post，不會卡住等確認視窗）
         dlg = wait_dialog(15)
         info["確認視窗文字"] = dlg_text(dlg) if dlg else None
         if dlg:
@@ -102,7 +103,7 @@ def close_app(answer_ok=True, check_cancel_first=False):
         time.sleep(2)
         info["按取消後還在執行"] = APP["proc"].poll() is None and bool(app_windows())
         w = app_windows()[0]
-    w.send_message(0x0010, 0, 0)
+    w.post_message(0x0010, 0, 0)
     dlg = wait_dialog(15)
     if dlg:
         click_btn(dlg, ["OK", "確定", "是", "Yes"] if answer_ok else ["Cancel", "取消"])
@@ -297,10 +298,22 @@ def menu(m, label):
     P().locator("#menuPop div", has_text=label).first.click(); wait(250)
 
 
+def _hang(name, iids):
+    log("步驟「%s」超過 12 分鐘沒結束，判定卡住" % name)
+    for i in iids:
+        RES[i]["checks"].append({"ok": False, "what": "步驟「%s」卡住超過 12 分鐘" % name, "data": None, "t": round(time.time() - T0, 1)})
+    try:
+        desk_shot("卡住_" + name)
+        report()
+    finally:
+        LOG.flush(); os._exit(1)
+
+
 def run(name, iids, fn):
     CUR["step"] = name
     e0 = len(CONSOLE)
     log("=== " + name)
+    dog = threading.Timer(12 * 60 if name != "t_Y6" else 18 * 60, _hang, (name, iids)); dog.daemon = True; dog.start()
     try:
         fn()
     except Exception as ex:  # noqa
@@ -312,6 +325,7 @@ def run(name, iids, fn):
             shot("例外_" + name, iids)
         except Exception:  # noqa
             pass
+    dog.cancel()
     if len(CONSOLE) > e0:
         for i in iids:
             check(i, False, "畫面出現程式錯誤", CONSOLE[e0:])
@@ -2101,7 +2115,7 @@ def t_A6():
         br = PW.chromium.launch()
     pg = br.new_page(viewport={"width": 1600, "height": 900}); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.goto("http://127.0.0.1:%d/index.html" % port); pg.wait_for_function("window.PL_READY===true", timeout=30000)
+    pg.goto("http://127.0.0.1:%d/index.html?mode=http" % port); pg.wait_for_function("window.PL_READY===true", timeout=30000)
     pg.fill("#libSearch", "LC1D09M7"); pg.wait_for_timeout(200)
     li = pg.locator(".li[data-pid]").first.bounding_box()
     tgt = pg.evaluate("()=>{const r=document.getElementById('svg').getBoundingClientRect(),v=PL.curView();return [r.left+v.x+300*v.z,r.top+v.y+300*v.z]}")
@@ -2109,6 +2123,7 @@ def t_A6():
     pg.mouse.move(li["x"] + 30, li["y"] + 8); pg.mouse.down(); pg.mouse.move(*tgt, steps=12); pg.mouse.up(); pg.wait_for_timeout(200)
     n1 = pg.evaluate("()=>PL.curSurface().items.length"); lib = pg.evaluate("()=>PL.S.lib.length")
     N[0] += 1; fn = "%03d_瀏覽器模式.png" % N[0]; pg.screenshot(path=os.path.join(SHOTS, fn)); RES["A06"]["shots"].append(fn)
+    cover("api:ping")
     check("A06", lib >= 183 and n1 == n0 + 1 and not errs, "沒有 WebView2 時用瀏覽器開也能載入零件庫、拖零件", {"零件庫": lib, "錯誤": errs})
     br.close(); subprocess.call(["taskkill", "/F", "/T", "/PID", str(pr.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -2212,6 +2227,8 @@ ORDER = [t_A1, t_A4, t_B, t_C, t_D, t_E, t_E05, t_F, t_G, t_H, t_I, t_J, t_K, t_
 def main():
     for fn in ORDER:
         iids = ids_of(fn)
+        if time.time() - T0 > 75 * 60:
+            log("超過 75 分鐘，先停下來出報告"); break
         if fn is t_Y6:
             left = 320 - (time.time() - APP.get("t0", T0))
             if left > 0:
@@ -2219,6 +2236,10 @@ def main():
                 # 期間讓專案保持有變更
                 ev("()=>{PL.S.dirty=true}"); time.sleep(left)
         run(fn.__name__, iids, fn)
+        try:
+            report()
+        except Exception:  # noqa
+            log(traceback.format_exc())
         if fn is t_A1 and not APP.get("page"):
             log("程式畫面接不上，停止測試"); report(); return
         if fn is t_A1:
